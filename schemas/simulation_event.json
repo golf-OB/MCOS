@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SimulationEvent",
+  "description": "Esquema canônico de eventos de simulação e runtime do Organismo Cognitivo",
+  "type": "object",
+  "required": [
+    "simulation_id",
+    "event_id",
+    "type",
+    "source",
+    "target",
+    "status",
+    "timestamp"
+  ],
+  "properties": {
+    "simulation_id": {
+      "type": "string",
+      "example": "SIM-0001"
+    },
+    "event_id": {
+      "type": "string",
+      "example": "EVT-0004"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "validator.node_checked",
+        "validator.dependency_checked",
+        "validator.contradiction_detected",
+        "validator.circular_dependency_detected",
+        "validator.orphan_detected",
+        "simulation.started",
+        "simulation.completed",
+        "simulation.failed"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "example": "validate_ontology.py"
+    },
+    "target": {
+      "type": "string",
+      "example": "DOC_CONSCIOUSNESS"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "warning", "error", "info"]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
