@@ -1,0 +1,17 @@
+{
+  "id": "KNW-0002",
+  "type": "Conhecimento",
+  "evidence": {
+    "experimental": 0.6,
+    "observational": 0.6,
+    "logical": 0.6,
+    "external": 0.3
+  },
+  "confidence": 0.8,
+  "sources": ["source2"],
+  "state": "ACEITO",
+  "last_verified": "2026-07-17",
+  "affects_architecture": false,
+  "contradicts": ["KNW-0001"],
+  "content": "Valid Conhecimento with bidirectional pointer."
+}

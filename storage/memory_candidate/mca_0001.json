@@ -1,0 +1,23 @@
+{
+  "id": "MCA-0001",
+  "event_id": "EVT-0001",
+  "knowledge_candidate": {
+    "id": "KNW-0003",
+    "type": "Informacao",
+    "evidence": {
+      "experimental": 0.0,
+      "observational": 0.5,
+      "logical": 0.0,
+      "external": 0.8
+    },
+    "confidence": 0.65,
+    "sources": ["cli.audit"],
+    "state": "NOVO",
+    "last_verified": "2026-07-17",
+    "affects_architecture": false,
+    "content": "Registro do resultado da execucao de DEC-0001."
+  },
+  "rules_evaluated": ["confidence_check", "source_count_check"],
+  "promoted": false,
+  "timestamp": "2026-07-17T12:03:00Z"
+}

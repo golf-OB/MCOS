@@ -1,0 +1,17 @@
+{
+  "id": "KNW-0001",
+  "type": "Hipotese",
+  "evidence": {
+    "experimental": 0.1,
+    "observational": 0.2,
+    "logical": 0.3,
+    "external": 0.4
+  },
+  "confidence": 0.5,
+  "sources": ["source1"],
+  "state": "NOVO",
+  "last_verified": "2026-07-17",
+  "affects_architecture": false,
+  "contradicts": ["KNW-0002"],
+  "content": "Valid Hipotese with contradiction link."
+}

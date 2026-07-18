@@ -1,0 +1,10 @@
+#!/bin/sh
+echo "=== [PRE-COMMIT HOOK] Validando Ontologia e Epistemologia ==="
+python validate_ontology.py
+STATUS=$?
+if [ $STATUS -ne 0 ]; then
+  echo "=== [PRE-COMMIT HOOK] Falha de validacao! Commit cancelado. ==="
+  exit 1
+fi
+echo "=== [PRE-COMMIT HOOK] Sucesso! Autorizando commit. ==="
+exit 0

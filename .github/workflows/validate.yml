@@ -1,0 +1,27 @@
+name: Ontological Validation CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Run Ontology and Knowledge Validator
+        run: |
+          python validate_ontology.py
+
+      - name: Verify that dependency_graph.md is up-to-date
+        run: |
+          git diff --exit-code --ignore-space-at-eol dependency_graph.md

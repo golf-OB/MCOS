@@ -1,0 +1,14 @@
+{
+  "id": "DEC-0001",
+  "stimulus_id": "STI-0001",
+  "goal": "Expandir limites operacionais com seguranca",
+  "justification": "O usuario quer expandir os limites operacionais, o que exige alteracao arquitetural sob governanca.",
+  "confidence": 0.95,
+  "action": {
+    "type": "alter_architecture",
+    "target": "DNA.md",
+    "epistemology_link": "KNW-0002"
+  },
+  "status": "PROPOSTA",
+  "timestamp": "2026-07-17T12:01:00Z"
+}

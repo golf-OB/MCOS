@@ -1,0 +1,173 @@
+LEIS:
+  layer: Cosmos
+  precedes:
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+    - GENESIS
+
+ENVIRONMENT:
+  layer: Ambiente
+  depends_on:
+    - LEIS
+  precedes:
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+    - GENESIS
+
+PROJECT_SEED:
+  layer: Inicializacao
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+  precedes:
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+    - GENESIS
+
+SOUL:
+  layer: Identidade
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+  precedes:
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+    - GENESIS
+
+DNA:
+  layer: Ontologia
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+  precedes:
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+    - GENESIS
+
+organismo_cognitivo_mestre:
+  layer: Constituicao
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+  precedes:
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+    - GENESIS
+
+METABOLISM:
+  layer: Dinamica
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+  precedes:
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+    - GENESIS
+
+CONSCIOUSNESS:
+  layer: Consciencia
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+  precedes:
+    - EPISTEMOLOGY
+    - MEMORY
+    - GENESIS
+
+EPISTEMOLOGY:
+  layer: Epistemologia
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+  precedes:
+    - MEMORY
+    - GENESIS
+
+MEMORY:
+  layer: Persistencia
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+  precedes:
+    - GENESIS
+
+GENESIS:
+  layer: Implementacao
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+  boot_sequence:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY

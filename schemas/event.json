@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Event",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EVT-\\d{4}$"
+    },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^DEC-\\d{4}$"
+    },
+    "result": { "type": "string" },
+    "evidence": { "type": "string" },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    }
+  },
+  "required": ["id", "decision_id", "result", "evidence", "timestamp"],
+  "additionalProperties": false
+}

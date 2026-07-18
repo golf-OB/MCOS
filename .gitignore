@@ -1,0 +1,29 @@
+# Configuracoes Locais de Ambiente (Segredos e Paths)
+config/env.json
+organismo_cognitivo/config/env.json
+
+# Dados Locais e Memorias Operacionais (Preservar privacidade do operador)
+storage/checkpoint.json
+storage/memory_episodic.json
+storage/memory_compacted.json
+organismo_cognitivo/storage/checkpoint.json
+organismo_cognitivo/storage/memory_episodic.json
+organismo_cognitivo/storage/memory_compacted.json
+
+# Arquivos Temporarios de Escrita Atomica
+storage/*.tmp
+organismo_cognitivo/storage/*.tmp
+
+# Python e Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+
+# Logs e outros
+*.log
+.DS_Store

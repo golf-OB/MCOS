@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MemoryCandidate",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^MCA-\\d{4}$"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^EVT-\\d{4}$"
+    },
+    "knowledge_candidate": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^KNW-\\d{4}$" },
+        "type": { "type": "string" },
+        "evidence": { "type": "object" },
+        "confidence": { "type": "number" },
+        "sources": { "type": "array" },
+        "state": { "type": "string" },
+        "last_verified": { "type": "string" },
+        "affects_architecture": { "type": "boolean" },
+        "content": { "type": "string" }
+      },
+      "required": ["id", "type", "evidence", "confidence", "sources", "state", "last_verified", "affects_architecture"],
+      "additionalProperties": false
+    },
+    "rules_evaluated": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "promoted": { "type": "boolean" },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    }
+  },
+  "required": ["id", "event_id", "knowledge_candidate", "rules_evaluated", "promoted", "timestamp"],
+  "additionalProperties": false
+}

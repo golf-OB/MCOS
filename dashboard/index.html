@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organismo Cognitivo - Visualizador & Mapa Mental</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Three.js & OrbitControls for 3D Mind Map -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-icon">🧠</div>
+      <div>
+        <div class="brand-title">Organismo Cognitivo</div>
+        <div class="brand-subtitle">Visualizador, Mapa Mental 3D & Live Editor</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="explorer">
+        <span>📁</span> Navegador de Repositório
+      </button>
+      <button class="tab-btn" data-tab="mindmap">
+        <span>🌐</span> Mapa Mental 3D / 2D
+      </button>
+      <button class="tab-btn" data-tab="metrics">
+        <span>📊</span> Métricas & Ontologias
+      </button>
+    </nav>
+
+    <!-- Search & Quick Stats -->
+    <div class="brand-section">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="global-search" class="search-input" placeholder="Buscar arquivo ou ontologia...">
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-pill" title="Total de Arquivos">
+          <span>📁</span> <strong id="stat-files">0</strong>
+        </div>
+        <div class="stat-pill" title="Total de Linhas de Código">
+          <span>📜</span> <strong id="stat-lines">0</strong>
+        </div>
+        <div class="stat-pill" title="Ontologias">
+          <span>🧬</span> <strong id="stat-ontologies">0</strong>
+        </div>
+        <div class="stat-pill" title="Schemas">
+          <span>⚙️</span> <strong id="stat-schemas">0</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Body -->
+  <main class="app-body">
+
+    <!-- TAB 1: Explorer & Demonstrator View -->
+    <section id="tab-explorer" class="tab-view explorer-layout active">
+      <!-- Sidebar File Tree -->
+      <aside id="explorer-sidebar" class="explorer-sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Estrutura do Repositório</span>
+        </div>
+        <div id="tree-root" class="tree-container">
+          <!-- Populated by JavaScript -->
+        </div>
+      </aside>
+
+      <!-- Main File Demonstrator & Live Editor Panel -->
+      <section class="content-panel">
+        <div class="panel-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button id="toggle-sidebar-btn" class="sidebar-toggle-btn" title="Alternar Sidebar">
+              ☰ Sidebar
+            </button>
+            <div id="breadcrumb" class="breadcrumb-path">
+              Organismo Cognitivo &rsaquo; <span>Selecione um arquivo</span>
+            </div>
+          </div>
+
+          <div class="panel-actions">
+            <div id="file-badges" class="file-meta-badges">
+              <!-- Populated by JavaScript -->
+            </div>
+            
+            <button id="btn-toggle-edit" class="action-btn edit" style="display: none;">
+              ✏️ Modo Edição
+            </button>
+            <button id="btn-save-file" class="action-btn save" style="display: none;">
+              💾 Salvar Alterações
+            </button>
+          </div>
+        </div>
+
+        <div id="file-preview-content" class="file-view-body">
+          <div class="empty-state">
+            <div class="empty-icon">📂</div>
+            <h3>Nenhum Arquivo Selecionado</h3>
+            <p>Selecione um arquivo na árvore à esquerda ou clique em um nó do Mapa Mental para demonstrar ou editar seu conteúdo.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 2: Interactive Mind Map View (2D & 3D WebGL) -->
+    <section id="tab-mindmap" class="tab-view mindmap-container">
+      <!-- 2D Canvas Container -->
+      <canvas id="mindmap-canvas"></canvas>
+
+      <!-- 3D WebGL Container -->
+      <div id="mindmap-3d-container" style="display: none; width: 100%; height: 100%;"></div>
+
+      <!-- Toolbar -->
+      <div class="mindmap-toolbar">
+        <div class="mode-toggle">
+          <button id="btn-mode-2d" class="mode-btn active">Canvas 2D</button>
+          <button id="btn-mode-3d" class="mode-btn">WebGL 3D</button>
+        </div>
+
+        <button id="btn-zoom-in" class="tool-btn" title="Aumentar Zoom">🔍 +</button>
+        <button id="btn-zoom-out" class="tool-btn" title="Diminuir Zoom">🔍 -</button>
+        <button id="btn-zoom-reset" class="tool-btn" title="Resetar Visão">🔄 Resetar</button>
+      </div>
+
+      <!-- Legend -->
+      <div class="mindmap-legend">
+        <div class="legend-title">Legenda do Mapa Mental</div>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="legend-color" style="background: #6366f1;"></span> Raiz (Organismo)</div>
+          <div class="legend-item"><span class="legend-color" style="background: #38bdf8;"></span> Ontologia</div>
+          <div class="legend-item"><span class="legend-color" style="background: #34d399;"></span> Módulo Core</div>
+          <div class="legend-item"><span class="legend-color" style="background: #f0abfc;"></span> Schemas</div>
+          <div class="legend-item"><span class="legend-color" style="background: #f43f5e;"></span> Dependência</div>
+        </div>
+      </div>
+
+      <!-- Node Info Drawer -->
+      <div id="node-drawer" class="node-info-drawer">
+        <div class="drawer-header">
+          <div id="drawer-node-title" class="drawer-title">Detalhes do Nó</div>
+          <button id="close-drawer" class="close-btn">&times;</button>
+        </div>
+        <div id="drawer-node-desc" style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 8px;"></div>
+        <div id="drawer-node-details" class="drawer-body"></div>
+        <button id="drawer-action-btn" class="drawer-action-btn" style="display: none;">
+          🔍 Abrir e Demonstrar Arquivo
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 3: Metrics View -->
+    <section id="tab-metrics" class="tab-view metrics-view-container">
+      <h2 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--text-main);">Estatísticas do Repositório Organismo Cognitivo</h2>
+      <div id="metrics-grid" class="metrics-grid">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
