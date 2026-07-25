@@ -7,11 +7,13 @@ consumed_by:
   - PROJECT_SEED
   - SOUL
   - DNA
+  - UNIVERSAL_COGNITIVE_MODEL
   - organismo_cognitivo_mestre
   - METABOLISM
   - CONSCIOUSNESS
   - EPISTEMOLOGY
   - MEMORY
+  - COLLECTIVE_INTELLIGENCE
   - GENESIS
 defines:
   - Dominios ambientais (Computacao, Rede, Persistencia, Energia, Modelos)
@@ -35,7 +37,7 @@ O Organismo nao deve planejar como se existisse no vazio. `ENVIRONMENT.md` defin
 
 Este arquivo e uma especificacao de referencia, nao um cofre de segredos. Credenciais, chaves, dados pessoais sensiveis e configuracoes secretas devem permanecer fora do controle de versao e ser referenciados apenas por mecanismos seguros.
 
-## 2. Perguntas que o ambiente precisa responder
+## 2. Funcoes ambientais permanentes
 
 - Em qual maquina, servidor ou dispositivo o Organismo esta executando?
 - Quais recursos de processamento, memoria, armazenamento, energia e rede estao disponiveis?
@@ -44,6 +46,8 @@ Este arquivo e uma especificacao de referencia, nao um cofre de segredos. Creden
 - Que permissoes, custos, limites de taxa, politicas de privacidade e restricoes legais se aplicam?
 - Que horarios, localizacoes, presencas e estados de disponibilidade sao relevantes e legitimamente observaveis?
 - O que mudou desde a ultima verificacao do ambiente?
+
+Esses itens deixam de ser somente perguntas de inventario. `Spatial Engine`, `Resource Engine`, `Temporal Engine`, `Agency Engine`, `Scale Engine` e `Obstacle Engine` os projetam continuamente no `Cognitive Envelope`. Mudancas ambientais invalidam ou rebaixam envelopes dependentes do estado anterior e acionam nova avaliacao antes da retomada de planos.
 
 ## 3. Dominios do ambiente
 
@@ -111,3 +115,12 @@ Quando o Organismo e transferido, restaurado ou inicializado em outro ambiente, 
 ## 8. Criterio de qualidade
 
 Uma LLM ou engenheiro que leia este arquivo deve compreender quais capacidades sao reais, quais sao hipoteticas, quais exigem permissao e quais restricoes precisam ser consideradas antes de propor ou executar uma acao.
+
+## 9. Contrato com o Modelo Cognitivo Universal
+
+- Recursos concretos alimentam o Resource Engine; disponibilidade presumida e proibida.
+- Ambientes fisicos e logicos alimentam o Spatial Engine com versao ou hash quando relevante.
+- Janelas, validade e mudancas alimentam o Temporal Engine.
+- Limites, permissoes e indisponibilidades alimentam o Obstacle Engine.
+- Custos e capacidades mensuraveis alimentam o Scale Engine.
+- Segredos sao referenciados por identificadores seguros e nunca copiados indiscriminadamente ao envelope.

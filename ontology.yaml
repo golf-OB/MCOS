@@ -14,11 +14,13 @@ CONSTITUTION:
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 LEIS:
@@ -30,11 +32,13 @@ LEIS:
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 ENVIRONMENT:
@@ -45,11 +49,13 @@ ENVIRONMENT:
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 PROJECT_SEED:
@@ -60,11 +66,13 @@ PROJECT_SEED:
   precedes:
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 SOUL:
@@ -75,11 +83,13 @@ SOUL:
     - PROJECT_SEED
   precedes:
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 DNA:
@@ -90,11 +100,30 @@ DNA:
     - PROJECT_SEED
     - SOUL
   precedes:
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
+    - GENESIS
+
+UNIVERSAL_COGNITIVE_MODEL:
+  layer: CognicaoUniversal
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+  precedes:
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 organismo_cognitivo_mestre:
@@ -105,11 +134,13 @@ organismo_cognitivo_mestre:
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
   precedes:
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 METABOLISM:
@@ -120,11 +151,13 @@ METABOLISM:
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
   precedes:
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 CONSCIOUSNESS:
@@ -135,11 +168,13 @@ CONSCIOUSNESS:
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
   precedes:
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 EPISTEMOLOGY:
@@ -150,11 +185,13 @@ EPISTEMOLOGY:
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
   precedes:
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
     - GENESIS
 
 MEMORY:
@@ -165,10 +202,29 @@ MEMORY:
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
+  precedes:
+    - COLLECTIVE_INTELLIGENCE
+    - GENESIS
+
+COLLECTIVE_INTELLIGENCE:
+  layer: Aprendizagem
+  depends_on:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
   precedes:
     - GENESIS
 
@@ -180,19 +236,25 @@ GENESIS:
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
   boot_sequence:
+    - CONSTITUTION
     - LEIS
     - ENVIRONMENT
     - PROJECT_SEED
     - SOUL
     - DNA
+    - UNIVERSAL_COGNITIVE_MODEL
     - organismo_cognitivo_mestre
     - METABOLISM
     - CONSCIOUSNESS
     - EPISTEMOLOGY
     - MEMORY
+    - COLLECTIVE_INTELLIGENCE
+    - GENESIS

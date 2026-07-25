@@ -6,9 +6,11 @@ organismo_cognitivo/config/env.json
 storage/checkpoint.json
 storage/memory_episodic.json
 storage/memory_compacted.json
+storage/collective_patterns.json
 organismo_cognitivo/storage/checkpoint.json
 organismo_cognitivo/storage/memory_episodic.json
 organismo_cognitivo/storage/memory_compacted.json
+organismo_cognitivo/storage/collective_patterns.json
 
 # Arquivos Temporarios de Escrita Atomica
 storage/*.tmp

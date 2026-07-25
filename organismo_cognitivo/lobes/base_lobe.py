@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Mapping, Protocol
 
 
 @dataclass(frozen=True)
@@ -12,5 +12,9 @@ class LobeResult:
 
 
 class LinguisticLobe(Protocol):
-    def respond(self, prompt: str) -> LobeResult:
+    def respond(
+        self,
+        prompt: str,
+        cognitive_context: Mapping[str, Any] | None = None,
+    ) -> LobeResult:
         """Produce a response for the current prompt."""

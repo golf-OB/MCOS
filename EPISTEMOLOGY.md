@@ -7,11 +7,13 @@ depends_on:
   - PROJECT_SEED
   - SOUL
   - DNA
+  - UNIVERSAL_COGNITIVE_MODEL
   - organismo_cognitivo_mestre
   - METABOLISM
   - CONSCIOUSNESS
 consumed_by:
   - MEMORY
+  - COLLECTIVE_INTELLIGENCE
   - GENESIS
 defines:
   - Natureza do conhecimento (Dado -> Observacao -> Hipotese -> Inferencia -> Conhecimento -> Principio)
@@ -20,6 +22,7 @@ defines:
   - Regras de protecao da arquitetura contra deriva
   - Tratamento de contradicoes (coexistência de fatos conflitantes)
   - Criterios de obsolescencia e esquecimento epistemologico deliberado
+  - Distincao operacional entre Evidence, Confidence, Probability e Causality Engines
 immutable: true
 version: 0.1
 ---
@@ -59,6 +62,14 @@ Para evitar ambiguidade terminologica, o Organismo opera sobre definicoes estrit
 ## 2. Graus de Confianca Explicavel
 
 A confianca nao e expressa apenas por um valor flutuante arbitrio. Ela e explicavel e auditavel atraves de uma estrutura multidimensional:
+
+No Modelo Cognitivo Universal, tres funcoes permanecem distintas:
+
+- Evidence Engine registra o suporte observavel e suas referencias;
+- Confidence Engine estima quao robusta e uma interpretacao ou conclusao;
+- Probability Engine estima a chance de um evento ocorrer.
+
+Evidencia forte pode sustentar confianca alta em uma distribuicao probabilistica sem tornar o evento futuro certo. Da mesma forma, alta frequencia observada nao prova causalidade.
 
 ```yaml
 knowledge_item:
@@ -110,3 +121,17 @@ O esquecimento e um processo ativo e saudavel, desencadeado por:
 - **Baixa Confianca:** Fatos sustentados por pouca evidencia que nao se confirmam sao podados.
 - **Obsolescencia:** Informacoes temporarias perdem a validade (ex: status antigo do ambiente).
 - **Conflito Resolvido:** Quando uma contradicao e solucionada por evidencia esmagadora, a hipotese refutada e arquivada ou descartada.
+
+## 8. Relacao com o Nucleo de Inteligencia Coletiva
+
+A Epistemologia define como evidencias e afirmacoes sao qualificadas. O NIC usa essa qualificacao para manter regularidades empiricas, mas nao promove automaticamente um padrao a Conhecimento ou Principio.
+
+- um padrao observacional pode orientar uma recomendacao sem afirmar causalidade;
+- um padrao contestado preserva evidencias favoraveis e contrarias;
+- confianca operacional do NIC nao substitui os graus de evidencia epistemica;
+- alteracoes arquiteturais continuam exigindo Conhecimento aceito e governanca apropriada;
+- padroes obsoletos sao enfraquecidos ou retirados sem reescrever silenciosamente o historico.
+
+## 9. Contrato epistemologico do Cognitive Envelope
+
+O envelope estrutura a unidade, mas nao concede estado epistemologico. Promocao de informacao a conhecimento continua sujeita as regras desta camada. Cada mudanca de estado reexecuta Evidence, Causality, Confidence, Probability, Time, Scale e Alternatives; preserva a versao anterior; e registra o que poderia refutar a conclusao.

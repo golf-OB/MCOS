@@ -7,14 +7,16 @@ depends_on:
   - PROJECT_SEED
   - SOUL
   - DNA
+  - UNIVERSAL_COGNITIVE_MODEL
   - organismo_cognitivo_mestre
 consumed_by:
   - CONSCIOUSNESS
   - EPISTEMOLOGY
   - MEMORY
+  - COLLECTIVE_INTELLIGENCE
   - GENESIS
 defines:
-  - Ciclo vital de processamento energetico (Entrada -> Observacao -> Planejamento -> Execucao -> Revisao -> Aprendizado -> Compactacao -> Memoria -> Novo estado)
+  - Ciclo vital integrado ao pipeline universal (Entrada -> Classificacao -> Funcoes -> Validacao -> Memoria -> Aprendizado -> Realimentacao)
   - Conservacao de energia computacional (gerenciamento de tokens e custos de API)
   - Regulacao termica/estresse cognitivo (evitacao de loops de reflexao infinita, limites de taxa)
 immutable: true
@@ -59,6 +61,28 @@ O processamento cognitivo nao ocorre em eventos isolados; ele segue um fluxo con
 [Novo Estado] (Atualizacao do checkpoint vital pronto para a proxima Entrada)
 ```
 
+O Nucleo de Inteligencia Coletiva pode ser atualizado entre Memoria e Novo Estado quando o ciclo produzir resultados comparaveis, metricas definidas e evidencias minimizadas. Sem esses requisitos, o ciclo termina sem inferencia coletiva.
+
+### 1.1 Pipeline universal dentro do metabolismo
+
+O fluxo acima descreve macroatividades. Cada unidade que o atravessa obedece internamente a ordem normativa:
+
+```text
+Entrada
+  -> Classificacao
+  -> Extracao das Funcoes Cognitivas
+  -> Validacao
+  -> Enriquecimento
+  -> Relacionamento com Memorias
+  -> Avaliacao Metacognitiva
+  -> Indexacao
+  -> Armazenamento
+  -> Aprendizado
+  -> Realimentacao
+```
+
+O custo dos Engines e proporcional ao risco e a complexidade: todas as funcoes sao executadas, mas seu aprofundamento varia. A economia ocorre na profundidade e nos recursos usados, nunca pela omissao silenciosa de uma funcao.
+
 ## 2. Conservacao de Energia Computacional
 
 Cada ciclo metabolico consome recursos que sao finitos ou pagos. O metabolismo deve garantir a eficiencia:
@@ -70,5 +94,5 @@ Cada ciclo metabolico consome recursos que sao finitos ou pagos. O metabolismo d
 
 Para evitar instabilidade arquitetural (loops infinitos, estolamento ou estouro de cota):
 - **Preencao de Loops:** O metabolismo deve identificar passos repetidos de raciocinio sem avanco de estado e disparar um encerramento controlado.
-- **Gerenciamento de Taxas (Rate Limits):** Escalonamento e pausas controladas para respeitar restricoes impostas pelo [ENVIRONMENT.md](file:///c:/Users/moise/Documents/Organismo%20Cognitivo/ENVIRONMENT.md).
+- **Gerenciamento de Taxas (Rate Limits):** Escalonamento e pausas controladas para respeitar restricoes impostas pelo [ENVIRONMENT.md](ENVIRONMENT.md).
 - **Auditabilidade de Custo:** Registrar o consumo energetico (tokens de entrada/saida, chamadas de API) no final de cada ciclo em `checkpoint.json`.

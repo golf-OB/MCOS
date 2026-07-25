@@ -6,6 +6,8 @@ import hashlib
 FRONTMATTER_RE = re.compile(r'^---\r?\n(.*?)\r?\n---', re.DOTALL)
 IGNORED_DIRS = {'.git', '__pycache__', '.agents', '.githooks', '.github', 'dashboard', '.vscode'}
 IGNORED_FILES = {'.gitignore'}
+PRIVATE_PATHS = {'config/env.json'}
+PRIVATE_PREFIXES = ('organismo_cognitivo/storage/',)
 
 def parse_yaml_list(text):
     items = []
@@ -73,11 +75,13 @@ def scan_repository(root_dir="."):
         "Inicializacao": "#2dd4bf",
         "Identidade": "#fb923c",
         "Ontologia": "#4ade80",
+        "CognicaoUniversal": "#8b5cf6",
         "Constituicao": "#f87171",
         "Dinamica": "#c084fc",
         "Consciencia": "#facc15",
         "Epistemologia": "#f43f5e",
         "Persistencia": "#a16207",
+        "Aprendizagem": "#0891b2",
         "Implementacao": "#60a5fa",
         "Governanca": "#9ca3af",
         "Schemas": "#e879f9",
@@ -138,7 +142,7 @@ def scan_repository(root_dir="."):
     doc_counter = 1
 
     for dirpath, dirnames, filenames in os.walk(root_dir):
-        dirnames[:] = [d for d in dirnames if d not in IGNORED_DIRS]
+        dirnames[:] = sorted(d for d in dirnames if d not in IGNORED_DIRS)
         
         rel_dir = os.path.relpath(dirpath, root_dir)
         if rel_dir == ".":
@@ -150,6 +154,8 @@ def scan_repository(root_dir="."):
 
             filepath = os.path.join(dirpath, filename)
             rel_path = os.path.normpath(os.path.join(rel_dir, filename)).replace("\\", "/")
+            if rel_path in PRIVATE_PATHS or rel_path.startswith(PRIVATE_PREFIXES):
+                continue
             
             size_bytes = os.path.getsize(filepath)
             _, ext = os.path.splitext(filename)
@@ -204,13 +210,19 @@ def scan_repository(root_dir="."):
 
         if file_info["ext"] == "md" and fm:
             group_name = layer if layer else "Documentação"
-            group_id = f"GROUP_{group_name.upper()}"
+            group_slug = re.sub(
+                r"[^A-Z0-9]+",
+                "_",
+                group_name.upper(),
+            ).strip("_")
+            group_id = f"GROUP_{group_slug}"
             
             if group_name not in created_groups:
                 created_groups.add(group_name)
+                group_org_id = f"GRP-{group_slug}"
                 mindmap_nodes.append({
                     "id": group_id,
-                    "org_id": f"GRP-{group_name[:3].upper()}",
+                    "org_id": group_org_id,
                     "label": f"Camada: {group_name}",
                     "type": "group",
                     "group": group_name,
@@ -427,6 +439,18 @@ def scan_repository(root_dir="."):
         except Exception as e:
             print(f"Erro ao carregar capabilities.yaml no repo_data: {str(e)}")
 
+    for identity_key in ("id", "org_id"):
+        identities = [node[identity_key] for node in mindmap_nodes]
+        duplicates = sorted(
+            identity
+            for identity in set(identities)
+            if identities.count(identity) > 1
+        )
+        if duplicates:
+            raise ValueError(
+                f"IDs duplicados em '{identity_key}': {', '.join(duplicates)}"
+            )
+
     result = {
         "capabilities": capabilities,
         "tree": repo_tree,
@@ -437,7 +461,22 @@ def scan_repository(root_dir="."):
         },
         "runtime": {
             "status": "Healthy 🟢",
-            "boot_sequence": ["SOUL", "LEIS", "ENVIRONMENT", "DNA", "organismo_cognitivo_mestre", "CONSCIOUSNESS"],
+            "boot_sequence": [
+                "CONSTITUTION",
+                "LEIS",
+                "ENVIRONMENT",
+                "PROJECT_SEED",
+                "SOUL",
+                "DNA",
+                "UNIVERSAL_COGNITIVE_MODEL",
+                "organismo_cognitivo_mestre",
+                "METABOLISM",
+                "CONSCIOUSNESS",
+                "EPISTEMOLOGY",
+                "MEMORY",
+                "COLLECTIVE_INTELLIGENCE",
+                "GENESIS",
+            ],
             "storage_stats": storage_stats,
             "last_validation": "OK (Tudo validado)",
             "active_llm": "Gemini 3.5 / Ollama Linguistic Lobe"

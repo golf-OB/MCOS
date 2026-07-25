@@ -44,6 +44,7 @@ def validate_capabilities():
         implemented_by = cap.get("implemented_by")
         validated_by = cap.get("validated_by", [])
         requires = cap.get("requires", [])
+        cognitive_contract = cap.get("cognitive_contract")
 
         # Validate required fields
         if not cap_id:
@@ -60,6 +61,11 @@ def validate_capabilities():
             errors.append(f"Capacidade {cap_id} não possui 'status'.")
         elif status not in status_enum:
             errors.append(f"Capacidade {cap_id} possui status inválido '{status}'. Válidos: {status_enum}")
+
+        if cognitive_contract != "schemas/cognitive_envelope.json":
+            errors.append(
+                f"Capacidade {cap_id} nao declara o Cognitive Envelope canonico."
+            )
 
         # ID Pattern validation
         if not re.match(r"^CAP-\d{4}$", cap_id):

@@ -137,6 +137,21 @@ def validate_knowledge(errors):
                 errors.append(f"[{filename}] Chaves obrigatorias ausentes: {missing_keys}")
                 continue
 
+            try:
+                from organismo_cognitivo.core.cognitive_model import (
+                    validate_cognitive_envelope,
+                )
+
+                validate_cognitive_envelope(
+                    item["cognitive_envelope"],
+                    ready_for_storage=True,
+                )
+            except (KeyError, TypeError, ValueError) as error:
+                errors.append(
+                    f"[{filename}] Cognitive Envelope invalido: {error}"
+                )
+                continue
+
             item_id = item.get("id")
             if not isinstance(item_id, str) or not re.match(r"^KNW-\d{4}$", item_id):
                 errors.append(f"[{filename}] Campo 'id' deve ter formato KNW-XXXX (ex: KNW-0001). Obtido: {item_id}")
@@ -249,6 +264,21 @@ def validate_genesis_contracts(errors):
     if not (stimulus_schema and decision_schema and event_schema and memory_candidate_schema):
         return
 
+    def validate_cognitive_document(item, label):
+        try:
+            from organismo_cognitivo.core.cognitive_model import (
+                validate_cognitive_envelope,
+            )
+
+            validate_cognitive_envelope(
+                item["cognitive_envelope"],
+                ready_for_storage=True,
+            )
+        except (KeyError, TypeError, ValueError) as error:
+            errors.append(f"[{label}] Cognitive Envelope invalido: {error}")
+            return False
+        return True
+
     stimuli = {}
     stim_dir = os.path.join(storage_dir, "stimulus")
     for filename in os.listdir(stim_dir):
@@ -264,6 +294,14 @@ def validate_genesis_contracts(errors):
             item_id = item.get("id")
             if not isinstance(item_id, str) or not re.match(stimulus_schema["properties"]["id"]["pattern"], item_id):
                 errors.append(f"[{filename}] ID de estimulo invalido: {item_id}")
+                continue
+
+            required = stimulus_schema["required"]
+            missing = [k for k in required if k not in item]
+            if missing:
+                errors.append(f"[{filename}] Estimulo '{item_id}' com chaves ausentes: {missing}")
+                continue
+            if not validate_cognitive_document(item, filename):
                 continue
             
             stimuli[item_id] = item
@@ -289,6 +327,8 @@ def validate_genesis_contracts(errors):
             missing = [k for k in required if k not in item]
             if missing:
                 errors.append(f"[{filename}] Decisao '{item_id}' com chaves ausentes: {missing}")
+                continue
+            if not validate_cognitive_document(item, filename):
                 continue
 
             stim_id = item.get("stimulus_id")
@@ -362,6 +402,8 @@ def validate_genesis_contracts(errors):
             if missing:
                 errors.append(f"[{filename}] Evento '{item_id}' com chaves ausentes: {missing}")
                 continue
+            if not validate_cognitive_document(item, filename):
+                continue
 
             dec_id = item.get("decision_id")
             if dec_id not in decisions:
@@ -389,6 +431,8 @@ def validate_genesis_contracts(errors):
             missing = [k for k in required if k not in item]
             if missing:
                 errors.append(f"[{filename}] Candidato a memoria '{item_id}' com chaves ausentes: {missing}")
+                continue
+            if not validate_cognitive_document(item, filename):
                 continue
 
             evt_id = item.get("event_id")

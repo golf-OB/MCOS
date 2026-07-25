@@ -10,6 +10,7 @@
     "origin": { "type": "string" },
     "content": { "type": "string" },
     "context": { "type": "string" },
+    "cognitive_envelope": { "$ref": "cognitive_envelope.json" },
     "urgency": {
       "type": "string",
       "enum": ["BAIXA", "MEDIA", "ALTA", "CRITICA"]
@@ -19,6 +20,6 @@
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
     }
   },
-  "required": ["id", "origin", "content", "urgency", "timestamp"],
+  "required": ["id", "origin", "content", "urgency", "timestamp", "cognitive_envelope"],
   "additionalProperties": false
 }

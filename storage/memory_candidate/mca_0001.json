@@ -19,5 +19,33 @@
   },
   "rules_evaluated": ["confidence_check", "source_count_check"],
   "promoted": false,
-  "timestamp": "2026-07-17T12:03:00Z"
+  "timestamp": "2026-07-17T12:03:00Z",
+  "cognitive_envelope": {
+    "model": "Universal Cognitive Model", "model_version": "1.0", "envelope_id": "40000000-0000-4000-8000-000000000001", "created_at": "2026-07-17T12:03:00Z", "origin": "legacy_adapter:memory_candidate",
+    "classification": {"kind": "memory_candidate", "content_type": "object", "sensitivity": "unclassified"},
+    "dimensions": {
+      "identity": {"engine": "Identity Engine", "layer": "structural", "legacy_question": "O que?", "status": "explicit", "value": {"record_id": "MCA-0001", "knowledge_id": "KNW-0003"}, "confidence": 1.0, "evidence_refs": []},
+      "purpose": {"engine": "Purpose Engine", "layer": "structural", "legacy_question": "Para que?", "status": "explicit", "value": "Avaliar promocao do resultado de DEC-0001", "confidence": 0.9, "evidence_refs": []},
+      "causality": {"engine": "Causality Engine", "layer": "structural", "legacy_question": "Por que?", "status": "explicit", "value": "Resultado registrado em EVT-0001", "confidence": 0.9, "evidence_refs": []},
+      "agency": {"engine": "Agency Engine", "layer": "structural", "legacy_question": "Quem?", "status": "derived", "value": ["memory_manager"], "confidence": 0.8, "evidence_refs": []},
+      "process": {"engine": "Process Engine", "layer": "structural", "legacy_question": "Como?", "status": "explicit", "value": ["confidence_check", "source_count_check"], "confidence": 1.0, "evidence_refs": []},
+      "resources": {"engine": "Resource Engine", "layer": "structural", "legacy_question": "Com que?", "status": "explicit", "value": ["EVT-0001", "cli.audit"], "confidence": 1.0, "evidence_refs": []},
+      "space": {"engine": "Spatial Engine", "layer": "structural", "legacy_question": "Onde?", "status": "derived", "value": "memory_admission", "confidence": 0.8, "evidence_refs": []},
+      "time": {"engine": "Temporal Engine", "layer": "structural", "legacy_question": "Quando?", "status": "explicit", "value": "2026-07-17T12:03:00Z", "confidence": 1.0, "evidence_refs": []},
+      "scale": {"engine": "Scale Engine", "layer": "structural", "legacy_question": "Quanto?", "status": "derived", "value": {"item_count": 1}, "confidence": 1.0, "evidence_refs": []},
+      "obstacles": {"engine": "Obstacle Engine", "layer": "analytical", "legacy_question": "O que impede?", "status": "explicit", "value": ["confidence below promotion threshold"], "confidence": 0.9, "evidence_refs": []},
+      "evidence": {"engine": "Evidence Engine", "layer": "analytical", "legacy_question": "Como saber?", "status": "explicit", "value": {"references": ["EVT-0001", "cli.audit"]}, "confidence": 0.65, "evidence_refs": ["EVT-0001", "cli.audit"]},
+      "consequences": {"engine": "Consequence Engine", "layer": "analytical", "legacy_question": "E depois?", "status": "explicit", "value": ["candidate remains unpromoted"], "confidence": 1.0, "evidence_refs": []},
+      "confidence": {"engine": "Confidence Engine", "layer": "metacognitive", "legacy_question": "Qual o grau de certeza?", "status": "explicit", "value": 0.65, "confidence": 0.65, "evidence_refs": []},
+      "probability": {"engine": "Probability Engine", "layer": "metacognitive", "legacy_question": "Qual a chance?", "status": "derived", "value": 0.65, "confidence": 0.65, "evidence_refs": []},
+      "priority": {"engine": "Priority Engine", "layer": "metacognitive", "legacy_question": "Merece atencao agora?", "status": "derived", "value": 0.4, "confidence": 0.6, "evidence_refs": []},
+      "alternatives": {"engine": "Alternative Engine", "layer": "metacognitive", "legacy_question": "Existe opcao melhor?", "status": "derived", "value": ["collect more evidence", "archive", "reject"], "confidence": 0.6, "evidence_refs": []}
+    },
+    "relationships": {"memory_refs": ["EVT-0001"], "correlation_id": "MCA-0001"},
+    "metacognition": {"coverage": 1.0, "overall_confidence": 0.65, "estimated_probability": 0.65, "priority_score": 0.4, "alternatives_considered": ["collect more evidence", "archive", "reject"], "missing_dimensions": []},
+    "indexes": ["identity:memory_candidate", "agent:memory_manager", "time:2026-07-17", "priority:medium"],
+    "pipeline": [
+      {"stage": "entry", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "classification", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "dimension_extraction", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "validation", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "enrichment", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "memory_relationship", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "metacognitive_evaluation", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "indexing", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "storage", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "learning", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}, {"stage": "feedback", "status": "completed", "completed_at": "2026-07-17T12:03:00Z"}
+    ]
+  }
 }

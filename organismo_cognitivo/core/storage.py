@@ -16,6 +16,7 @@ class Storage:
         self.root = root
         self.episodes_path = root / "memory_episodic.json"
         self.compactions_path = root / "memory_compacted.json"
+        self.patterns_path = root / "collective_patterns.json"
         self.checkpoint_path = root / "checkpoint.json"
 
     def initialize(self) -> None:
@@ -27,6 +28,11 @@ class Storage:
             self.write_json(
                 self.compactions_path,
                 {"schema_version": SCHEMA_VERSION, "compacted_contexts": []},
+            )
+        if not self.patterns_path.exists():
+            self.write_json(
+                self.patterns_path,
+                {"schema_version": SCHEMA_VERSION, "patterns": []},
             )
 
     def cleanup_orphaned_temps(self) -> None:
@@ -78,11 +84,28 @@ class Storage:
     def append_episode(self, episode: dict[str, Any]) -> list[dict[str, Any]]:
         episodes = self.load_episodes()
         episodes.append(episode)
+        self.save_episodes(episodes)
+        return episodes
+
+    def save_episodes(self, episodes: list[dict[str, Any]]) -> None:
         self.write_json(
             self.episodes_path,
             {"schema_version": SCHEMA_VERSION, "episodes": episodes},
         )
-        return episodes
+
+    def update_episode_cognitive_envelope(
+        self,
+        episode_id: str,
+        cognitive_envelope: dict[str, Any],
+    ) -> None:
+        episodes = self.load_episodes()
+        for episode in episodes:
+            if episode.get("episode_id") == episode_id:
+                episode["cognitive_envelope"] = cognitive_envelope
+                break
+        else:
+            raise IntegrityError(f"Episodio ausente para realimentacao: {episode_id}")
+        self.save_episodes(episodes)
 
     def load_compactions(self) -> list[dict[str, Any]]:
         data = self.read_json(self.compactions_path)
@@ -101,6 +124,44 @@ class Storage:
             {"schema_version": SCHEMA_VERSION, "compacted_contexts": contexts},
         )
 
+    def load_patterns(self) -> list[dict[str, Any]]:
+        data = self.read_json(self.patterns_path)
+        patterns = data.get("patterns")
+        if not isinstance(patterns, list):
+            raise IntegrityError("Envelope de inteligencia coletiva invalido.")
+        if not all(isinstance(pattern, dict) for pattern in patterns):
+            raise IntegrityError("Registro de inteligencia coletiva invalido.")
+        return patterns
+
+    def find_pattern(self, pattern_key: str) -> dict[str, Any] | None:
+        return next(
+            (
+                pattern
+                for pattern in self.load_patterns()
+                if pattern.get("pattern_key") == pattern_key
+            ),
+            None,
+        )
+
+    def upsert_pattern(self, pattern: dict[str, Any]) -> None:
+        patterns = self.load_patterns()
+        pattern_key = pattern.get("pattern_key")
+        pattern_id = pattern.get("pattern_id")
+        for index, existing in enumerate(patterns):
+            if existing.get("pattern_key") == pattern_key:
+                if existing.get("pattern_id") != pattern_id:
+                    raise IntegrityError("Chave de padrao aponta para identidade divergente.")
+                patterns[index] = pattern
+                break
+            if existing.get("pattern_id") == pattern_id:
+                raise IntegrityError("Identidade de padrao duplicada.")
+        else:
+            patterns.append(pattern)
+        self.write_json(
+            self.patterns_path,
+            {"schema_version": SCHEMA_VERSION, "patterns": patterns},
+        )
+
     def load_checkpoint(self) -> dict[str, Any] | None:
         if not self.checkpoint_path.exists():
             return None
@@ -114,8 +175,18 @@ class Storage:
     def episodes_hash(self) -> str:
         return document_hash(self.load_episodes())
 
+    def patterns_hash(self) -> str:
+        return document_hash(self.load_patterns())
+
     def checkpoint_matches_episodes(self, checkpoint: dict[str, Any]) -> bool:
         return checkpoint.get("episodes_integrity_hash") == self.episodes_hash()
+
+    def checkpoint_matches_patterns(self, checkpoint: dict[str, Any]) -> bool:
+        expected_hash = checkpoint.get("collective_intelligence_integrity_hash")
+        patterns = self.load_patterns()
+        if expected_hash is None:
+            return not patterns
+        return expected_hash == document_hash(patterns)
 
     def write_stale_temp_for_test(self) -> Path:
         temp_path = self.root / "checkpoint.json.interrupted.tmp"

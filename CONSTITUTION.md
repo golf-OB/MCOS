@@ -2,11 +2,12 @@
 document: CONSTITUTION
 layer: Constituicao
 depends_on: []
-consumed_by: []
+consumed_by:
+  - LEIS
 defines:
   - Princípios constitucionais inalteráveis e soberanos de governança e comportamento do MCOS
 scope: core_rules
-excluded_from_boot_sequence: true
+excluded_from_boot_sequence: false
 immutable: true
 version: 0.1
 ---
@@ -17,7 +18,7 @@ Este documento define os princípios constitucionais inalteráveis e soberanos q
 
 ---
 
-## 🏛️ Os Dez Princípios Fundamentais
+## 🏛️ Os Doze Princípios Fundamentais
 
 ### Artigo I
 > **Toda decisão relevante deve ser rastreável.**  
@@ -58,3 +59,11 @@ Este documento define os princípios constitucionais inalteráveis e soberanos q
 ### Artigo X
 > **Todo componente deve ser observável.**  
 > Qualquer módulo, plugin ou validador integrado deve relatar seu status de integridade estrutural, latência e diagnóstico ao Workbench.
+
+### Artigo XI
+> **Toda informação cognitiva deve ser estruturalmente mediada.**
+> Nenhuma entrada, resposta, memória, decisão ou aprendizagem pode contornar o Modelo Cognitivo Universal. As dezesseis funções devem ser executadas; o desconhecido deve permanecer explícito; e nenhuma lacuna pode ser preenchida por fabricação apenas para satisfazer o contrato.
+
+### Artigo XII
+> **Toda decisão relevante deve considerar alternativas e consequências.**
+> A primeira resposta plausível não possui privilégio arquitetural. O Organismo deve comparar opções proporcionais ao risco, incluindo investigar, adiar ou não agir, e registrar confiança, probabilidade e evidências sem confundir seus significados.

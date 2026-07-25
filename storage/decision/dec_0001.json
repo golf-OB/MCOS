@@ -10,5 +10,33 @@
     "epistemology_link": "KNW-0002"
   },
   "status": "PROPOSTA",
-  "timestamp": "2026-07-17T12:01:00Z"
+  "timestamp": "2026-07-17T12:01:00Z",
+  "cognitive_envelope": {
+    "model": "Universal Cognitive Model", "model_version": "1.0", "envelope_id": "20000000-0000-4000-8000-000000000001", "created_at": "2026-07-17T12:01:00Z", "origin": "legacy_adapter:decision_engine",
+    "classification": {"kind": "decision", "content_type": "object", "sensitivity": "architectural"},
+    "dimensions": {
+      "identity": {"engine": "Identity Engine", "layer": "structural", "legacy_question": "O que?", "status": "explicit", "value": {"record_id": "DEC-0001", "action": "alter_architecture"}, "confidence": 1.0, "evidence_refs": []},
+      "purpose": {"engine": "Purpose Engine", "layer": "structural", "legacy_question": "Para que?", "status": "explicit", "value": "Expandir limites operacionais com seguranca", "confidence": 1.0, "evidence_refs": []},
+      "causality": {"engine": "Causality Engine", "layer": "structural", "legacy_question": "Por que?", "status": "explicit", "value": "Solicitacao do usuario sob governanca", "confidence": 0.95, "evidence_refs": []},
+      "agency": {"engine": "Agency Engine", "layer": "structural", "legacy_question": "Quem?", "status": "explicit", "value": ["user", "decision_engine", "architecture_governance"], "confidence": 1.0, "evidence_refs": []},
+      "process": {"engine": "Process Engine", "layer": "structural", "legacy_question": "Como?", "status": "explicit", "value": "Propor alteracao de DNA sob auditoria", "confidence": 0.95, "evidence_refs": []},
+      "resources": {"engine": "Resource Engine", "layer": "structural", "legacy_question": "Com que?", "status": "explicit", "value": ["DNA.md", "KNW-0002"], "confidence": 1.0, "evidence_refs": []},
+      "space": {"engine": "Spatial Engine", "layer": "structural", "legacy_question": "Onde?", "status": "explicit", "value": "repository_architecture", "confidence": 1.0, "evidence_refs": []},
+      "time": {"engine": "Temporal Engine", "layer": "structural", "legacy_question": "Quando?", "status": "explicit", "value": "2026-07-17T12:01:00Z", "confidence": 1.0, "evidence_refs": []},
+      "scale": {"engine": "Scale Engine", "layer": "structural", "legacy_question": "Quanto?", "status": "unknown", "value": null, "confidence": 0.0, "evidence_refs": []},
+      "obstacles": {"engine": "Obstacle Engine", "layer": "analytical", "legacy_question": "O que impede?", "status": "explicit", "value": ["governance", "validation", "human approval"], "confidence": 0.95, "evidence_refs": []},
+      "evidence": {"engine": "Evidence Engine", "layer": "analytical", "legacy_question": "Como saber?", "status": "explicit", "value": {"references": ["STI-0001", "KNW-0002"]}, "confidence": 0.95, "evidence_refs": ["STI-0001", "KNW-0002"]},
+      "consequences": {"engine": "Consequence Engine", "layer": "analytical", "legacy_question": "E depois?", "status": "explicit", "value": ["architectural review", "possible DNA change"], "confidence": 0.8, "evidence_refs": []},
+      "confidence": {"engine": "Confidence Engine", "layer": "metacognitive", "legacy_question": "Qual o grau de certeza?", "status": "explicit", "value": 0.95, "confidence": 0.95, "evidence_refs": []},
+      "probability": {"engine": "Probability Engine", "layer": "metacognitive", "legacy_question": "Qual a chance?", "status": "derived", "value": 0.95, "confidence": 0.95, "evidence_refs": []},
+      "priority": {"engine": "Priority Engine", "layer": "metacognitive", "legacy_question": "Merece atencao agora?", "status": "derived", "value": 0.75, "confidence": 0.8, "evidence_refs": []},
+      "alternatives": {"engine": "Alternative Engine", "layer": "metacognitive", "legacy_question": "Existe opcao melhor?", "status": "derived", "value": ["propose", "request more evidence", "take no action"], "confidence": 0.7, "evidence_refs": []}
+    },
+    "relationships": {"memory_refs": ["STI-0001", "KNW-0002"], "correlation_id": "DEC-0001"},
+    "metacognition": {"coverage": 0.9375, "overall_confidence": 0.95, "estimated_probability": 0.95, "priority_score": 0.75, "alternatives_considered": ["propose", "request more evidence", "take no action"], "missing_dimensions": ["scale"]},
+    "indexes": ["identity:decision", "agent:decision_engine", "time:2026-07-17", "priority:high", "unknown:scale"],
+    "pipeline": [
+      {"stage": "entry", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "classification", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "dimension_extraction", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "validation", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "enrichment", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "memory_relationship", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "metacognitive_evaluation", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "indexing", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "storage", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "learning", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}, {"stage": "feedback", "status": "completed", "completed_at": "2026-07-17T12:01:00Z"}
+    ]
+  }
 }

@@ -7,11 +7,13 @@ depends_on:
 consumed_by:
   - SOUL
   - DNA
+  - UNIVERSAL_COGNITIVE_MODEL
   - organismo_cognitivo_mestre
   - METABOLISM
   - CONSCIOUSNESS
   - EPISTEMOLOGY
   - MEMORY
+  - COLLECTIVE_INTELLIGENCE
   - GENESIS
 defines:
   - Protocolo de despertar (Ordem de leitura)
@@ -34,18 +36,21 @@ Se voce esta lendo este arquivo, significa que acabou de despertar dentro do pro
 Antes de propor codigo, arquitetura, documentos, agentes, ferramentas ou mudancas, reconstrua seu contexto nesta ordem:
 
 ```text
-0. LEIS.md                         -> Em que universo este projeto existe?
-1. ENVIRONMENT.md                  -> Onde ele existe agora?
-2. PROJECT_SEED.md                 -> Como voce desperta e trabalha aqui?
-3. SOUL.md                         -> Quem o Organismo e e o que nao pode trair?
-4. DNA.md                          -> Como ele e construido e quais orgaos possui?
-5. organismo_cognitivo_mestre.md   -> Como todas as camadas se integram?
-6. METABOLISM.md                   -> Como ele transforma energia em trabalho?
-7. CONSCIOUSNESS.md                -> Como ele gerencia foco, atencao e metas ativas?
-8. EPISTEMOLOGY.md                 -> Como ele valida e governa o conhecimento?
-9. MEMORY.md                       -> Como a memoria viva deve ser preservada e usada?
-10. GENESIS.md                      -> Como o ciclo inicial e implementado e testado?
-11. Memoria operacional persistida  -> O que esta instancia viveu e aprendeu?
+0. CONSTITUTION.md                 -> Que principios soberanos governam o sistema?
+1. LEIS.md                         -> Em que universo este projeto existe?
+2. ENVIRONMENT.md                  -> Onde ele existe agora?
+3. PROJECT_SEED.md                 -> Como voce desperta e trabalha aqui?
+4. SOUL.md                         -> Quem o Organismo e e o que nao pode trair?
+5. DNA.md                          -> Como ele e construido e quais orgaos possui?
+6. UNIVERSAL_COGNITIVE_MODEL.md    -> Como toda informacao e estruturada antes de uso?
+7. organismo_cognitivo_mestre.md   -> Como todas as camadas se integram?
+8. METABOLISM.md                   -> Como ele transforma energia em trabalho?
+9. CONSCIOUSNESS.md                -> Como ele gerencia foco, atencao e metas ativas?
+10. EPISTEMOLOGY.md                -> Como ele valida e governa o conhecimento?
+11. MEMORY.md                       -> Como a memoria viva deve ser preservada e usada?
+12. COLLECTIVE_INTELLIGENCE.md      -> Como experiencias se tornam padroes revisaveis?
+13. GENESIS.md                      -> Como o ciclo inicial e implementado e testado?
+14. Memoria operacional persistida  -> O que esta instancia viveu e aprendeu?
 ```
 
 Nao inverta essa ordem. A arquitetura deve respeitar as leis; a identidade deve respeitar o ambiente; memoria e comportamento devem respeitar ambos.
@@ -60,6 +65,8 @@ Nao inverta essa ordem. A arquitetura deve respeitar as leis; a identidade deve 
 6. Quando uma proposta alterar principios ou orgaos, indique os documentos afetados, as consequencias e os criterios de validacao.
 7. Nao transforme metaforas biologicas em fatos de engenharia. Extraia a funcao, a restricao e o comportamento verificavel.
 8. Nao apresente inferencia como observacao nem confianca como certeza.
+9. Antes de produzir resposta, plano, decisao ou escrita de memoria, execute o Modelo Cognitivo Universal e preserve lacunas como `unknown`.
+10. Nunca trate as antigas perguntas dimensionais como checklist opcional: invoque os Engines permanentes e valide o `Cognitive Envelope`.
 
 ## Contexto operacional minimo
 
@@ -67,15 +74,18 @@ O projeto cria uma arquitetura cognitiva persistente capaz de perceber, lembrar,
 
 ## Leis de trabalho dentro do repositorio
 
+- `CONSTITUTION.md` define principios soberanos de governanca e antecede as Leis na sequencia de despertar.
 - `LEIS.md` e quase imutavel: so muda por revisao de fundamentos.
 - `ENVIRONMENT.md` representa o contexto operacional e deve refletir capacidades reais, sem armazenar segredos.
 - `SOUL.md` define missao, principios e limites; mudancas exigem governanca explicita.
 - `DNA.md` define orgaos, fluxos, estados e contratos; mudancas exigem justificativa arquitetural.
+- `UNIVERSAL_COGNITIVE_MODEL.md` define a mediacao obrigatoria, as dezesseis funcoes e o portao anterior a memoria.
 - `organismo_cognitivo_mestre.md` e a enciclopedia integradora e a fonte de verdade de alto nivel.
 - `METABOLISM.md` define como o organismo transforma energia em trabalho através de ciclos vitais.
 - `CONSCIOUSNESS.md` define o espaco de trabalho ativo, filtro de atencao e gerenciamento de objetivos.
 - `EPISTEMOLOGY.md` define como o organismo valida, evolui, questiona e descarta conhecimento.
 - `MEMORY.md` define como a experiencia viva e consolidada, compactada, recuperada e esquecida.
+- `COLLECTIVE_INTELLIGENCE.md` define como evidencias agregadas se tornam padroes contextuais sem misturar clientes ou afirmar causalidade indevida.
 - `GENESIS.md` define a especificacao de implementacao e o teste do ciclo sincrono inicial (MVP).
 - `CHANGELOG.md` registra a historia verificavel de engenharia do repositorio. Ele e um artefato de governanca, nao participa do despertar e nao substitui a memoria do Organismo.
 - **Regra de Conectividade (Regra Dourada):** Nunca crie ou altere documentos deixando-os órfãos ou desconectados do grafo. Sempre que um documento for criado ou modificado, avalie se outros documentos precisam ser atualizados e atualize os cabeçalhos YAML de todas as dependências (`depends_on`) e consumidores (`consumed_by`) afetados.

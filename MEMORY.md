@@ -7,17 +7,20 @@ depends_on:
   - PROJECT_SEED
   - SOUL
   - DNA
+  - UNIVERSAL_COGNITIVE_MODEL
   - organismo_cognitivo_mestre
   - METABOLISM
   - CONSCIOUSNESS
   - EPISTEMOLOGY
 consumed_by:
+  - COLLECTIVE_INTELLIGENCE
   - GENESIS
 defines:
   - Representacao, compactacao e ciclo de memoria
   - Tipos de memoria (Trabalho, Episodica, Semantica, Identitaria, etc.)
   - Estrutura de recuperacao e esquecimento deliberado
   - Estrategias de compactacao semantica e politicas de esquecimento deliberado
+  - Memory Admission Gate e indexacao pelas dezesseis funcoes cognitivas
 immutable: true
 version: 0.1
 ---
@@ -29,11 +32,11 @@ version: 0.1
 >
 > Este arquivo nao e a memoria do Organismo. Ele define como a memoria real deve ser representada, preservada, compactada, auditada, esquecida e restaurada. A memoria vivida reside em armazenamentos operacionais apropriados; este documento protege sua funcao dentro da ontologia do projeto.
 
-## 1. Pergunta respondida
+## 1. Funcao cognitiva permanente
 
-> O que vivi, aprendi, decidi, ainda nao compreendi e preciso preservar para continuar?
+> Preservar o que foi vivido, aprendido, decidido e ainda nao compreendido, mantendo estrutura suficiente para continuar.
 
-Memoria e a nona camada da ontologia porque so pode existir depois que Leis, Ambiente, Semente, Soul, DNA, Metabolismo, Consciencia e Epistemologia definem suas restricoes, contexto, identidade, anatomia, dinamica, foco ativo e verdade provisoria. Ela pode enriquecer o Organismo, mas nao pode alterar silenciosamente nenhuma dessas camadas.
+Memoria e uma camada posterior a mediacao cognitiva porque Leis, Ambiente, Semente, Soul, DNA, Modelo Cognitivo Universal, Enciclopedia, Metabolismo, Consciencia e Epistemologia precisam antes definir restricoes, contexto, identidade, anatomia, funcoes, dinamica, foco ativo e verdade provisoria. Ela pode enriquecer o Organismo, mas nao pode alterar silenciosamente nenhuma dessas camadas.
 
 ## 2. Principios
 
@@ -45,6 +48,8 @@ Memoria e a nona camada da ontologia porque so pode existir depois que Leis, Amb
 6. Esquecimento e uma funcao deliberada de saude cognitiva, privacidade e economia de recursos.
 7. Memoria de auditoria nao pode ser tratada como memoria conversacional comum.
 8. Restauracao deve verificar integridade, versao, lacunas e degradacao antes de retomar a operacao.
+9. Nenhuma nova memoria entra sem `Cognitive Envelope` valido e etapas pre-armazenamento concluidas.
+10. Toda memoria e indexada pelas dezesseis funcoes, inclusive por dimensoes desconhecidas.
 
 ## 3. Tipos de memoria
 
@@ -62,10 +67,12 @@ Memoria e a nona camada da ontologia porque so pode existir depois que Leis, Amb
 
 ```text
 percepcao e eventos
-  -> memoria de trabalho
-  -> candidatos a memoria
-  -> validacao de fonte, sensibilidade e relevancia
-  -> consolidacao
+  -> Modelo Cognitivo Universal
+  -> classificacao, extracao, validacao e enriquecimento
+  -> relacao com memorias e avaliacao metacognitiva
+  -> indexacao e portao de admissao
+  -> memoria de trabalho e candidatos a memoria
+  -> armazenamento e consolidacao
   -> compactacao cognitiva
   -> memoria de longo prazo, modelos e agenda cognitiva
   -> recuperacao contextual
@@ -84,6 +91,7 @@ Um artefato compactado deve declarar:
 - grau de perda assumido;
 - confianca e validade;
 - condicoes que exigem retorno ao material original ou nova investigacao.
+- indices e envelopes de origem, alem das dimensoes mescladas, divergentes ou ainda desconhecidas.
 
 O Compactador pode gerar resumos para interfaces, mas a representacao compactada interna precisa ser mais rica do que um texto resumido. Ela deve manter relacoes e metadados que permitam reabrir contexto quando uma decisao exigir profundidade.
 
@@ -154,3 +162,16 @@ Uma memoria saudavel deve demonstrar:
 - `SOUL.md` define os limites eticos e epistemicos da retencao e do uso.
 - `DNA.md` define os orgaos e ciclos que percebem, consolidam, compactam e recuperam memoria.
 - `organismo_cognitivo_mestre.md` integra a memoria na visao completa do projeto.
+- `COLLECTIVE_INTELLIGENCE.md` recebe evidencias minimizadas e referencias recuperaveis para manter padroes; nao substitui nem absorve os episodios de origem.
+
+## 12. Fronteira entre memoria e padroes
+
+A memoria registra que uma campanha, prompt, modelo ou decisao produziu determinado resultado em um contexto. O NIC registra que resultados comparaveis sustentam uma regularidade revisavel.
+
+Um padrao pode referenciar memorias de origem, mas sua persistencia e ciclo de vida sao independentes. Excluir ou anonimizar uma memoria por politica de privacidade exige que o padrao derivado seja reavaliado; a existencia do agregado nunca autoriza restaurar dados individuais removidos.
+
+## 13. Portao e recuperacao multidimensional
+
+`MemoryManager` recusa episodios sem envelope e somente autoriza armazenamento depois de `entry`, `classification`, `dimension_extraction`, `validation`, `enrichment`, `memory_relationship`, `metacognitive_evaluation` e `indexing`. Depois da escrita, `learning` e `feedback` fecham o ciclo e atualizam o rastro.
+
+O Context Engine consulta combinacoes de identidade, proposito, agencia, processo, recursos, espaco, tempo, escala, obstaculos, evidencias, consequencias, confianca, probabilidade, prioridade e alternativas. Similaridade textual permanece complementar.

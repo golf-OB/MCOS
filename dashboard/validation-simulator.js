@@ -66,7 +66,7 @@ class ValidationSimulator {
     const delay = Math.max(200, 1000 / this.speed);
 
     this.timer = setTimeout(() => {
-      const targetNodes = ['DOC_SOUL', 'DOC_LEIS', 'DOC_ENVIRONMENT', 'DOC_DNA', 'DOC_CONSCIOUSNESS', 'DOC_EPISTEMOLOGY', 'DOC_GENESIS', 'DOC_MEMORY'];
+      const targetNodes = ['DOC_SOUL', 'DOC_LEIS', 'DOC_ENVIRONMENT', 'DOC_DNA', 'DOC_UNIVERSAL_COGNITIVE_MODEL', 'DOC_CONSCIOUSNESS', 'DOC_EPISTEMOLOGY', 'DOC_GENESIS', 'DOC_MEMORY'];
       const targetNode = targetNodes[this.stepIndex % targetNodes.length];
 
       if (this.stepIndex === 0) {

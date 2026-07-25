@@ -1,6 +1,7 @@
 capabilities:
   - id: CAP-0001
     name: PersistMemory
+    cognitive_contract: schemas/cognitive_envelope.json
     category: kernel
     status: operational
     defined_by:
@@ -17,9 +18,11 @@ capabilities:
       - memory.candidate
     requires:
       - CAP-0004
+      - CAP-0006
 
   - id: CAP-0002
     name: CompactExperience
+    cognitive_contract: schemas/cognitive_envelope.json
     category: kernel
     status: implemented
     defined_by:
@@ -33,9 +36,11 @@ capabilities:
       - memory.episodic
     requires:
       - CAP-0001
+      - CAP-0006
 
   - id: CAP-0003
     name: WakeVitalCycle
+    cognitive_contract: schemas/cognitive_envelope.json
     category: kernel
     status: operational
     defined_by:
@@ -51,9 +56,11 @@ capabilities:
     requires:
       - CAP-0001
       - CAP-0004
+      - CAP-0006
 
   - id: CAP-0004
     name: NervousIPC
+    cognitive_contract: schemas/cognitive_envelope.json
     category: kernel
     status: operational
     defined_by:
@@ -64,4 +71,55 @@ capabilities:
     emits:
       - event.published
     consumes: []
+    requires: []
+
+  - id: CAP-0005
+    name: LearnCollectivePatterns
+    cognitive_contract: schemas/cognitive_envelope.json
+    category: kernel
+    status: validated
+    defined_by:
+      - DOC_COLLECTIVE_INTELLIGENCE
+    implemented_by:
+      - organismo_cognitivo/core/collective_intelligence.py
+      - organismo_cognitivo/core/storage.py
+      - organismo_cognitivo/core/vital_pulse.py
+    validated_by:
+      - tests/test_collective_intelligence.py
+    emits:
+      - collective_intelligence.pattern_created
+      - collective_intelligence.pattern_updated
+      - collective_intelligence.pattern_rejected
+      - collective_intelligence.pattern_stale
+      - collective_intelligence.recommendation_generated
+    consumes:
+      - evidence.aggregated
+      - memory.compacted
+    requires:
+      - CAP-0001
+      - CAP-0004
+      - CAP-0006
+
+  - id: CAP-0006
+    name: MediateUniversalCognition
+    cognitive_contract: schemas/cognitive_envelope.json
+    category: kernel
+    status: validated
+    defined_by:
+      - DOC_UNIVERSAL_COGNITIVE_MODEL
+    implemented_by:
+      - organismo_cognitivo/core/cognitive_model.py
+      - organismo_cognitivo/core/memory_manager.py
+      - organismo_cognitivo/core/nervous_system.py
+      - organismo_cognitivo/core/vital_pulse.py
+    validated_by:
+      - tests/test_universal_cognitive_model.py
+    emits:
+      - cognition.envelope_created
+      - cognition.memory_admitted
+      - cognition.feedback_completed
+    consumes:
+      - stimulus.detected
+      - memory.retrieved
+      - agent.output
     requires: []

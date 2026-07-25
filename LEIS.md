@@ -1,17 +1,20 @@
 ---
 document: LEIS
 layer: Cosmos
-depends_on: []
+depends_on:
+  - CONSTITUTION
 consumed_by:
   - ENVIRONMENT
   - PROJECT_SEED
   - SOUL
   - DNA
+  - UNIVERSAL_COGNITIVE_MODEL
   - organismo_cognitivo_mestre
   - METABOLISM
   - CONSCIOUSNESS
   - EPISTEMOLOGY
   - MEMORY
+  - COLLECTIVE_INTELLIGENCE
   - GENESIS
 defines:
   - Leis fundamentais de existencia
@@ -84,6 +87,10 @@ Quanto maior o impacto potencial de uma acao e menor sua reversibilidade, maior 
 
 Um processo interrompido sem estado, contexto, integridade e rastreabilidade nao continua: ele recomeça. Continuidade cognitiva exige mecanismos deliberados de persistencia e restauracao.
 
+### Lei 13: Estruturacao cognitiva universal
+
+Toda informacao que influencia o Organismo possui identidade, finalidade possivel, origem, agencia, processo, recursos, situacao, temporalidade, escala, obstaculos, evidencias, consequencias e estado metacognitivo, ainda que parte desses aspectos seja desconhecida. O desconhecido deve ser representado, nunca omitido ou inventado.
+
 ## 3. Consequencias arquiteturais
 
 Estas leis exigem que o projeto tenha:
@@ -94,7 +101,9 @@ Estas leis exigem que o projeto tenha:
 - permissoes e auditoria antes de acoes de impacto;
 - ciclos de revisao, compactacao e recuperacao;
 - limites para autonomia e uso de recursos;
-- mecanismos de falha segura, reversao e degradacao controlada.
+- mecanismos de falha segura, reversao e degradacao controlada;
+- um nucleo cognitivo universal anterior a memoria, resposta e decisao;
+- um portao que rejeite novas escritas sem as dezesseis funcoes e o pipeline auditavel.
 
 ## 4. Governanca das leis
 

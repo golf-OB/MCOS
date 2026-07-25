@@ -87,6 +87,7 @@ def main():
         "Inicializacao": "#20B2AA",   # LightSeaGreen
         "Identidade": "#FF8C00",      # DarkOrange
         "Ontologia": "#228B22",       # ForestGreen
+        "CognicaoUniversal": "#7C3AED", # Violet
         "Constituicao": "#CD5C5C",    # IndianRed
         "Dinamica": "#BA55D3",        # MediumOrchid
         "Dinâmica": "#BA55D3",        # MediumOrchid
@@ -94,6 +95,7 @@ def main():
         "Consciência": "#FFD700",     # Gold
         "Epistemologia": "#DC143C",   # Crimson
         "Persistencia": "#8B4513",    # SaddleBrown
+        "Aprendizagem": "#008B8B",    # DarkCyan
         "Implementacao": "#4682B4",   # SteelBlue
         "Governanca": "#696969"       # DimGray
     }

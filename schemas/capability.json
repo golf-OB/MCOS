@@ -3,7 +3,7 @@
   "title": "Capability",
   "description": "Contrato formal de capacidade funcional do MCOS",
   "type": "object",
-  "required": ["id", "name", "category", "status", "defined_by", "implemented_by"],
+  "required": ["id", "name", "category", "status", "defined_by", "implemented_by", "cognitive_contract"],
   "properties": {
     "id": {
       "type": "string",
@@ -43,6 +43,9 @@
     "requires": {
       "type": "array",
       "items": { "type": "string" }
+    },
+    "cognitive_contract": {
+      "const": "schemas/cognitive_envelope.json"
     }
   }
 }

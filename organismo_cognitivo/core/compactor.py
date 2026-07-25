@@ -16,6 +16,7 @@ def compact_episodes(episodes: list[dict[str, Any]]) -> dict[str, Any]:
         if episode.get("knowledge_gap")
     ]
     source_event_ids = [episode["input_event_id"] for episode in episodes]
+    cognitive_envelopes = [episode["cognitive_envelope"] for episode in episodes]
     summary = f"{len(episodes)} episodio(s) consolidados; {len(gaps)} gap(s) de conhecimento aberto(s)."
 
     return {
@@ -28,6 +29,17 @@ def compact_episodes(episodes: list[dict[str, Any]]) -> dict[str, Any]:
             "end_event_id": source_event_ids[-1],
         },
         "source_event_ids": source_event_ids,
+        "cognitive_indexes": sorted(
+            {
+                index
+                for envelope in cognitive_envelopes
+                for index in envelope.get("indexes", [])
+            }
+        ),
+        "cognitive_dimensions": {
+            key: [envelope["dimensions"][key] for envelope in cognitive_envelopes]
+            for key in cognitive_envelopes[0]["dimensions"]
+        },
         "detected_patterns": [
             {
                 "pattern": "knowledge_gap_detected",

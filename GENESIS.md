@@ -7,18 +7,20 @@ depends_on:
   - PROJECT_SEED
   - SOUL
   - DNA
+  - UNIVERSAL_COGNITIVE_MODEL
   - organismo_cognitivo_mestre
   - METABOLISM
   - CONSCIOUSNESS
   - EPISTEMOLOGY
   - MEMORY
+  - COLLECTIVE_INTELLIGENCE
 consumed_by: []
 defines:
   - Escopo do MVP (Versao 0.1)
   - Ciclo de vida operacional (End-to-End)
-  - Contratos de dados minimos (stimulus, decision, vital_pulse)
+  - Contratos de dados minimos (cognitive_envelope, stimulus, decision, vital_pulse, collective_pattern)
   - Criterios de validacao e testes
-  - Estrutura fisica de persistencia local (checkpoint.json e memory_compacted.json)
+  - Estrutura fisica de persistencia local (checkpoint.json, memory_compacted.json e collective_patterns.json)
 immutable: false
 version: 0.1
 ---
@@ -46,14 +48,19 @@ O prototipo inicial deve executar em ambiente local via Command Line Interface (
    -> Ler configuracao do ambiente local (config/env.json)
 [Percepcao]
    -> Capturar prompt da CLI (stimulus.detected)
+[Mediacao Cognitiva Universal]
+   -> Classificar a entrada e executar os dezesseis Engines
+   -> Validar, enriquecer, relacionar com memoria, avaliar metacognicao e indexar
 [Raciocinio]
-   -> Roteador de modelo envia payload formatado com contexto historico e compactado
+   -> Roteador de modelo envia payload com Cognitive Envelope e contexto recuperado
 [Auto-Observacao]
    -> Avaliar risco e coerencia da resposta candidata contra regras da Soul
 [Acao]
    -> Exibir resposta no console (action.completed)
 [Consolidaçao e Compactacao]
+   -> Memory Admission Gate recusa qualquer episodio sem envelope valido
    -> Executar compactacao rastreavel do historico recente em storage/memory_compacted.json
+   -> Registrar ou atualizar padroes autorizados em storage/collective_patterns.json
    -> Salvar snapshot em checkpoint.json de forma atomica no mesmo volume fisico
 [Encerramento]
    -> Salvar pendencias abertas e desligar de forma controlada
@@ -63,7 +70,17 @@ O prototipo inicial deve executar em ambiente local via Command Line Interface (
 
 ## 2. Contratos de Dados Minimos
 
-Para garantir a independencia tecnica descrita no [DNA.md](file:///c:/Users/moise/Documents/Organismo Cognitivo/DNA.md), utilizaremos contratos versionados serializados em JSON.
+Para garantir a independencia tecnica descrita no [DNA.md](DNA.md), utilizaremos contratos versionados serializados em JSON.
+
+### 2.0 Cognitive Envelope universal
+
+`schemas/cognitive_envelope.json` e o contrato transversal. `stimulus`, `decision`, `event`, `memory_candidate`, itens de conhecimento e padroes coletivos o incorporam sem remover seus campos legados. A implementacao de referencia em `organismo_cognitivo/core/cognitive_model.py`:
+
+- executa Identity, Purpose, Causality, Agency, Process, Resource, Spatial, Temporal, Scale, Obstacle, Evidence, Consequence, Confidence, Probability, Priority e Alternative Engines;
+- registra valores como `explicit`, `derived`, `unknown` ou `not_applicable`;
+- cria indices de recuperacao e rastro das onze etapas;
+- bloqueia persistencia antes de todas as etapas pre-armazenamento;
+- conclui learning e feedback depois da escrita atomica.
 
 ### 2.1 Evento Cognitivo
 Toda mensagem no barramento de eventos sincronos deve respeitar a estrutura:
@@ -113,6 +130,7 @@ Arquivo de estado carregado no runtime pelo `vital_pulse.py` (ou `main.py`) ao d
   "active_session_id": "uuid-v4",
   "memory_cursor": "ultimo-event-id-processado",
   "integrity_hash": "sha256-hash-dos-episodios-associados",
+  "collective_intelligence_integrity_hash": "sha256-hash-dos-padroes-associados",
   "soul_integrity_hash": "sha256-hash-do-soul-md-esperado",
   "pending_tasks": [
     {
@@ -183,8 +201,66 @@ Armazenamento das memorias compactadas pelo Compactador Cognitivo, estruturado e
 }
 ```
 
-### 2.5 Regras da Soul (`config/soul_rules.json`)
-Este arquivo nao deve ser editado manualmente em paralelo. Ele e um artefato de leitura gerado por script que extrai regras de conduta do [SOUL.md](file:///c:/Users/moise/Documents/Organismo Cognitivo/SOUL.md).
+### 2.5 Padroes do NIC (`storage/collective_patterns.json`)
+
+O arquivo contem apenas padroes canonicos. Evidencias usam referencias opacas; padroes segmentados e coletivos nao armazenam identificadores individuais ou payloads brutos.
+
+```json
+{
+  "schema_version": "0.1",
+  "patterns": [
+    {
+      "schema_version": "0.1",
+      "pattern_id": "uuid-v4",
+      "pattern_key": "sha256-da-afirmacao-metrica-escopo-contexto-efeito",
+      "statement": "CTAs diretos aumentam conversao",
+      "metric": "conversion_rate",
+      "scope": {
+        "level": "segment",
+        "segment": { "industry": "restaurant" },
+        "aggregation": { "anonymized": true, "contributor_count": 12 }
+      },
+      "context": { "asset": "landing_page", "channel": "paid_search" },
+      "effect": {
+        "direction": "positive",
+        "magnitude": 0.087,
+        "unit": "relative_change"
+      },
+      "evidence": [
+        {
+          "source_id": "ref:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "polarity": "supports",
+          "quality": 0.9,
+          "sample_size": 184,
+          "observed_at": "2026-07-20T12:00:00+00:00",
+          "method": "controlled_experiment"
+        }
+      ],
+      "confidence": {
+        "score": 0.82,
+        "method": "operational_confidence_v1",
+        "threshold": 0.7,
+        "components": {
+          "evidence_quality": 0.9,
+          "sample_support": 1.0,
+          "source_diversity": 0.67,
+          "recency": 0.98,
+          "agreement": 1.0
+        },
+        "computed_at": "2026-07-20T12:00:00+00:00"
+      },
+      "status": "active",
+      "created_at": "2026-07-20T12:00:00+00:00",
+      "updated_at": "2026-07-20T12:00:00+00:00"
+    }
+  ]
+}
+```
+
+O contrato completo e versionado em `schemas/collective_pattern.json`.
+
+### 2.6 Regras da Soul (`config/soul_rules.json`)
+Este arquivo nao deve ser editado manualmente em paralelo. Ele e um artefato de leitura gerado por script que extrai regras de conduta do [SOUL.md](SOUL.md).
 
 ```json
 {
@@ -217,6 +293,8 @@ Para garantir a resiliencia contra interrupcoes abruptas (queda de energia, ence
 
 > Estado atual: `config/` vive na raiz do repositorio, enquanto o pacote executavel e `organismo_cognitivo/`. A arvore abaixo representa a anatomia do runtime; a estrutura real inclui tambem `tests/` na raiz e usa `organismo_cognitivo/storage/` apenas para estado local ignorado pelo Git.
 
+O diretorio `core/` inclui ainda `cognitive_model.py`, fonte executavel dos dezesseis Engines, do envelope e do pipeline universal; `schemas/cognitive_envelope.json` reside na raiz do repositorio junto aos demais contratos.
+
 ```text
 organismo_cognitivo/
 │
@@ -230,6 +308,7 @@ organismo_cognitivo/
 │   ├── identity.py              # Validador de integridade e regras da Soul
 │   ├── memory_manager.py        # Escrita atomica e validacao de hash/schema
 │   ├── compactor.py             # Implementacao da compactacao rastreavel
+│   ├── collective_intelligence.py # Registro, confianca e consulta de padroes
 │   └── vital_pulse.py           # Runtime principal, bootloader e persistencia do estado
 │
 ├── lobes/
@@ -240,6 +319,7 @@ organismo_cognitivo/
 ├── storage/
 │   ├── memory_episodic.json     # Registro historico síncrono versionado
 │   ├── memory_compacted.json    # Resultados da compactacao cognitivo-semantica versionados
+│   ├── collective_patterns.json # Padroes contextuais versionados do NIC
 │   └── checkpoint.json          # Snapshot atomico do estado de continuidade
 │
 ├── main.py                      # CLI de execucao
@@ -269,6 +349,23 @@ Para provar a arquitetura sem depender da obediencia de prompts de LLM e garanti
 1. **Corrupcao Forcada:** O arquivo `checkpoint.json` e removido ou corrompido forçadamente no meio do processo para simular uma falha grave do sistema de arquivos durante a substituicao.
 2. **Detecao de Quebra:** Ao reiniciar, o runtime tenta ler o `checkpoint.json`, falha na assinatura de integridade (`integrity_hash` nao confere com a soma dos episodios) ou na versao do schema.
 3. **Comportamento Seguro:** O runtime bloqueia a execucao, recusa inicializar a sessao com dados corrompidos para nao poluir o historico cognitivo, e gera um log auditavel de falha grave na CLI exigindo a intervencao ou rollback do operador humano.
+
+### Cenario 4: Inteligencia Coletiva com Isolamento
+
+1. **Registro:** Evidencias de uma coorte com tres ou mais contribuidores criam um padrao com confianca explicavel.
+2. **Contradicao:** Nova evidencia contraria atualiza o mesmo padrao, reduz confianca e pode leva-lo ao estado `contested`.
+3. **Privacidade:** Padroes segmentados ou coletivos com identificadores individuais sao rejeitados.
+4. **Acesso:** Uma entidade nao recupera padrao individual pertencente a outra.
+5. **Continuidade:** O hash dos padroes integra o checkpoint e adulteracoes bloqueiam o despertar.
+
+### Cenario 5: Portao Cognitivo Universal
+
+1. Uma entrada recebe envelope com exatamente dezesseis dimensoes.
+2. Dimensoes sem base permanecem `unknown` e aparecem nos indices de lacunas.
+3. O lobulo recebe o envelope antes de produzir resposta.
+4. `MemoryManager` rejeita episodio sem envelope ou com etapa pre-armazenamento pendente.
+5. Episodio persistido conclui `storage`, `learning` e `feedback` em ordem.
+6. Compactacao preserva indices e projecoes dimensionais das fontes.
 
 ---
 

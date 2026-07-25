@@ -34,7 +34,32 @@ version: 0.1
 
 ### Added
 
+- `UNIVERSAL_COGNITIVE_MODEL.md`, `README.md`, indice, glossario, visoes por subsistema e ADR-0003 como arquitetura canonica do Modelo Cognitivo Universal.
+- Dezesseis Engines permanentes e `Cognitive Envelope` versionado com lacunas explicitas, metacognicao, indices e rastro das onze etapas.
+- Implementacao `organismo_cognitivo/core/cognitive_model.py`, portao de admissao da memoria e mediacao previa do lobulo linguistico.
+- Schema `schemas/cognitive_envelope.json` incorporado a estimulos, decisoes, eventos, candidatos a memoria, conhecimento e padroes coletivos.
 - `CHANGELOG.md` como registro de evolucao do repositorio, separado da memoria cognitiva e da sequencia de boot.
+- `COLLECTIVE_INTELLIGENCE.md` e `RFC-0002_NUCLEO_INTELIGENCIA_COLETIVA.md` para separar padroes probabilisticos de memoria factual e conhecimento epistemico.
+- Contrato `schemas/collective_pattern.json`, persistencia atomica em `collective_patterns.json` e implementacao do NIC em `organismo_cognitivo/core/collective_intelligence.py`.
+- Registro, atualizacao por chave semantica, confianca operacional explicavel, decaimento temporal, contradicao e consulta contextual de padroes.
+- Capacidade `CAP-0005 LearnCollectivePatterns` e testes de privacidade, isolamento, obsolescencia, continuidade e deteccao de adulteracao.
+
+### Changed
+
+- A ontologia, o despertar e todos os orgaos cognitivos passam a depender do Modelo Cognitivo Universal entre DNA e Enciclopedia.
+- Memoria, compactacao, Inteligencia Coletiva, prompts de agentes, eventos e decisoes passam a preservar dimensoes universais sem remover campos legados.
+- As antigas perguntas dimensionais tornam-se apenas aliases pedagogicos de funcoes permanentes, nao um checklist opcional.
+- A ontologia e a sequencia de despertar agora posicionam a Inteligencia Coletiva depois de Epistemologia e Memoria e antes de Genesis.
+- A Constituicao foi conectada como primeira camada da sequencia de despertar, completando a dependencia ja declarada por `ontology.yaml`.
+- O checkpoint passou a proteger tambem o hash da persistencia de padroes; checkpoints antigos sem esse campo permanecem legiveis para migracao.
+- O dashboard e os geradores de grafo/dados passaram a reconhecer a camada `Aprendizagem` e a capacidade do NIC.
+- O gerador de dados deixou de abreviar IDs de camada de forma colisiva, ordena a travessia do repositorio e agora bloqueia qualquer `id` ou `org_id` duplicado.
+
+### Security
+
+- `dashboard/repo_data.json` deixa de incorporar configuracao local ignorada e memoria operacional privada; o gerador exclui `config/env.json` e `organismo_cognitivo/storage/`.
+- Padroes segmentados e coletivos exigem agregacao anonimizada e coorte minima de tres contribuidores.
+- Consultas impedem acesso a padroes individuais de outra entidade; eventos do NIC omitem identificadores individuais e evidencias brutas.
 
 ## [0.1.0] - 2026-07-17
 

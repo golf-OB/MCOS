@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cognitive_envelope.json",
+  "title": "UniversalCognitiveEnvelope",
+  "description": "Contrato canonico que impede informacao sem mediacao cognitiva de entrar na memoria do Organismo.",
+  "type": "object",
+  "properties": {
+    "model": { "const": "Universal Cognitive Model" },
+    "model_version": { "const": "1.0" },
+    "envelope_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "origin": { "type": "string", "minLength": 1 },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "content_type": { "type": "string", "minLength": 1 },
+        "sensitivity": { "type": "string", "minLength": 1 }
+      },
+      "required": ["kind", "content_type", "sensitivity"],
+      "additionalProperties": false
+    },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "identity": { "$ref": "#/definitions/dimension" },
+        "purpose": { "$ref": "#/definitions/dimension" },
+        "causality": { "$ref": "#/definitions/dimension" },
+        "agency": { "$ref": "#/definitions/dimension" },
+        "process": { "$ref": "#/definitions/dimension" },
+        "resources": { "$ref": "#/definitions/dimension" },
+        "space": { "$ref": "#/definitions/dimension" },
+        "time": { "$ref": "#/definitions/dimension" },
+        "scale": { "$ref": "#/definitions/dimension" },
+        "obstacles": { "$ref": "#/definitions/dimension" },
+        "evidence": { "$ref": "#/definitions/dimension" },
+        "consequences": { "$ref": "#/definitions/dimension" },
+        "confidence": { "$ref": "#/definitions/dimension" },
+        "probability": { "$ref": "#/definitions/dimension" },
+        "priority": { "$ref": "#/definitions/dimension" },
+        "alternatives": { "$ref": "#/definitions/dimension" }
+      },
+      "required": [
+        "identity",
+        "purpose",
+        "causality",
+        "agency",
+        "process",
+        "resources",
+        "space",
+        "time",
+        "scale",
+        "obstacles",
+        "evidence",
+        "consequences",
+        "confidence",
+        "probability",
+        "priority",
+        "alternatives"
+      ],
+      "additionalProperties": false
+    },
+    "relationships": {
+      "type": "object",
+      "properties": {
+        "memory_refs": { "type": "array", "items": { "type": "string" } },
+        "correlation_id": { "type": ["string", "null"] }
+      },
+      "required": ["memory_refs", "correlation_id"],
+      "additionalProperties": false
+    },
+    "metacognition": {
+      "type": "object",
+      "properties": {
+        "coverage": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "overall_confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "estimated_probability": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "priority_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "alternatives_considered": { "type": "array" },
+        "missing_dimensions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "identity", "purpose", "causality", "agency", "process", "resources",
+              "space", "time", "scale", "obstacles", "evidence", "consequences",
+              "confidence", "probability", "priority", "alternatives"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "coverage",
+        "overall_confidence",
+        "estimated_probability",
+        "priority_score",
+        "alternatives_considered",
+        "missing_dimensions"
+      ],
+      "additionalProperties": false
+    },
+    "indexes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "pipeline": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": { "$ref": "#/definitions/pipeline_stage" }
+    }
+  },
+  "required": [
+    "model",
+    "model_version",
+    "envelope_id",
+    "created_at",
+    "origin",
+    "classification",
+    "dimensions",
+    "relationships",
+    "metacognition",
+    "indexes",
+    "pipeline"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "json_value": {
+      "type": ["string", "number", "boolean", "object", "array", "null"]
+    },
+    "dimension": {
+      "type": "object",
+      "properties": {
+        "engine": { "type": "string", "pattern": "^[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)* Engine$" },
+        "layer": { "enum": ["structural", "analytical", "metacognitive"] },
+        "legacy_question": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["explicit", "derived", "unknown", "not_applicable"] },
+        "value": { "$ref": "#/definitions/json_value" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "evidence_refs": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["engine", "layer", "legacy_question", "status", "value", "confidence", "evidence_refs"],
+      "additionalProperties": false
+    },
+    "pipeline_stage": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "enum": [
+            "entry",
+            "classification",
+            "dimension_extraction",
+            "validation",
+            "enrichment",
+            "memory_relationship",
+            "metacognitive_evaluation",
+            "indexing",
+            "storage",
+            "learning",
+            "feedback"
+          ]
+        },
+        "status": { "enum": ["pending", "completed", "failed"] },
+        "completed_at": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "required": ["stage", "status", "completed_at"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CollectivePattern",
+  "description": "Padrao empirico contextual mantido pelo Nucleo de Inteligencia Coletiva.",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "pattern_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "pattern_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "statement": { "type": "string", "minLength": 1 },
+    "metric": { "type": "string", "minLength": 1 },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["individual", "segment", "collective"]
+        },
+        "owner_id": { "type": "string", "minLength": 1 },
+        "segment": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "aggregation": {
+          "type": "object",
+          "properties": {
+            "anonymized": { "const": true },
+            "contributor_count": { "type": "integer", "minimum": 3 }
+          },
+          "required": ["anonymized", "contributor_count"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["level"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "level": { "const": "individual" } } },
+          "then": { "required": ["owner_id"] }
+        },
+        {
+          "if": { "properties": { "level": { "const": "segment" } } },
+          "then": {
+            "required": ["segment", "aggregation"],
+            "not": { "required": ["owner_id"] }
+          }
+        },
+        {
+          "if": { "properties": { "level": { "const": "collective" } } },
+          "then": {
+            "required": ["aggregation"],
+            "not": {
+              "anyOf": [
+                { "required": ["owner_id"] },
+                { "required": ["segment"] }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean"]
+      }
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": ["positive", "negative", "neutral", "mixed"]
+        },
+        "magnitude": { "type": ["number", "null"] },
+        "unit": { "type": "string" }
+      },
+      "required": ["direction", "magnitude", "unit"],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^(ref:[0-9a-f]{64}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"
+          },
+          "polarity": {
+            "type": "string",
+            "enum": ["supports", "contradicts"]
+          },
+          "quality": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "sample_size": { "type": "integer", "minimum": 1 },
+          "observed_at": { "type": "string", "format": "date-time" },
+          "method": { "type": "string", "minLength": 1 }
+        },
+        "required": ["source_id", "polarity", "quality", "sample_size", "observed_at", "method"],
+        "additionalProperties": false
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "properties": {
+        "score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "method": { "const": "operational_confidence_v1" },
+        "threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "components": {
+          "type": "object",
+          "properties": {
+            "evidence_quality": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "sample_support": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "source_diversity": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "recency": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "agreement": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          },
+          "required": ["evidence_quality", "sample_support", "source_diversity", "recency", "agreement"],
+          "additionalProperties": false
+        },
+        "computed_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["score", "method", "threshold", "components", "computed_at"],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "string",
+      "enum": ["candidate", "active", "contested", "stale", "retired"]
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "cognitive_envelope": { "$ref": "cognitive_envelope.json" }
+  },
+  "required": [
+    "schema_version",
+    "pattern_id",
+    "pattern_key",
+    "statement",
+    "metric",
+    "scope",
+    "context",
+    "effect",
+    "evidence",
+    "confidence",
+    "status",
+    "created_at",
+    "updated_at",
+    "cognitive_envelope"
+  ],
+  "additionalProperties": false
+}

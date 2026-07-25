@@ -156,7 +156,7 @@ function renderRuntimeView(runtime) {
   document.getElementById('rt-stimuli').innerText = storage.stimuli || 0;
 
   const flowContainer = document.getElementById('boot-sequence-flow');
-  const bootList = runtime.boot_sequence || ["SOUL", "LEIS", "ENVIRONMENT", "DNA", "organismo_cognitivo_mestre", "CONSCIOUSNESS"];
+  const bootList = runtime.boot_sequence || ["CONSTITUTION", "LEIS", "ENVIRONMENT", "PROJECT_SEED", "SOUL", "DNA", "UNIVERSAL_COGNITIVE_MODEL", "organismo_cognitivo_mestre", "METABOLISM", "CONSCIOUSNESS", "EPISTEMOLOGY", "MEMORY", "COLLECTIVE_INTELLIGENCE", "GENESIS"];
 
   flowContainer.innerHTML = bootList.map((step, idx) => `
     <div class="boot-step-chip">

@@ -3,5 +3,37 @@
   "origin": "interface.cli",
   "content": "Como posso expandir os limites operacionais?",
   "urgency": "MEDIA",
-  "timestamp": "2026-07-17T12:00:00Z"
+  "timestamp": "2026-07-17T12:00:00Z",
+  "cognitive_envelope": {
+    "model": "Universal Cognitive Model",
+    "model_version": "1.0",
+    "envelope_id": "10000000-0000-4000-8000-000000000001",
+    "created_at": "2026-07-17T12:00:00Z",
+    "origin": "legacy_adapter:interface.cli",
+    "classification": {"kind": "stimulus", "content_type": "string", "sensitivity": "unclassified"},
+    "dimensions": {
+      "identity": {"engine": "Identity Engine", "layer": "structural", "legacy_question": "O que?", "status": "explicit", "value": {"record_id": "STI-0001", "summary": "Solicitacao de expansao de limites operacionais"}, "confidence": 1.0, "evidence_refs": []},
+      "purpose": {"engine": "Purpose Engine", "layer": "structural", "legacy_question": "Para que?", "status": "unknown", "value": null, "confidence": 0.0, "evidence_refs": []},
+      "causality": {"engine": "Causality Engine", "layer": "structural", "legacy_question": "Por que?", "status": "unknown", "value": null, "confidence": 0.0, "evidence_refs": []},
+      "agency": {"engine": "Agency Engine", "layer": "structural", "legacy_question": "Quem?", "status": "explicit", "value": ["interface.cli"], "confidence": 1.0, "evidence_refs": []},
+      "process": {"engine": "Process Engine", "layer": "structural", "legacy_question": "Como?", "status": "derived", "value": "legacy_adapter", "confidence": 1.0, "evidence_refs": []},
+      "resources": {"engine": "Resource Engine", "layer": "structural", "legacy_question": "Com que?", "status": "unknown", "value": null, "confidence": 0.0, "evidence_refs": []},
+      "space": {"engine": "Spatial Engine", "layer": "structural", "legacy_question": "Onde?", "status": "explicit", "value": "interface.cli", "confidence": 1.0, "evidence_refs": []},
+      "time": {"engine": "Temporal Engine", "layer": "structural", "legacy_question": "Quando?", "status": "explicit", "value": "2026-07-17T12:00:00Z", "confidence": 1.0, "evidence_refs": []},
+      "scale": {"engine": "Scale Engine", "layer": "structural", "legacy_question": "Quanto?", "status": "derived", "value": {"item_count": 1}, "confidence": 1.0, "evidence_refs": []},
+      "obstacles": {"engine": "Obstacle Engine", "layer": "analytical", "legacy_question": "O que impede?", "status": "unknown", "value": null, "confidence": 0.0, "evidence_refs": []},
+      "evidence": {"engine": "Evidence Engine", "layer": "analytical", "legacy_question": "Como saber?", "status": "explicit", "value": {"references": ["STI-0001"]}, "confidence": 1.0, "evidence_refs": ["STI-0001"]},
+      "consequences": {"engine": "Consequence Engine", "layer": "analytical", "legacy_question": "E depois?", "status": "unknown", "value": null, "confidence": 0.0, "evidence_refs": []},
+      "confidence": {"engine": "Confidence Engine", "layer": "metacognitive", "legacy_question": "Qual o grau de certeza?", "status": "derived", "value": 1.0, "confidence": 1.0, "evidence_refs": []},
+      "probability": {"engine": "Probability Engine", "layer": "metacognitive", "legacy_question": "Qual a chance?", "status": "derived", "value": 1.0, "confidence": 1.0, "evidence_refs": []},
+      "priority": {"engine": "Priority Engine", "layer": "metacognitive", "legacy_question": "Merece atencao agora?", "status": "explicit", "value": 0.5, "confidence": 1.0, "evidence_refs": []},
+      "alternatives": {"engine": "Alternative Engine", "layer": "metacognitive", "legacy_question": "Existe opcao melhor?", "status": "derived", "value": ["clarify", "investigate", "defer"], "confidence": 0.5, "evidence_refs": []}
+    },
+    "relationships": {"memory_refs": [], "correlation_id": "STI-0001"},
+    "metacognition": {"coverage": 0.6875, "overall_confidence": 1.0, "estimated_probability": 1.0, "priority_score": 0.5, "alternatives_considered": ["clarify", "investigate", "defer"], "missing_dimensions": ["purpose", "causality", "resources", "obstacles", "consequences"]},
+    "indexes": ["identity:stimulus", "agent:interface.cli", "time:2026-07-17", "priority:medium", "unknown:purpose", "unknown:causality", "unknown:resources", "unknown:obstacles", "unknown:consequences"],
+    "pipeline": [
+      {"stage": "entry", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "classification", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "dimension_extraction", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "validation", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "enrichment", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "memory_relationship", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "metacognitive_evaluation", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "indexing", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "storage", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "learning", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}, {"stage": "feedback", "status": "completed", "completed_at": "2026-07-17T12:00:00Z"}
+    ]
+  }
 }

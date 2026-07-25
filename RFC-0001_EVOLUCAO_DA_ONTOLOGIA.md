@@ -5,6 +5,8 @@
 **Versão:** 0.1
 **Objetivo:** Evoluir a ontologia para que ela deixe de ser apenas documentação e se torne um sistema formal, auditável e compilável.
 
+> Atualização de 2026-07-20: o ADR-0003 materializa parte desta proposta por meio do Modelo Cognitivo Universal, do `Cognitive Envelope`, de schemas executáveis e do portão de memória. Esta RFC permanece como histórico e direção evolutiva; conflitos normativos posteriores são resolvidos pelo ADR-0003 e por `UNIVERSAL_COGNITIVE_MODEL.md`.
+
 ---
 
 # Motivação

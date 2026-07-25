@@ -15,6 +15,7 @@
     "justification": { "type": "string" },
     "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
     "risks": { "type": "string" },
+    "cognitive_envelope": { "$ref": "cognitive_envelope.json" },
     "action": {
       "type": "object",
       "properties": {
@@ -40,6 +41,6 @@
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
     }
   },
-  "required": ["id", "stimulus_id", "goal", "justification", "confidence", "action", "status", "timestamp"],
+  "required": ["id", "stimulus_id", "goal", "justification", "confidence", "action", "status", "timestamp", "cognitive_envelope"],
   "additionalProperties": false
 }

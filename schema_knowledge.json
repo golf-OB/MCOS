@@ -41,8 +41,9 @@
       "items": { "type": "string", "pattern": "^KNW-\\d{4}$" }
     },
     "affects_architecture": { "type": "boolean" },
-    "content": { "type": "string" }
+    "content": { "type": "string" },
+    "cognitive_envelope": { "$ref": "schemas/cognitive_envelope.json" }
   },
-  "required": ["id", "type", "evidence", "confidence", "sources", "state", "last_verified", "affects_architecture"],
+  "required": ["id", "type", "evidence", "confidence", "sources", "state", "last_verified", "affects_architecture", "cognitive_envelope"],
   "additionalProperties": false
 }

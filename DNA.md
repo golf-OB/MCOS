@@ -7,17 +7,20 @@ depends_on:
   - PROJECT_SEED
   - SOUL
 consumed_by:
+  - UNIVERSAL_COGNITIVE_MODEL
   - organismo_cognitivo_mestre
   - METABOLISM
   - CONSCIOUSNESS
   - EPISTEMOLOGY
   - MEMORY
+  - COLLECTIVE_INTELLIGENCE
   - GENESIS
 defines:
   - Anatomia de alto nivel do Organismo
-  - Orgaos cognitivos (Percepcao, Razao, Memoria, Compactador, Pulso Vital)
+  - Orgaos cognitivos (Universal Cognitive Core, Percepcao, Razao, Memoria, Inteligencia Coletiva, Compactador, Pulso Vital)
   - Interfaces cognitivas e contratos primarios
   - Canais sensoriais (Percepcao) e motores (Acao) desacoplados
+  - Portao universal anterior a memoria, agentes, raciocinio, planejamento e decisao
 immutable: true
 version: 0.1
 ---
@@ -53,6 +56,12 @@ O DNA deve responder:
                               v
                   SISTEMA NERVOSO COGNITIVO
                               |
+                              v
+                   UNIVERSAL COGNITIVE CORE
+  Identity | Purpose | Causality | Agency | Process | Resource
+   Spatial | Temporal | Scale | Obstacle | Evidence | Consequence
+          Confidence | Probability | Priority | Alternative
+                              |
      +------------------------+------------------------+
      |                        |                        |
      v                        v                        v
@@ -63,8 +72,12 @@ O DNA deve responder:
                               v
                     COMPACTADOR COGNITIVO
                               |
-                              v
-                     NUCLEO DE IDENTIDADE
+             +----------------+----------------+
+             |                                 |
+             v                                 v
+   NUCLEO DE IDENTIDADE        NUCLEO DE INTELIGENCIA COLETIVA
+             |                                 |
+             +----------------+----------------+
                               |
                               v
                     NEOCORTEX ARTIFICIAL
@@ -112,6 +125,9 @@ Orgaos nao devem depender diretamente da implementacao interna uns dos outros. C
 - `presence.inferred`
 - `memory.candidate_created`
 - `knowledge.conflict_detected`
+- `collective_intelligence.pattern_created`
+- `collective_intelligence.pattern_updated`
+- `collective_intelligence.recommendation_generated`
 - `question.opened`
 - `hypothesis.proposed`
 - `decision.pending_approval`
@@ -125,6 +141,21 @@ Orgaos nao devem depender diretamente da implementacao interna uns dos outros. C
 - Todo evento relevante carrega origem, horario, escopo, confianca e classificacao de sensibilidade quando aplicavel.
 - Eventos que podem gerar acao externa devem carregar correlacao com uma decisao, permissao e trilha de auditoria.
 - Falha de um consumidor nao pode apagar silenciosamente o evento de origem.
+
+### 3.2.1 Universal Cognitive Core
+
+**Responsabilidade:** mediar toda unidade de informacao por dezesseis Engines permanentes, produzir o `Cognitive Envelope`, explicitar lacunas, criar indices e controlar o pipeline anterior a memoria, agentes, raciocinio, planejamento e decisao.
+
+**Nao faz:** decidir sozinho, promover informacao a conhecimento, substituir Soul, armazenar memoria ou fabricar dimensoes ausentes.
+
+**Invariantes:**
+
+- as dezesseis funcoes sempre existem no envelope;
+- `unknown` e resultado valido e indexavel;
+- nenhuma nova escrita cognitiva contorna o Memory Admission Gate;
+- confianca, probabilidade, evidencia e causalidade preservam semanticas distintas;
+- todo agente consome o envelope antes de responder e devolve sua saida para nova mediacao;
+- alteracao da lista ou semantica de Engines e mudanca de DNA com migracao versionada.
 
 ### 3.3 Pulso Vital e Runtime
 
@@ -219,7 +250,24 @@ experiencia
 - O processo deve registrar o que foi unido, removido, enfraquecido ou promovido.
 - O Compactador pode propor que uma experiencia afete modelos ou principios; apenas a governanca apropriada pode efetivar essa mudanca.
 
-### 3.8 Neocortex Artificial
+### 3.9 Nucleo de Inteligencia Coletiva
+
+**Responsabilidade:** comparar evidencias entre experiencias e manter padroes empiricos contextuais, probabilisticos e revisaveis para consulta por outros orgaos.
+
+O NIC recebe estatisticas e referencias ja minimizadas por produtores autorizados. Ele calcula confianca operacional, preserva contradicoes, aplica decaimento temporal e controla os escopos individual, segmentado e coletivo.
+
+**Nao faz:** armazenar o historico bruto, declarar causalidade, reescrever conhecimento epistemico, modificar identidade, tomar a decisao final ou executar acoes.
+
+**Invariantes:**
+
+- todo padrao declara contexto, escopo, evidencia, atualidade e confianca explicavel;
+- consultas individuais nunca recuperam padroes individuais de outra entidade;
+- padroes segmentados e coletivos nao carregam identidade ou payload bruto de participantes;
+- contradicao reduz confianca ou contesta o padrao sem apagar evidencias;
+- recomendacoes do NIC passam pelo Motor de Decisao e pelas permissoes normais;
+- a implementacao concreta segue `COLLECTIVE_INTELLIGENCE.md`.
+
+### 3.10 Neocortex Artificial
 
 **Responsabilidade:** coordenar capacidades de alto nivel por meio de lobulos especializados. Os lobulos podem usar LLMs, modelos locais, sistemas simbolicos, classificadores, buscadores, simuladores ou combinacoes deles.
 
@@ -240,13 +288,13 @@ Lobulos iniciais:
 
 Nenhum lobulo pode promover seu proprio resultado a verdade final. Resultados passam por validacao proporcional ao risco, memoria, identidade, permissoes e motor de decisao.
 
-### 3.9 Roteador de Modelos
+### 3.11 Roteador de Modelos
 
 **Responsabilidade:** selecionar a capacidade mais adequada para cada tarefa sem expor dependencia de fornecedor ao restante do Organismo.
 
 O roteador deve considerar qualidade historica, custo, latencia, privacidade, contexto necessario, disponibilidade, especializacao, limites de uso e risco da tarefa. Pode pedir respostas concorrentes a varios modelos e encaminhar divergencias para verificacao, sem transformar votacao simples em verdade.
 
-### 3.10 Lóbulo de Auto-Observacao e Sistema Imunologico Cognitivo
+### 3.12 Lóbulo de Auto-Observacao e Sistema Imunologico Cognitivo
 
 **Responsabilidade:** fiscalizar pensamentos, memorias, hipoteses, planos, decisoes e padroes internos para identificar incoerencia, confianca excessiva, viés, contamincao de dados, conflito com principios, uso ineficiente de recursos ou repeticao de erro.
 
@@ -257,7 +305,7 @@ Ele opera em dois niveis:
 
 O sistema imunologico cognitivo nao apaga automaticamente ideias discordantes. Ele as classifica, isola quando necessario e cria condicoes para investigacao ou reavaliacao. Isso protege o sistema tanto de dogmatismo quanto de supressao precipitada de hipoteses incomuns.
 
-### 3.11 Laboratorio Cognitivo
+### 3.13 Laboratorio Cognitivo
 
 **Responsabilidade:** transformar lacunas, contradicoes e observacoes em hipoteses testaveis.
 
@@ -270,13 +318,13 @@ observacao -> pergunta -> hipotese -> predicao -> teste/consulta -> resultado
 
 O Laboratorio Cognitivo nao cria "novas leis da natureza". Ele descobre regularidades, modelos e principios operacionais no ambiente acessivel, sempre marcando escopo, evidencia e limites.
 
-### 3.12 Agenda Cognitiva e Curiosidade Ativa
+### 3.14 Agenda Cognitiva e Curiosidade Ativa
 
 **Responsabilidade:** manter perguntas abertas e orientar aprendizagem autonoma dentro de orcamento, prioridades e permissoes.
 
 Uma entrada de agenda inclui: pergunta, origem, relevancia, impacto esperado, urgencia, evidencias existentes, proxima acao sugerida, custo estimado, permissao necessaria e condicao de encerramento.
 
-### 3.13 Motor de Decisao e Acao
+### 3.15 Motor de Decisao e Acao
 
 **Responsabilidade:** converter opcoes avaliadas em recomendacoes, pedidos de aprovacao ou acoes permitidas.
 
@@ -291,7 +339,7 @@ Decisoes devem combinar, no minimo:
 - impacto no usuario, em terceiros e no ambiente;
 - alternativas e consequencias de nao agir.
 
-### 3.14 Interfaces e Atuadores
+### 3.16 Interfaces e Atuadores
 
 **Responsabilidade:** permitir que o Organismo perceba e se expresse por voz, texto, imagem, painel visual, sensores e ferramentas autorizadas.
 
@@ -327,8 +375,10 @@ Essas dimensoes formam o **Campo Cognitivo**: uma representacao do estado intern
 ```text
 estimulo
   -> percepcao estruturada
+  -> classificacao e execucao dos dezesseis Engines
+  -> validacao, enriquecimento e relacao com memoria
+  -> avaliacao metacognitiva e indexacao
   -> contexto e memoria relevante
-  -> avaliacao de objetivos, permissoes e ambiente
   -> roteamento aos lobulos necessarios
   -> geracao de opcoes ou resposta
   -> auto-observacao e validacao proporcional ao risco
@@ -342,9 +392,10 @@ estimulo
 ```text
 eventos recentes
   -> candidatos a memoria
-  -> deduplicacao e classificacao
-  -> verificacao de fonte, privacidade e contradicoes
-  -> resumo, indexacao e relacionamento semantico
+  -> validacao do Cognitive Envelope
+  -> deduplicacao e agrupamento multidimensional
+  -> verificacao de fonte, privacidade e contradicoes por funcao
+  -> resumo, indexacao e relacionamento semantico preservando divergencias
   -> atualizacao de confianca
   -> arquivamento, expiracao ou consolidacao
 ```
@@ -430,6 +481,7 @@ Este DNA deve permanecer coerente com:
 - `ENVIRONMENT.md`: capacidades e limites concretos do ambiente atual;
 - `PROJECT_SEED.md`: contexto e vocabulario de inicializacao;
 - `SOUL.md`: identidade, principios e limites permanentes;
+- `UNIVERSAL_COGNITIVE_MODEL.md`: funcoes, envelope, pipeline e portao de admissao;
 - `MEMORY.md`: regras de preservacao, compactacao, recuperacao e esquecimento da experiencia;
 - `organismo_cognitivo_mestre.md`: fonte de verdade integrada;
 - futuras especificacoes de memoria, eventos, identidade, seguranca, permissoes, interface, avaliacao e infraestrutura.

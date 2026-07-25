@@ -7,15 +7,18 @@ depends_on:
   - PROJECT_SEED
   - SOUL
   - DNA
+  - UNIVERSAL_COGNITIVE_MODEL
 consumed_by:
   - METABOLISM
   - CONSCIOUSNESS
   - EPISTEMOLOGY
   - MEMORY
+  - COLLECTIVE_INTELLIGENCE
   - GENESIS
 defines:
   - Consolidaçao teorica e pratica do Organismo
   - Integracao entre orgaos e ciclos cognitivos
+  - Mediacao universal de toda informacao por funcoes cognitivas permanentes
   - Roteamento e arquitetura de decisao
   - Validacao e controle etico de decisoes operacionais (Soul + Leis de identidade)
 immutable: false
@@ -31,9 +34,9 @@ version: 0.1
 
 **Status:** fundacao arquitetural inicial.
 
-**Autoridade:** este documento nao substitui as camadas fundadoras. Ele as integra, relaciona e torna navegaveis. Em caso de ambiguidade, `LEIS.md` prevalece para restricoes universais; `ENVIRONMENT.md` para capacidades e limites concretos; `SOUL.md` para identidade e principios; `DNA.md` para arquitetura primaria. Este arquivo e a enciclopedia que mostra como essas camadas se tornam comportamento, memoria, produto e evolucao.
+**Autoridade:** este documento nao substitui as camadas fundadoras. Ele as integra, relaciona e torna navegaveis. Em caso de ambiguidade, `CONSTITUTION.md` prevalece para governanca soberana; `LEIS.md` para restricoes universais; `ENVIRONMENT.md` para capacidades e limites concretos; `SOUL.md` para identidade e principios; `DNA.md` para arquitetura primaria. Este arquivo e a enciclopedia que mostra como essas camadas se tornam comportamento, memoria, produto e evolucao.
 
-**Ponto de entrada:** em uma nova sessao, leia `PROJECT_SEED.md` e siga sua ordem de despertar. A sequencia e `LEIS.md`, `ENVIRONMENT.md`, `PROJECT_SEED.md`, `SOUL.md`, `DNA.md`, este documento, `METABOLISM.md`, `CONSCIOUSNESS.md`, `EPISTEMOLOGY.md`, `MEMORY.md` e, por fim, a memoria operacional persistida. Nenhuma implementacao deve contradizer essas camadas sem uma alteracao documentada.
+**Ponto de entrada:** em uma nova sessao, leia `PROJECT_SEED.md` e siga sua ordem de despertar. A sequencia e `CONSTITUTION.md`, `LEIS.md`, `ENVIRONMENT.md`, `PROJECT_SEED.md`, `SOUL.md`, `DNA.md`, `UNIVERSAL_COGNITIVE_MODEL.md`, este documento, `METABOLISM.md`, `CONSCIOUSNESS.md`, `EPISTEMOLOGY.md`, `MEMORY.md`, `COLLECTIVE_INTELLIGENCE.md`, `GENESIS.md` e, por fim, a memoria operacional persistida. Nenhuma implementacao deve contradizer essas camadas sem uma alteracao documentada.
 
 ---
 
@@ -94,19 +97,26 @@ O cerebro humano e uma referencia rica porque resolve problemas reais de memoria
 
 ## 5. Ontologia fundamental
 
-O projeto adota uma ordem de dependencia. Cada camada responde a uma pergunta propria e nao deve ser confundida com as demais.
+O projeto adota uma ordem de dependencia. Cada camada exerce uma funcao propria e nao deve ser confundida com as demais.
 
-| Ordem | Camada | Pergunta respondida | Documento | Natureza da mudanca |
+| Ordem | Camada | Funcao arquitetural | Documento | Natureza da mudanca |
 | --- | --- | --- | --- | --- |
-| 0 | Leis | Em que universo existo? | `LEIS.md` | Quase imutavel. |
-| 1 | Ambiente | Onde existo agora? | `ENVIRONMENT.md` | Muda com infraestrutura, contexto e capacidade. |
-| 2 | Semente | Como desperto dentro deste projeto? | `PROJECT_SEED.md` | Muda quando o protocolo de inicializacao amadurece. |
-| 3 | Soul | Quem sou e o que nao posso trair? | `SOUL.md` | Raramente, por governanca explicita. |
-| 4 | DNA | Como sou construido? | `DNA.md` | Evolui por decisao arquitetural rastreavel. |
-| 5 | Enciclopedia | Como tudo se integra? | Este documento | Evolui continuamente sem substituir as camadas anteriores. |
-| 6 | Memoria | O que vivi, aprendi e ainda preciso investigar? | `MEMORY.md` e persistencia operacional. | Evolui continuamente sob politicas de retencao e auditoria. |
+| 0 | Constituicao | Quais principios soberanos governam o sistema? | `CONSTITUTION.md` | Somente por emenda constitucional. |
+| 1 | Leis | Em que universo existo? | `LEIS.md` | Quase imutavel. |
+| 2 | Ambiente | Onde existo agora? | `ENVIRONMENT.md` | Muda com infraestrutura, contexto e capacidade. |
+| 3 | Semente | Como desperto dentro deste projeto? | `PROJECT_SEED.md` | Muda quando o protocolo de inicializacao amadurece. |
+| 4 | Soul | Quem sou e o que nao posso trair? | `SOUL.md` | Raramente, por governanca explicita. |
+| 5 | DNA | Como sou construido? | `DNA.md` | Evolui por decisao arquitetural rastreavel. |
+| 6 | Cognicao Universal | Estruturar toda informacao pelas dezesseis funcoes permanentes. | `UNIVERSAL_COGNITIVE_MODEL.md` | Muda como DNA, com schema e migracao. |
+| 7 | Enciclopedia | Integrar todas as camadas. | Este documento | Evolui continuamente sem substituir as camadas anteriores. |
+| 8 | Metabolismo | Transformar recursos em trabalho. | `METABOLISM.md` | Evolui com os ciclos operacionais. |
+| 9 | Consciencia | Regular foco e atencao. | `CONSCIOUSNESS.md` | Evolui com os mecanismos de foco. |
+| 10 | Epistemologia | Qualificar o conhecimento. | `EPISTEMOLOGY.md` | Evolui por revisao epistemica. |
+| 11 | Memoria | Preservar experiencia mediada. | `MEMORY.md` e persistencia operacional. | Evolui sob politicas de retencao e auditoria. |
+| 12 | Inteligencia Coletiva | Manter regularidades empiricas contextuais. | `COLLECTIVE_INTELLIGENCE.md` | Evolui por evidencia agregada e revisao. |
+| 13 | Genesis | Implementar o primeiro ciclo. | `GENESIS.md` | Evolui com a implementacao verificavel. |
 
-As Leis nao pertencem ao Organismo: elas descrevem as condicoes sob as quais ele pode existir. O Ambiente instancia essas condicoes em recursos e limites reais. A Semente permite que uma LLM ou colaborador recupere a ordem correta. Soul preserva a identidade. DNA define a anatomia. Memoria registra experiencia. A Enciclopedia conecta todas essas camadas sem confundi-las.
+A Constituicao governa o ecossistema. As Leis descrevem as condicoes sob as quais o Organismo pode existir. O Ambiente instancia essas condicoes em recursos e limites reais. A Semente permite que uma LLM ou colaborador recupere a ordem correta. Soul preserva a identidade. DNA define a anatomia. O Modelo Cognitivo Universal medeia toda informacao. Memoria registra experiencia ja estruturada. O NIC mantem padroes derivados dessa experiencia. A Enciclopedia conecta todas essas camadas sem confundi-las.
 
 Da interacao entre DNA, Soul, memoria e ambiente surgem padroes operacionais que podem ser chamados de personalidade emergente. Esses padroes podem evoluir; a identidade fundamental nao deve mudar silenciosamente.
 
@@ -186,8 +196,13 @@ Informacoes novas, suspeitas, contraditorias ou potencialmente influentes entram
 Ambiente
   -> Consciencia do Ambiente
   -> Sistema Nervoso Cognitivo
-  -> Percepcao / Memoria / Pulso Vital
+  -> Percepcao / Pulso Vital
+  -> Universal Cognitive Core
+  -> Contexto / Raciocinio / Planejamento / Decisao
+  -> Portao de Admissao da Memoria
+  -> Memoria
   -> Compactador Cognitivo
+  -> Nucleo de Inteligencia Coletiva
   -> Identidade e Campo Cognitivo
   -> Lobulos especializados e Laboratorio Cognitivo
   -> Auto-Observacao e Motor de Decisao
@@ -204,8 +219,11 @@ Ambiente
 | Pulso Vital | Mantem ciclos, saude, filas, manutencao, consolidacao e continuidade. |
 | Consciencia do Ambiente | Representa recursos, limites, ferramentas, sensores, permissoes e contexto atual. |
 | Percepcao | Converte sinais externos e internos em observacoes estruturadas. |
+| Universal Cognitive Core | Executa os dezesseis Engines, produz o envelope, explicita lacunas e governa o pipeline. |
+| Portao de Admissao da Memoria | Impede persistencia de informacao sem mediacao e indexacao validas. |
 | Memoria Global | Mantem memoria de trabalho, episodica, semantica, procedimental, identitaria e de auditoria. |
 | Compactador Cognitivo | Reduz representacoes preservando padroes, procedencia, incerteza, excecoes e capacidade de recuperacao. |
+| Nucleo de Inteligencia Coletiva | Mantem padroes empiricos contextuais, atualiza confianca e protege os escopos individual, segmentado e coletivo. |
 | Neocortex Artificial | Coordena capacidades de alto nivel por lobulos especializados. |
 | Roteador de Modelos | Escolhe capacidades/modelos conforme tarefa, custo, privacidade, qualidade e disponibilidade. |
 | Auto-Observacao | Detecta erro, vies, conflito, confianca inadequada e desalinhamento. |
@@ -266,6 +284,21 @@ experiencia
 
 Esquecer e uma funcao de saude cognitiva. O sistema pode expirar dados, reduzir prioridade, resumir detalhes, desindexar, arquivar, anonimizar ou eliminar registros de acordo com valor, custo, seguranca e politicas de retencao. Memoria quase perfeita sem priorizacao pode se tornar ruido, risco de privacidade e perda de capacidade decisoria.
 
+### 9.5 Inteligencia Coletiva
+
+Experiencias comparaveis podem sustentar padroes sobre campanhas, interfaces, modelos, nichos, processos e resultados. Esses padroes pertencem ao NIC, nao a memoria bruta. Cada um declara afirmacao, metrica, contexto, escopo, amostra, efeito, evidencias, contradicoes, atualidade e confianca explicavel.
+
+```text
+episodios e resultados
+  -> evidencias minimizadas
+  -> padroes individuais, segmentados ou coletivos
+  -> recuperacao contextual
+  -> recomendacao ao Motor de Decisao
+  -> resultado observado e nova revisao
+```
+
+Padroes individuais permanecem isolados. Padroes segmentados e coletivos usam somente agregados anonimizados e nunca permitem reconstruir participantes. Um padrao orienta, mas nao decide nem prova causalidade.
+
 ---
 
 ## 10. Decisao e acao
@@ -281,6 +314,8 @@ Decidir nao significa escolher a primeira resposta convincente. Uma decisao rele
 - consequencias de agir, adiar ou nao agir.
 
 O resultado pode ser uma recomendacao, um pedido de esclarecimento, uma solicitacao de autorizacao, uma acao automatica dentro de escopo permitido ou uma decisao de nao agir. "Nao agir" e uma decisao valida quando informacao, permissao ou beneficio forem insuficientes.
+
+Toda decisao registra o `Cognitive Envelope` que existia no momento da escolha. Evidencia, confianca e probabilidade permanecem campos semanticamente distintos; as alternativas rejeitadas e as consequencias esperadas nao podem ser reconstruidas apenas depois do resultado.
 
 ### Politica de autonomia graduada
 
@@ -396,15 +431,21 @@ O Organismo deve ser especialmente cuidadoso com voz, imagem, localizacao, prese
 
 ### 15.1 Hierarquia de documentos
 
-0. `LEIS.md`: restricoes universais sob as quais o Organismo pode existir.
-1. `ENVIRONMENT.md`: capacidades e limites concretos do ambiente atual.
-2. `PROJECT_SEED.md`: protocolo de despertar e reidratacao de contexto.
-3. `SOUL.md`: identidade, missao e principios permanentes.
-4. `DNA.md`: arquitetura primaria e orgaos fundamentais.
-5. `organismo_cognitivo_mestre.md`: enciclopedia integradora e fonte de verdade de alto nivel.
-6. `MEMORY.md` e memoria operacional persistida: experiencia, compactacao, eventos, modelos, seguranca, permissoes, interfaces, avaliacao, infraestrutura e protocolos.
-7. `CHANGELOG.md`: historico auditavel das mudancas no repositorio. E um artefato de governanca externo a cadeia cognitiva; nao participa do despertar nem substitui memoria.
-8. Implementacao e testes: devem demonstrar conformidade com todas as camadas anteriores.
+0. `CONSTITUTION.md`: principios soberanos de governanca do ecossistema.
+1. `LEIS.md`: restricoes universais sob as quais o Organismo pode existir.
+2. `ENVIRONMENT.md`: capacidades e limites concretos do ambiente atual.
+3. `PROJECT_SEED.md`: protocolo de despertar e reidratacao de contexto.
+4. `SOUL.md`: identidade, missao e principios permanentes.
+5. `DNA.md`: arquitetura primaria e orgaos fundamentais.
+6. `UNIVERSAL_COGNITIVE_MODEL.md`: funcoes permanentes, envelope, pipeline e portao de memoria.
+7. `organismo_cognitivo_mestre.md`: enciclopedia integradora e fonte de verdade de alto nivel.
+8. `METABOLISM.md` e `CONSCIOUSNESS.md`: dinamica, foco e estado ativo.
+9. `EPISTEMOLOGY.md`: validacao e governanca do conhecimento.
+10. `MEMORY.md` e memoria operacional persistida: experiencia, compactacao e continuidade.
+11. `COLLECTIVE_INTELLIGENCE.md`: padroes probabilisticos derivados de evidencias agregadas.
+12. `GENESIS.md`: implementacao verificavel do primeiro ciclo.
+13. `CHANGELOG.md`: historico auditavel externo a cadeia cognitiva.
+14. Implementacao e testes: devem demonstrar conformidade com todas as camadas anteriores.
 
 ### 15.2 Regras de mudanca
 
@@ -419,20 +460,20 @@ Toda mudanca arquitetural relevante deve incluir:
 7. decisao, responsavel e data.
 8. entrada correspondente em `CHANGELOG.md` apos a mudanca ser implementada e validada.
 
-### 15.3 Mapa de especificacoes a derivar
+### 15.3 Mapa de especificacoes consolidadas e lacunas
 
-| Area | Documento futuro | Pergunta principal |
+| Area | Especificacao atual | Lacunas futuras |
 | --- | --- | --- |
-| Fundacao | `vision.md`, `glossary.md`, `constitution.md` | Por que existe e quais termos tem significado oficial? |
-| Arquitetura | `components.md`, `event-system.md`, `lifecycle.md`, `state-machine.md` | Quais orgaos existem e como cooperam? |
-| Cognicao | `identity.md`, `memory.md`, `reasoning.md`, `attention.md`, `planning.md`, `decision-engine.md` | Como percebe, lembra, pensa e decide? |
-| Metacognicao | `reflection.md`, `metacognition.md`, `self-observation.md`, `laboratory.md` | Como se observa, testa e corrige? |
-| Conhecimento | `knowledge.md`, `retrieval.md`, `consolidation.md`, `compaction.md`, `forgetting.md`, `world-model.md` | Como transforma experiencia em conhecimento sem perder contexto? |
-| Execucao | `agents.md`, `tools.md`, `skills.md`, `executor.md`, `scheduler.md` | Como age no mundo com seguranca? |
-| Interface | `conversation.md`, `voice.md`, `multimodal.md`, `ui.md`, `presence.md` | Como conversa, percebe e se torna observavel? |
-| Seguranca | `safety.md`, `permissions.md`, `privacy.md`, `audit.md` | Como protege pessoas, dados e ambiente? |
-| Engenharia | `api.md`, `database.md`, `storage.md`, `observability.md`, `deployment.md` | Como a arquitetura vira sistema confiavel? |
-| Avaliacao | `metrics.md`, `evaluation.md`, `experiments.md`, `roadmap.md` | Como sabemos se esta evoluindo? |
+| Fundacao | `README.md`, `CONSTITUTION.md`, `SOUL.md`, `docs/GLOSSARY.md` | Visao de longo prazo versionada. |
+| Arquitetura | `DNA.md`, `UNIVERSAL_COGNITIVE_MODEL.md`, `docs/ARCHITECTURE.md`, `docs/COGNITIVE_ENGINE.md` | Maquinas de estado e contratos de eventos mais profundos. |
+| Cognicao | `docs/IDENTITY.md`, `docs/REASONING.md`, `docs/PLANNER.md`, `docs/DECISION_ENGINE.md`, `docs/CONTEXT_ENGINE.md` | Avaliacao comparativa de estrategias de raciocinio. |
+| Metacognicao | `docs/REFLECTION.md`, `docs/SELF_OBSERVATION.md` | Laboratorio de hipoteses e calibracao continua. |
+| Conhecimento | `EPISTEMOLOGY.md`, `MEMORY.md`, `docs/KNOWLEDGE.md`, `docs/MEMORY_CONSOLIDATION.md` | Politicas formais de retencao por dominio. |
+| Aprendizado | `COLLECTIVE_INTELLIGENCE.md`, `docs/LEARNING.md` | Deteccao automatica avaliada contra linhas de base. |
+| Execucao | `docs/AGENTS.md`, `GENESIS.md` | Scheduler, executor e permissoes tipadas. |
+| Produto e interface | `docs/PRODUCT.md`, design system e dashboard | Conversacao, voz e multimodalidade acessiveis. |
+| Seguranca | Constituicao, Soul, schemas e validadores | Modelo de ameacas e auditoria dedicados. |
+| Avaliacao | `tests/`, validadores e `CHANGELOG.md` | Metricas longitudinais, experimentos e roadmap. |
 
 ---
 

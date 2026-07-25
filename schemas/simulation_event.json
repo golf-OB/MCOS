@@ -10,7 +10,8 @@
     "source",
     "target",
     "status",
-    "timestamp"
+    "timestamp",
+    "cognitive_envelope"
   ],
   "properties": {
     "simulation_id": {
@@ -48,6 +49,9 @@
     },
     "payload": {
       "type": "object"
+    },
+    "cognitive_envelope": {
+      "$ref": "cognitive_envelope.json"
     },
     "timestamp": {
       "type": "string",

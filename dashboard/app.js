@@ -173,7 +173,7 @@ function renderRuntimeView(runtime) {
 
   const flowContainer = document.getElementById('boot-sequence-flow');
   if (flowContainer) {
-    const bootList = runtime.boot_sequence || ["SOUL", "LEIS", "ENVIRONMENT", "DNA", "organismo_cognitivo_mestre", "CONSCIOUSNESS"];
+    const bootList = runtime.boot_sequence || ["CONSTITUTION", "LEIS", "ENVIRONMENT", "PROJECT_SEED", "SOUL", "DNA", "UNIVERSAL_COGNITIVE_MODEL", "organismo_cognitivo_mestre", "METABOLISM", "CONSCIOUSNESS", "EPISTEMOLOGY", "MEMORY", "COLLECTIVE_INTELLIGENCE", "GENESIS"];
     flowContainer.innerHTML = bootList.map((step, idx) => `
       <div class="boot-step-chip">
         <span>${idx + 1}. ${step}</span>
@@ -272,7 +272,7 @@ function selectFile(filePath) {
   const wordCount = file.content ? file.content.trim().split(/\s+/).length : 0;
   const readTime = Math.max(1, Math.ceil(wordCount / 200));
 
-  const isHighRisk = (file.layer === 'SOUL' || file.layer === 'DNA' || (file.consumers && file.consumers.length > 3));
+  const isHighRisk = (file.layer === 'SOUL' || file.layer === 'DNA' || file.layer === 'CognicaoUniversal' || (file.consumers && file.consumers.length > 3));
   const isMedRisk = (file.layer === 'ONTOLOGIES' || (file.consumers && file.consumers.length > 0));
 
   const riskLabel = isHighRisk ? 'Risco ALTO ⚠️' : (isMedRisk ? 'Risco MÉDIO ⚡' : 'Risco BAIXO 🟢');
@@ -1691,7 +1691,7 @@ function showNodeDrawer(node) {
   const deps = node.depends_on || [];
   const consumers = node.consumers || [];
 
-  const isHighRisk = (node.group === 'SOUL' || node.group === 'DNA' || consumers.length > 3);
+  const isHighRisk = (node.group === 'SOUL' || node.group === 'DNA' || node.group === 'CognicaoUniversal' || consumers.length > 3);
   const riskLabel = isHighRisk ? 'ALTO ⚠️' : (consumers.length > 0 ? 'MÉDIO ⚡' : 'BAIXO 🟢');
   const trustScore = (node.status === 'INVALID' || node.status === 'CONTRADICTION') ? '35%' : ((node.status === 'MODIFIED' || node.status === 'IN_REVIEW') ? '78%' : '98%');
 
@@ -2122,17 +2122,21 @@ function renderArchitectureModal(nodes, links) {
     "Inicializacao": { emoji: "🌱", title: "Inicialização do Seed", files: ["PROJECT_SEED.md"] },
     "Identidade": { emoji: "🧠", title: "Identidade & Soul", files: ["SOUL.md"] },
     "Ontologia": { emoji: "🧬", title: "Contratos e DNA", files: ["DNA.md"] },
+    "CognicaoUniversal": { emoji: "🧭", title: "Cognição Universal", files: ["UNIVERSAL_COGNITIVE_MODEL.md"] },
     "Epistemologia": { emoji: "📐", title: "Epistemologia & Validação", files: ["EPISTEMOLOGY.md"] },
     "Persistencia": { emoji: "💾", title: "Memory Manager", files: ["MEMORY.md"] },
+    "Aprendizagem": { emoji: "📊", title: "Inteligência Coletiva", files: ["COLLECTIVE_INTELLIGENCE.md"] },
     "Implementacao": { emoji: "🚀", title: "Genesis & Metabolism", files: ["GENESIS.md", "METABOLISM.md", "CONSCIOUSNESS.md"] }
   };
 
   const flowSteps = [
-    { from: "SOUL.md", to: "DNA.md", label: "define", fromColor: "var(--lime)", toColor: "var(--cyan)" },
-    { from: "DNA.md", to: "GENESIS.md", label: "restringe", fromColor: "var(--cyan)", toColor: "var(--purple)" },
-    { from: "GENESIS.md", to: "MEMORY.md", label: "persiste", fromColor: "var(--purple)", toColor: "var(--amber)" },
-    { from: "MEMORY.md", to: "METABOLISM.md", label: "preserva", fromColor: "var(--amber)", toColor: "var(--red)" },
-    { from: "METABOLISM.md", to: "Runtime", label: "executa", fromColor: "var(--red)", toColor: "var(--lime)" }
+    { from: "CONSTITUTION.md", to: "LEIS.md", label: "governa", fromColor: "var(--purple)", toColor: "var(--lime)" },
+    { from: "LEIS.md", to: "DNA.md", label: "restringe", fromColor: "var(--lime)", toColor: "var(--cyan)" },
+    { from: "DNA.md", to: "UNIVERSAL_COGNITIVE_MODEL.md", label: "estrutura", fromColor: "var(--cyan)", toColor: "var(--purple)" },
+    { from: "UNIVERSAL_COGNITIVE_MODEL.md", to: "MEMORY.md", label: "medeia", fromColor: "var(--purple)", toColor: "var(--amber)" },
+    { from: "MEMORY.md", to: "COLLECTIVE_INTELLIGENCE.md", label: "evidencia", fromColor: "var(--amber)", toColor: "var(--cyan)" },
+    { from: "COLLECTIVE_INTELLIGENCE.md", to: "GENESIS.md", label: "orienta", fromColor: "var(--cyan)", toColor: "var(--purple)" },
+    { from: "GENESIS.md", to: "Runtime", label: "executa", fromColor: "var(--purple)", toColor: "var(--lime)" }
   ];
 
   flowContainer.innerHTML = flowSteps.map(step => `

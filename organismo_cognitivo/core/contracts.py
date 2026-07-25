@@ -50,6 +50,7 @@ def build_event(
     origin: str,
     payload: dict[str, Any],
     *,
+    cognitive_envelope: dict[str, Any],
     confidence: float = 1.0,
     correlation_id: str | None = None,
 ) -> dict[str, Any]:
@@ -61,5 +62,6 @@ def build_event(
         "origin": origin,
         "confidence": confidence,
         "payload": payload,
+        "cognitive_envelope": cognitive_envelope,
         "context_correlation_id": correlation_id or str(uuid4()),
     }
