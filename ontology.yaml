@@ -1,5 +1,30 @@
+CONSTITUTION:
+  layer: Constituicao
+  authority_level: sovereign
+  mutable: false
+  change_policy: constitutional_amendment
+  requires:
+    - human_approval
+    - impact_simulation
+    - full_validation
+    - signed_decision
+  precedes:
+    - LEIS
+    - ENVIRONMENT
+    - PROJECT_SEED
+    - SOUL
+    - DNA
+    - organismo_cognitivo_mestre
+    - METABOLISM
+    - CONSCIOUSNESS
+    - EPISTEMOLOGY
+    - MEMORY
+    - GENESIS
+
 LEIS:
   layer: Cosmos
+  depends_on:
+    - CONSTITUTION
   precedes:
     - ENVIRONMENT
     - PROJECT_SEED

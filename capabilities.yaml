@@ -1,0 +1,67 @@
+capabilities:
+  - id: CAP-0001
+    name: PersistMemory
+    category: kernel
+    status: operational
+    defined_by:
+      - DOC_MEMORY
+    implemented_by:
+      - organismo_cognitivo/core/memory_manager.py
+      - organismo_cognitivo/core/storage.py
+    validated_by:
+      - tests/test_vital_pulse.py
+    emits:
+      - memory.persisted
+      - checkpoint.created
+    consumes:
+      - memory.candidate
+    requires:
+      - CAP-0004
+
+  - id: CAP-0002
+    name: CompactExperience
+    category: kernel
+    status: implemented
+    defined_by:
+      - DOC_MEMORY
+    implemented_by:
+      - organismo_cognitivo/core/compactor.py
+    validated_by: []
+    emits:
+      - memory.compacted
+    consumes:
+      - memory.episodic
+    requires:
+      - CAP-0001
+
+  - id: CAP-0003
+    name: WakeVitalCycle
+    category: kernel
+    status: operational
+    defined_by:
+      - DOC_METABOLISM
+    implemented_by:
+      - organismo_cognitivo/core/vital_pulse.py
+    validated_by:
+      - tests/test_vital_pulse.py
+    emits:
+      - vital_pulse.cycle_completed
+    consumes:
+      - stimulus.detected
+    requires:
+      - CAP-0001
+      - CAP-0004
+
+  - id: CAP-0004
+    name: NervousIPC
+    category: kernel
+    status: operational
+    defined_by:
+      - DOC_DNA
+    implemented_by:
+      - organismo_cognitivo/core/nervous_system.py
+    validated_by: []
+    emits:
+      - event.published
+    consumes: []
+    requires: []

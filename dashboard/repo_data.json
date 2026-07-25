@@ -1,4 +1,97 @@
 {
+  "capabilities": [
+    {
+      "id": "CAP-0001",
+      "name": "PersistMemory",
+      "category": "kernel",
+      "status": "operational",
+      "defined_by": [
+        "DOC_MEMORY"
+      ],
+      "implemented_by": [
+        "organismo_cognitivo/core/memory_manager.py",
+        "organismo_cognitivo/core/storage.py"
+      ],
+      "validated_by": [
+        "tests/test_vital_pulse.py"
+      ],
+      "emits": [
+        "memory.persisted",
+        "checkpoint.created"
+      ],
+      "consumes": [
+        "memory.candidate"
+      ],
+      "requires": [
+        "CAP-0004"
+      ]
+    },
+    {
+      "id": "CAP-0002",
+      "name": "CompactExperience",
+      "category": "kernel",
+      "status": "implemented",
+      "defined_by": [
+        "DOC_MEMORY"
+      ],
+      "implemented_by": [
+        "organismo_cognitivo/core/compactor.py"
+      ],
+      "validated_by": [],
+      "emits": [
+        "memory.compacted"
+      ],
+      "consumes": [
+        "memory.episodic"
+      ],
+      "requires": [
+        "CAP-0001"
+      ]
+    },
+    {
+      "id": "CAP-0003",
+      "name": "WakeVitalCycle",
+      "category": "kernel",
+      "status": "operational",
+      "defined_by": [
+        "DOC_METABOLISM"
+      ],
+      "implemented_by": [
+        "organismo_cognitivo/core/vital_pulse.py"
+      ],
+      "validated_by": [
+        "tests/test_vital_pulse.py"
+      ],
+      "emits": [
+        "vital_pulse.cycle_completed"
+      ],
+      "consumes": [
+        "stimulus.detected"
+      ],
+      "requires": [
+        "CAP-0001",
+        "CAP-0004"
+      ]
+    },
+    {
+      "id": "CAP-0004",
+      "name": "NervousIPC",
+      "category": "kernel",
+      "status": "operational",
+      "defined_by": [
+        "DOC_DNA"
+      ],
+      "implemented_by": [
+        "organismo_cognitivo/core/nervous_system.py"
+      ],
+      "validated_by": [],
+      "emits": [
+        "event.published"
+      ],
+      "consumes": [],
+      "requires": []
+    }
+  ],
   "tree": {
     "name": "Organismo Cognitivo",
     "type": "folder",
@@ -21,6 +114,15 @@
         "lines": 56,
         "ext": "md",
         "layer": "Consciencia"
+      },
+      {
+        "name": "CONSTITUTION.md",
+        "type": "file",
+        "path": "CONSTITUTION.md",
+        "size": 2818,
+        "lines": 60,
+        "ext": "md",
+        "layer": "Constituicao"
       },
       {
         "name": "DNA.md",
@@ -122,6 +224,15 @@
         "layer": ""
       },
       {
+        "name": "capabilities.yaml",
+        "type": "file",
+        "path": "capabilities.yaml",
+        "size": 1412,
+        "lines": 67,
+        "ext": "yaml",
+        "layer": ""
+      },
+      {
         "name": "dependency_graph.md",
         "type": "file",
         "path": "dependency_graph.md",
@@ -143,8 +254,8 @@
         "name": "generate_repo_data.py",
         "type": "file",
         "path": "generate_repo_data.py",
-        "size": 16350,
-        "lines": 450,
+        "size": 16917,
+        "lines": 464,
         "ext": "py",
         "layer": ""
       },
@@ -152,8 +263,8 @@
         "name": "ontology.yaml",
         "type": "file",
         "path": "ontology.yaml",
-        "size": 2663,
-        "lines": 173,
+        "size": 3119,
+        "lines": 198,
         "ext": "yaml",
         "layer": ""
       },
@@ -466,6 +577,15 @@
         "path": "schemas",
         "children": [
           {
+            "name": "capability.json",
+            "type": "file",
+            "path": "schemas/capability.json",
+            "size": 1175,
+            "lines": 48,
+            "ext": "json",
+            "layer": ""
+          },
+          {
             "name": "decision.json",
             "type": "file",
             "path": "schemas/decision.json",
@@ -616,6 +736,22 @@
             "layer": ""
           }
         ]
+      },
+      {
+        "name": "validators",
+        "type": "folder",
+        "path": "validators",
+        "children": [
+          {
+            "name": "validate_capabilities.py",
+            "type": "file",
+            "path": "validators/validate_capabilities.py",
+            "size": 4077,
+            "lines": 109,
+            "ext": "py",
+            "layer": ""
+          }
+        ]
       }
     ]
   },
@@ -686,8 +822,33 @@
       "layer": "Consciencia",
       "doc_name": "CONSCIOUSNESS"
     },
-    "DNA.md": {
+    "CONSTITUTION.md": {
       "org_id": "ORG-0003",
+      "name": "CONSTITUTION.md",
+      "path": "CONSTITUTION.md",
+      "size": 2818,
+      "lines": 60,
+      "ext": "md",
+      "hash": "88573BD5",
+      "content": "---\ndocument: CONSTITUTION\nlayer: Constituicao\ndepends_on: []\nconsumed_by: []\ndefines:\n  - Princípios constitucionais inalteráveis e soberanos de governança e comportamento do MCOS\nscope: core_rules\nexcluded_from_boot_sequence: true\nimmutable: true\nversion: 0.1\n---\n\n# CONSTITUTION.md · Constituição do Meta-Cognitive Operating System (MCOS)\n\nEste documento define os princípios constitucionais inalteráveis e soberanos que governam o comportamento de qualquer organismo, agente, validador ou subsistema sob o ecossistema do **MCOS**.\n\n---\n\n## 🏛️ Os Dez Princípios Fundamentais\n\n### Artigo I\n> **Toda decisão relevante deve ser rastreável.**  \n> Qualquer transição de estado ou inferência realizada por um agente deve registrar sua linhagem de dados no histórico do barramento de eventos.\n\n### Artigo II\n> **Toda alteração deve ser simulável antes de persistir.**  \n> Nenhuma mudança física nas definições estruturais do organismo (DNA, SOUL, Ontologias) pode ser executada sem passar por um teste prévio de impacto no Sandbox Cognitivo.\n\n### Artigo III\n> **Nenhum estado existe sem identidade.**  \n> Qualquer dado persistido na memória viva ou de longo prazo deve estar associado a um ID único de entidade registrado no repositório ontológico.\n\n### Artigo IV\n> **Nenhuma identidade existe sem ontologia.**  \n> A estrutura e a semântica de qualquer entidade do sistema devem estar descritas em um contrato ontológico canônico em formato Markdown/YAML.\n\n### Artigo V\n> **Toda ontologia deve ser compilável.**  \n> Qualquer contrato ontológico deve passar pelas regras de validação estrutural e ser passível de compilação sem incoerências de tipos ou relações.\n\n### Artigo VI\n> **Todo compilador deve ser determinístico.**  \n> Dada a mesma árvore de arquivos ontológicos como entrada, o compilador de dados do repositório deve produzir hashes idênticos de saída em qualquer runtime.\n\n### Artigo VII\n> **Toda decisão deve possuir causalidade verificável.**  \n> Um evento deve apontar explicitamente para o evento ou estímulo causador anterior, permitindo a reconstrução de sua linhagem no Grafo Causal.\n\n### Artigo VIII\n> **Nenhuma memória modifica a Soul.**  \n> A camada de persistência de longo prazo ou de fatos operacionais (`MEMORY`) jamais possui privilégios de escrita ou modificação sobre o kernel de identidade (`SOUL`).\n\n### Artigo IX\n> **Toda telemetria deriva de eventos.**  \n> Métricas de performance, carga de CPU ou ocupação de memória exibidas no Workbench devem ser calculadas a partir de mensagens reais enviadas pelo `CognitiveEventBus`.\n\n### Artigo X\n> **Todo componente deve ser observável.**  \n> Qualquer módulo, plugin ou validador integrado deve relatar seu status de integridade estrutural, latência e diagnóstico ao Workbench.\n",
+      "frontmatter": {
+        "document": "CONSTITUTION",
+        "layer": "Constituicao",
+        "depends_on": [],
+        "consumed_by": [],
+        "defines": [
+          "Princípios constitucionais inalteráveis e soberanos de governança e comportamento do MCOS"
+        ],
+        "scope": "core_rules",
+        "excluded_from_boot_sequence": "true",
+        "immutable": "true",
+        "version": "0.1"
+      },
+      "layer": "Constituicao",
+      "doc_name": "CONSTITUTION"
+    },
+    "DNA.md": {
+      "org_id": "ORG-0004",
       "name": "DNA.md",
       "path": "DNA.md",
       "size": 19547,
@@ -725,7 +886,7 @@
       "doc_name": "DNA"
     },
     "ENVIRONMENT.md": {
-      "org_id": "ORG-0004",
+      "org_id": "ORG-0005",
       "name": "ENVIRONMENT.md",
       "path": "ENVIRONMENT.md",
       "size": 5601,
@@ -763,7 +924,7 @@
       "doc_name": "ENVIRONMENT"
     },
     "EPISTEMOLOGY.md": {
-      "org_id": "ORG-0005",
+      "org_id": "ORG-0006",
       "name": "EPISTEMOLOGY.md",
       "path": "EPISTEMOLOGY.md",
       "size": 4233,
@@ -803,7 +964,7 @@
       "doc_name": "EPISTEMOLOGY"
     },
     "GENESIS.md": {
-      "org_id": "ORG-0006",
+      "org_id": "ORG-0007",
       "name": "GENESIS.md",
       "path": "GENESIS.md",
       "size": 12561,
@@ -841,7 +1002,7 @@
       "doc_name": "GENESIS"
     },
     "LEIS.md": {
-      "org_id": "ORG-0007",
+      "org_id": "ORG-0008",
       "name": "LEIS.md",
       "path": "LEIS.md",
       "size": 4710,
@@ -877,7 +1038,7 @@
       "doc_name": "LEIS"
     },
     "MEMORY.md": {
-      "org_id": "ORG-0008",
+      "org_id": "ORG-0009",
       "name": "MEMORY.md",
       "path": "MEMORY.md",
       "size": 7623,
@@ -915,7 +1076,7 @@
       "doc_name": "MEMORY"
     },
     "METABOLISM.md": {
-      "org_id": "ORG-0009",
+      "org_id": "ORG-0010",
       "name": "METABOLISM.md",
       "path": "METABOLISM.md",
       "size": 3000,
@@ -952,7 +1113,7 @@
       "doc_name": "METABOLISM"
     },
     "PROJECT_SEED.md": {
-      "org_id": "ORG-0010",
+      "org_id": "ORG-0011",
       "name": "PROJECT_SEED.md",
       "path": "PROJECT_SEED.md",
       "size": 6271,
@@ -990,7 +1151,7 @@
       "doc_name": "PROJECT_SEED"
     },
     "RFC-0001_EVOLUCAO_DA_ONTOLOGIA.md": {
-      "org_id": "ORG-0011",
+      "org_id": "ORG-0012",
       "name": "RFC-0001_EVOLUCAO_DA_ONTOLOGIA.md",
       "path": "RFC-0001_EVOLUCAO_DA_ONTOLOGIA.md",
       "size": 5610,
@@ -1003,7 +1164,7 @@
       "doc_name": "RFC-0001_EVOLUCAO_DA_ONTOLOGIA"
     },
     "SOUL.md": {
-      "org_id": "ORG-0012",
+      "org_id": "ORG-0013",
       "name": "SOUL.md",
       "path": "SOUL.md",
       "size": 10607,
@@ -1041,7 +1202,7 @@
       "doc_name": "SOUL"
     },
     "app.js": {
-      "org_id": "ORG-0013",
+      "org_id": "ORG-0014",
       "name": "app.js",
       "path": "app.js",
       "size": 44504,
@@ -1053,8 +1214,21 @@
       "layer": "",
       "doc_name": "app"
     },
+    "capabilities.yaml": {
+      "org_id": "ORG-0015",
+      "name": "capabilities.yaml",
+      "path": "capabilities.yaml",
+      "size": 1412,
+      "lines": 67,
+      "ext": "yaml",
+      "hash": "E297BE66",
+      "content": "capabilities:\n  - id: CAP-0001\n    name: PersistMemory\n    category: kernel\n    status: operational\n    defined_by:\n      - DOC_MEMORY\n    implemented_by:\n      - organismo_cognitivo/core/memory_manager.py\n      - organismo_cognitivo/core/storage.py\n    validated_by:\n      - tests/test_vital_pulse.py\n    emits:\n      - memory.persisted\n      - checkpoint.created\n    consumes:\n      - memory.candidate\n    requires:\n      - CAP-0004\n\n  - id: CAP-0002\n    name: CompactExperience\n    category: kernel\n    status: implemented\n    defined_by:\n      - DOC_MEMORY\n    implemented_by:\n      - organismo_cognitivo/core/compactor.py\n    validated_by: []\n    emits:\n      - memory.compacted\n    consumes:\n      - memory.episodic\n    requires:\n      - CAP-0001\n\n  - id: CAP-0003\n    name: WakeVitalCycle\n    category: kernel\n    status: operational\n    defined_by:\n      - DOC_METABOLISM\n    implemented_by:\n      - organismo_cognitivo/core/vital_pulse.py\n    validated_by:\n      - tests/test_vital_pulse.py\n    emits:\n      - vital_pulse.cycle_completed\n    consumes:\n      - stimulus.detected\n    requires:\n      - CAP-0001\n      - CAP-0004\n\n  - id: CAP-0004\n    name: NervousIPC\n    category: kernel\n    status: operational\n    defined_by:\n      - DOC_DNA\n    implemented_by:\n      - organismo_cognitivo/core/nervous_system.py\n    validated_by: []\n    emits:\n      - event.published\n    consumes: []\n    requires: []\n",
+      "frontmatter": {},
+      "layer": "",
+      "doc_name": "capabilities"
+    },
     "dependency_graph.md": {
-      "org_id": "ORG-0014",
+      "org_id": "ORG-0016",
       "name": "dependency_graph.md",
       "path": "dependency_graph.md",
       "size": 3462,
@@ -1067,7 +1241,7 @@
       "doc_name": "dependency_graph"
     },
     "generate_graph.py": {
-      "org_id": "ORG-0015",
+      "org_id": "ORG-0017",
       "name": "generate_graph.py",
       "path": "generate_graph.py",
       "size": 5127,
@@ -1080,33 +1254,33 @@
       "doc_name": "generate_graph"
     },
     "generate_repo_data.py": {
-      "org_id": "ORG-0016",
+      "org_id": "ORG-0018",
       "name": "generate_repo_data.py",
       "path": "generate_repo_data.py",
-      "size": 16350,
-      "lines": 450,
+      "size": 16917,
+      "lines": 464,
       "ext": "py",
-      "hash": "701C73B4",
-      "content": "import os\nimport re\nimport json\nimport hashlib\n\nFRONTMATTER_RE = re.compile(r'^---\\r?\\n(.*?)\\r?\\n---', re.DOTALL)\nIGNORED_DIRS = {'.git', '__pycache__', '.agents', '.githooks', '.github', 'dashboard', '.vscode'}\nIGNORED_FILES = {'.gitignore'}\n\ndef parse_yaml_list(text):\n    items = []\n    for line in text.split('\\n'):\n        line = line.strip()\n        if line.startswith('-'):\n            item = line[1:].strip().strip('\"').strip(\"'\")\n            if item:\n                items.append(item)\n    return items\n\ndef parse_frontmatter(content):\n    match = FRONTMATTER_RE.match(content)\n    if not match:\n        return {}\n    \n    yaml_text = match.group(1)\n    metadata = {}\n    current_key = None\n    list_lines = []\n    \n    for line in yaml_text.split('\\n'):\n        line_stripped = line.strip()\n        if not line_stripped:\n            continue\n        \n        if line_stripped.startswith('-') and current_key in ('depends_on', 'consumed_by', 'defines'):\n            list_lines.append(line)\n            continue\n        \n        if ':' in line:\n            if current_key and list_lines:\n                metadata[current_key] = parse_yaml_list('\\n'.join(list_lines))\n                list_lines = []\n            \n            key, val = line.split(':', 1)\n            key = key.strip()\n            val = val.strip().strip('\"').strip(\"'\")\n            current_key = key\n            \n            if val == \"[]\":\n                metadata[key] = []\n            elif val:\n                metadata[key] = val\n            else:\n                metadata[key] = []\n                \n    if current_key and list_lines:\n        metadata[current_key] = parse_yaml_list('\\n'.join(list_lines))\n        \n    return metadata\n\ndef compute_hash(content):\n    return hashlib.sha256(content.encode('utf-8')).hexdigest()[:8].upper()\n\ndef scan_repository(root_dir=\".\"):\n    repo_tree = {\"name\": \"Organismo Cognitivo\", \"type\": \"folder\", \"path\": \"\", \"children\": []}\n    files_map = {}\n    mindmap_nodes = []\n    mindmap_links = []\n    \n    layer_colors = {\n        \"Cosmos\": \"#818cf8\",\n        \"Ambiente\": \"#38bdf8\",\n        \"Inicializacao\": \"#2dd4bf\",\n        \"Identidade\": \"#fb923c\",\n        \"Ontologia\": \"#4ade80\",\n        \"Constituicao\": \"#f87171\",\n        \"Dinamica\": \"#c084fc\",\n        \"Consciencia\": \"#facc15\",\n        \"Epistemologia\": \"#f43f5e\",\n        \"Persistencia\": \"#a16207\",\n        \"Implementacao\": \"#60a5fa\",\n        \"Governanca\": \"#9ca3af\",\n        \"Schemas\": \"#e879f9\",\n        \"Core Code\": \"#34d399\",\n        \"Folder\": \"#64748b\"\n    }\n\n    # Central Root Node\n    mindmap_nodes.append({\n        \"id\": \"ROOT\",\n        \"org_id\": \"ORG-0000\",\n        \"label\": \"Organismo Cognitivo\",\n        \"type\": \"root\",\n        \"group\": \"Root\",\n        \"color\": \"#6366f1\",\n        \"size\": 30,\n        \"status\": \"VALID\",\n        \"hash\": \"ROOT-00\",\n        \"description\": \"Núcleo Constitucional do Organismo Cognitivo\"\n    })\n\n    created_groups = set()\n\n    def add_tree_node(current_dict, path_parts, file_info):\n        if not path_parts:\n            return\n        \n        part = path_parts[0]\n        if len(path_parts) == 1:\n            current_dict[\"children\"].append({\n                \"name\": part,\n                \"type\": \"file\",\n                \"path\": file_info[\"path\"],\n                \"size\": file_info[\"size\"],\n                \"lines\": file_info[\"lines\"],\n                \"ext\": file_info[\"ext\"],\n                \"layer\": file_info.get(\"layer\", \"\")\n            })\n        else:\n            folder_node = None\n            for child in current_dict[\"children\"]:\n                if child[\"type\"] == \"folder\" and child[\"name\"] == part:\n                    folder_node = child\n                    break\n            \n            if not folder_node:\n                rel_folder_path = path_parts[0] if not current_dict.get(\"path\") else f\"{current_dict['path']}/{path_parts[0]}\"\n                folder_node = {\n                    \"name\": part,\n                    \"type\": \"folder\",\n                    \"path\": rel_folder_path,\n                    \"children\": []\n                }\n                current_dict[\"children\"].append(folder_node)\n            \n            add_tree_node(folder_node, path_parts[1:], file_info)\n\n    doc_counter = 1\n\n    for dirpath, dirnames, filenames in os.walk(root_dir):\n        dirnames[:] = [d for d in dirnames if d not in IGNORED_DIRS]\n        \n        rel_dir = os.path.relpath(dirpath, root_dir)\n        if rel_dir == \".\":\n            rel_dir = \"\"\n\n        for filename in sorted(filenames):\n            if filename in IGNORED_FILES or filename.startswith('.'):\n                continue\n\n            filepath = os.path.join(dirpath, filename)\n            rel_path = os.path.normpath(os.path.join(rel_dir, filename)).replace(\"\\\\\", \"/\")\n            \n            size_bytes = os.path.getsize(filepath)\n            _, ext = os.path.splitext(filename)\n            ext = ext.lstrip('.').lower()\n\n            try:\n                with open(filepath, 'r', encoding='utf-8', errors='replace') as f:\n                    content = f.read()\n            except Exception as e:\n                content = f\"[Erro ao ler arquivo: {str(e)}]\"\n\n            lines_count = len(content.splitlines()) if content else 0\n            frontmatter = {}\n            if ext == 'md':\n                frontmatter = parse_frontmatter(content)\n            \n            layer = frontmatter.get(\"layer\", \"\")\n            doc_name = frontmatter.get(\"document\", os.path.splitext(filename)[0])\n            file_hash = compute_hash(content)\n            org_id = f\"ORG-{doc_counter:04d}\"\n            doc_counter += 1\n\n            file_info = {\n                \"org_id\": org_id,\n                \"name\": filename,\n                \"path\": rel_path,\n                \"size\": size_bytes,\n                \"lines\": lines_count,\n                \"ext\": ext,\n                \"hash\": file_hash,\n                \"content\": content,\n                \"frontmatter\": frontmatter,\n                \"layer\": layer,\n                \"doc_name\": doc_name\n            }\n\n            files_map[rel_path] = file_info\n            path_parts = rel_path.split(\"/\")\n            add_tree_node(repo_tree, path_parts, file_info)\n\n    # Track consumers & node graph connections\n    consumers_map = {}\n    node_degree = {}\n\n    # 1. Create Nodes\n    for rel_path, file_info in files_map.items():\n        doc_name = file_info.get(\"doc_name\", file_info[\"name\"])\n        fm = file_info.get(\"frontmatter\", {})\n        layer = fm.get(\"layer\", \"\")\n        file_hash = file_info[\"hash\"]\n        org_id = file_info[\"org_id\"]\n\n        if file_info[\"ext\"] == \"md\" and fm:\n            group_name = layer if layer else \"Documentação\"\n            group_id = f\"GROUP_{group_name.upper()}\"\n            \n            if group_name not in created_groups:\n                created_groups.add(group_name)\n                mindmap_nodes.append({\n                    \"id\": group_id,\n                    \"org_id\": f\"GRP-{group_name[:3].upper()}\",\n                    \"label\": f\"Camada: {group_name}\",\n                    \"type\": \"group\",\n                    \"group\": group_name,\n                    \"color\": layer_colors.get(group_name, \"#94a3b8\"),\n                    \"size\": 22,\n                    \"status\": \"VALID\",\n                    \"hash\": compute_hash(group_name),\n                    \"description\": f\"Camada ontológica {group_name}\"\n                })\n                # Green link for boot sequence / hierarchy\n                mindmap_links.append({\n                    \"source\": \"ROOT\",\n                    \"target\": group_id,\n                    \"label\": \"boot_sequence\",\n                    \"type\": \"boot_sequence\",\n                    \"color\": \"#10b981\"\n                })\n\n            node_id = f\"DOC_{doc_name}\"\n            # Check validation status\n            has_deps = bool(fm.get(\"depends_on\"))\n            status = \"VALID\" if (fm.get(\"document\") and fm.get(\"layer\")) else \"INVALID\"\n\n            mindmap_nodes.append({\n                \"id\": node_id,\n                \"org_id\": org_id,\n                \"label\": doc_name,\n                \"path\": rel_path,\n                \"type\": \"ontology\",\n                \"group\": group_name,\n                \"color\": layer_colors.get(group_name, \"#38bdf8\"),\n                \"size\": 16,\n                \"version\": fm.get(\"version\", \"0.1\"),\n                \"defines\": fm.get(\"defines\", []),\n                \"depends_on\": fm.get(\"depends_on\", []),\n                \"consumed_by\": fm.get(\"consumed_by\", []),\n                \"status\": status,\n                \"hash\": file_hash,\n                \"description\": f\"Ontologia ({layer} v{fm.get('version', '0.1')})\"\n            })\n\n            mindmap_links.append({\n                \"source\": group_id,\n                \"target\": node_id,\n                \"label\": \"defines\",\n                \"type\": \"boot_sequence\",\n                \"color\": \"#10b981\"\n            })\n\n            # Record dependencies (Blue Link)\n            for dep in fm.get(\"depends_on\", []):\n                dep_node_id = f\"DOC_{dep}\"\n                mindmap_links.append({\n                    \"source\": node_id,\n                    \"target\": dep_node_id,\n                    \"label\": \"depends_on\",\n                    \"type\": \"depends_on\",\n                    \"color\": \"#3b82f6\"\n                })\n\n                # Register inverse consumer link (Orange Link)\n                consumers_map.setdefault(dep, []).append(doc_name)\n\n        elif rel_path.startswith(\"schemas/\"):\n            if \"Schemas\" not in created_groups:\n                created_groups.add(\"Schemas\")\n                mindmap_nodes.append({\n                    \"id\": \"GROUP_SCHEMAS\",\n                    \"org_id\": \"GRP-SCH\",\n                    \"label\": \"Camada: Schemas\",\n                    \"type\": \"group\",\n                    \"group\": \"Schemas\",\n                    \"color\": layer_colors[\"Schemas\"],\n                    \"size\": 22,\n                    \"status\": \"VALID\",\n                    \"hash\": \"SCH-00\",\n                    \"description\": \"Esquemas JSON do Sistema\"\n                })\n                mindmap_links.append({\n                    \"source\": \"ROOT\",\n                    \"target\": \"GROUP_SCHEMAS\",\n                    \"label\": \"generated_from\",\n                    \"type\": \"generated_from\",\n                    \"color\": \"#a855f7\"\n                })\n\n            schema_id = f\"SCHEMA_{file_info['name']}\"\n            mindmap_nodes.append({\n                \"id\": schema_id,\n                \"org_id\": org_id,\n                \"label\": file_info['name'],\n                \"path\": rel_path,\n                \"type\": \"schema\",\n                \"group\": \"Schemas\",\n                \"color\": \"#f0abfc\",\n                \"size\": 14,\n                \"status\": \"VALID\",\n                \"hash\": file_hash,\n                \"description\": f\"Esquema JSON: {file_info['name']}\"\n            })\n            mindmap_links.append({\n                \"source\": \"GROUP_SCHEMAS\",\n                \"target\": schema_id,\n                \"label\": \"references\",\n                \"type\": \"references\",\n                \"color\": \"#f97316\"\n            })\n\n        elif rel_path.startswith(\"organismo_cognitivo/\"):\n            if \"Core Code\" not in created_groups:\n                created_groups.add(\"Core Code\")\n                mindmap_nodes.append({\n                    \"id\": \"GROUP_CORE\",\n                    \"org_id\": \"GRP-COR\",\n                    \"label\": \"Camada: Código Core\",\n                    \"type\": \"group\",\n                    \"group\": \"Core Code\",\n                    \"color\": layer_colors[\"Core Code\"],\n                    \"size\": 22,\n                    \"status\": \"VALID\",\n                    \"hash\": \"COR-00\",\n                    \"description\": \"Módulos Python do Organismo Cognitivo\"\n                })\n                mindmap_links.append({\n                    \"source\": \"ROOT\",\n                    \"target\": \"GROUP_CORE\",\n                    \"label\": \"boot_sequence\",\n                    \"type\": \"boot_sequence\",\n                    \"color\": \"#10b981\"\n                })\n\n            code_id = f\"CODE_{rel_path.replace('/', '_')}\"\n            mindmap_nodes.append({\n                \"id\": code_id,\n                \"org_id\": org_id,\n                \"label\": file_info['name'],\n                \"path\": rel_path,\n                \"type\": \"code\",\n                \"group\": \"Core Code\",\n                \"color\": \"#34d399\",\n                \"size\": 13,\n                \"status\": \"VALID\",\n                \"hash\": file_hash,\n                \"description\": f\"Módulo Python: {rel_path}\"\n            })\n            mindmap_links.append({\n                \"source\": \"GROUP_CORE\",\n                \"target\": code_id,\n                \"label\": \"references\",\n                \"type\": \"references\",\n                \"color\": \"#f97316\"\n            })\n\n    # Update consumers and check orphans\n    for node in mindmap_nodes:\n        if node[\"type\"] == \"ontology\":\n            doc_name = node[\"label\"]\n            consumers = consumers_map.get(doc_name, [])\n            node[\"consumers\"] = consumers\n            \n            # Count connections\n            conn_count = len(node.get(\"depends_on\", [])) + len(consumers)\n            if conn_count == 0:\n                node[\"status\"] = \"ORPHAN\"\n\n    # Build Neocortex Architectural Explanation for each node\n    for node in mindmap_nodes:\n        node_id = node[\"id\"]\n        label = node[\"label\"]\n        group = node[\"group\"]\n        deps = node.get(\"depends_on\", [])\n        consumers = node.get(\"consumers\", [])\n\n        explanation = {\n            \"why_exists\": f\"O nó '{label}' integra a camada '{group}' do Organismo Cognitivo, definindo ontologias e contratos formais de estado.\",\n            \"impact_of_removal\": f\"Remover '{label}' causará a quebra de {len(consumers)} consumidor(es) direto(s) ({', '.join(consumers) if consumers else 'Nenhum'}) e desestabilizará as regras de {group}.\",\n            \"dependencies_chain\": deps if deps else [\"Nenhuma (Nó Raiz ou Primário)\"],\n            \"consumers_chain\": consumers if consumers else [\"Nenhum consumidor registrado\"],\n            \"validation_diagnosis\": f\"Estado do Nó: {node['status']}. Hash SHA-256 de Integridade: [{node['hash']}].\"\n        }\n        node[\"explanation\"] = explanation\n\n    # Check Storage Stats for Runtime tab\n    storage_stats = {\n        \"events\": 0,\n        \"memory_candidates\": 0,\n        \"decisions\": 0,\n        \"stimuli\": 0\n    }\n\n    for dir_name, key in [(\"storage/event\", \"events\"), (\"storage/memory_candidate\", \"memory_candidates\"), (\"storage/decision\", \"decisions\"), (\"storage/stimulus\", \"stimuli\")]:\n        if os.path.exists(dir_name):\n            storage_stats[key] = len([f for f in os.listdir(dir_name) if f.endswith('.json')])\n\n    total_files = len(files_map)\n    total_lines = sum(f[\"lines\"] for f in files_map.values())\n    total_bytes = sum(f[\"size\"] for f in files_map.values())\n    \n    ext_counts = {}\n    for f in files_map.values():\n        e = f[\"ext\"] or \"outros\"\n        ext_counts[e] = ext_counts.get(e, 0) + 1\n\n    result = {\n        \"tree\": repo_tree,\n        \"files\": files_map,\n        \"mindmap\": {\n            \"nodes\": mindmap_nodes,\n            \"links\": mindmap_links\n        },\n        \"runtime\": {\n            \"status\": \"Healthy 🟢\",\n            \"boot_sequence\": [\"SOUL\", \"LEIS\", \"ENVIRONMENT\", \"DNA\", \"organismo_cognitivo_mestre\", \"CONSCIOUSNESS\"],\n            \"storage_stats\": storage_stats,\n            \"last_validation\": \"OK (Tudo validado)\",\n            \"active_llm\": \"Gemini 3.5 / Ollama Linguistic Lobe\"\n        },\n        \"stats\": {\n            \"total_files\": total_files,\n            \"total_lines\": total_lines,\n            \"total_bytes\": total_bytes,\n            \"ext_counts\": ext_counts,\n            \"total_ontologies\": len([f for f in files_map.values() if f.get(\"frontmatter\", {}).get(\"layer\")]),\n            \"total_schemas\": len([f for f in files_map.keys() if f.startswith(\"schemas/\")])\n        }\n    }\n\n    os.makedirs(\"dashboard\", exist_ok=True)\n    out_path = os.path.join(\"dashboard\", \"repo_data.json\")\n    with open(out_path, \"w\", encoding=\"utf-8\") as out_f:\n        json.dump(result, out_f, indent=2, ensure_ascii=False)\n\n    print(f\"Dados atualizados com sucesso em {out_path}\")\n    print(f\"Total de nós: {len(mindmap_nodes)} | Arestas Semânticas: {len(mindmap_links)}\")\n\nif __name__ == \"__main__\":\n    scan_repository()\n",
+      "hash": "C4865CB8",
+      "content": "import os\nimport re\nimport json\nimport hashlib\n\nFRONTMATTER_RE = re.compile(r'^---\\r?\\n(.*?)\\r?\\n---', re.DOTALL)\nIGNORED_DIRS = {'.git', '__pycache__', '.agents', '.githooks', '.github', 'dashboard', '.vscode'}\nIGNORED_FILES = {'.gitignore'}\n\ndef parse_yaml_list(text):\n    items = []\n    for line in text.split('\\n'):\n        line = line.strip()\n        if line.startswith('-'):\n            item = line[1:].strip().strip('\"').strip(\"'\")\n            if item:\n                items.append(item)\n    return items\n\ndef parse_frontmatter(content):\n    match = FRONTMATTER_RE.match(content)\n    if not match:\n        return {}\n    \n    yaml_text = match.group(1)\n    metadata = {}\n    current_key = None\n    list_lines = []\n    \n    for line in yaml_text.split('\\n'):\n        line_stripped = line.strip()\n        if not line_stripped:\n            continue\n        \n        if line_stripped.startswith('-') and current_key in ('depends_on', 'consumed_by', 'defines'):\n            list_lines.append(line)\n            continue\n        \n        if ':' in line:\n            if current_key and list_lines:\n                metadata[current_key] = parse_yaml_list('\\n'.join(list_lines))\n                list_lines = []\n            \n            key, val = line.split(':', 1)\n            key = key.strip()\n            val = val.strip().strip('\"').strip(\"'\")\n            current_key = key\n            \n            if val == \"[]\":\n                metadata[key] = []\n            elif val:\n                metadata[key] = val\n            else:\n                metadata[key] = []\n                \n    if current_key and list_lines:\n        metadata[current_key] = parse_yaml_list('\\n'.join(list_lines))\n        \n    return metadata\n\ndef compute_hash(content):\n    return hashlib.sha256(content.encode('utf-8')).hexdigest()[:8].upper()\n\ndef scan_repository(root_dir=\".\"):\n    repo_tree = {\"name\": \"Organismo Cognitivo\", \"type\": \"folder\", \"path\": \"\", \"children\": []}\n    files_map = {}\n    mindmap_nodes = []\n    mindmap_links = []\n    \n    layer_colors = {\n        \"Cosmos\": \"#818cf8\",\n        \"Ambiente\": \"#38bdf8\",\n        \"Inicializacao\": \"#2dd4bf\",\n        \"Identidade\": \"#fb923c\",\n        \"Ontologia\": \"#4ade80\",\n        \"Constituicao\": \"#f87171\",\n        \"Dinamica\": \"#c084fc\",\n        \"Consciencia\": \"#facc15\",\n        \"Epistemologia\": \"#f43f5e\",\n        \"Persistencia\": \"#a16207\",\n        \"Implementacao\": \"#60a5fa\",\n        \"Governanca\": \"#9ca3af\",\n        \"Schemas\": \"#e879f9\",\n        \"Core Code\": \"#34d399\",\n        \"Folder\": \"#64748b\"\n    }\n\n    # Central Root Node\n    mindmap_nodes.append({\n        \"id\": \"ROOT\",\n        \"org_id\": \"ORG-0000\",\n        \"label\": \"Organismo Cognitivo\",\n        \"type\": \"root\",\n        \"group\": \"Root\",\n        \"color\": \"#6366f1\",\n        \"size\": 30,\n        \"status\": \"VALID\",\n        \"hash\": \"ROOT-00\",\n        \"description\": \"Núcleo Constitucional do Organismo Cognitivo\"\n    })\n\n    created_groups = set()\n\n    def add_tree_node(current_dict, path_parts, file_info):\n        if not path_parts:\n            return\n        \n        part = path_parts[0]\n        if len(path_parts) == 1:\n            current_dict[\"children\"].append({\n                \"name\": part,\n                \"type\": \"file\",\n                \"path\": file_info[\"path\"],\n                \"size\": file_info[\"size\"],\n                \"lines\": file_info[\"lines\"],\n                \"ext\": file_info[\"ext\"],\n                \"layer\": file_info.get(\"layer\", \"\")\n            })\n        else:\n            folder_node = None\n            for child in current_dict[\"children\"]:\n                if child[\"type\"] == \"folder\" and child[\"name\"] == part:\n                    folder_node = child\n                    break\n            \n            if not folder_node:\n                rel_folder_path = path_parts[0] if not current_dict.get(\"path\") else f\"{current_dict['path']}/{path_parts[0]}\"\n                folder_node = {\n                    \"name\": part,\n                    \"type\": \"folder\",\n                    \"path\": rel_folder_path,\n                    \"children\": []\n                }\n                current_dict[\"children\"].append(folder_node)\n            \n            add_tree_node(folder_node, path_parts[1:], file_info)\n\n    doc_counter = 1\n\n    for dirpath, dirnames, filenames in os.walk(root_dir):\n        dirnames[:] = [d for d in dirnames if d not in IGNORED_DIRS]\n        \n        rel_dir = os.path.relpath(dirpath, root_dir)\n        if rel_dir == \".\":\n            rel_dir = \"\"\n\n        for filename in sorted(filenames):\n            if filename in IGNORED_FILES or filename.startswith('.'):\n                continue\n\n            filepath = os.path.join(dirpath, filename)\n            rel_path = os.path.normpath(os.path.join(rel_dir, filename)).replace(\"\\\\\", \"/\")\n            \n            size_bytes = os.path.getsize(filepath)\n            _, ext = os.path.splitext(filename)\n            ext = ext.lstrip('.').lower()\n\n            try:\n                with open(filepath, 'r', encoding='utf-8', errors='replace') as f:\n                    content = f.read()\n            except Exception as e:\n                content = f\"[Erro ao ler arquivo: {str(e)}]\"\n\n            lines_count = len(content.splitlines()) if content else 0\n            frontmatter = {}\n            if ext == 'md':\n                frontmatter = parse_frontmatter(content)\n            \n            layer = frontmatter.get(\"layer\", \"\")\n            doc_name = frontmatter.get(\"document\", os.path.splitext(filename)[0])\n            file_hash = compute_hash(content)\n            org_id = f\"ORG-{doc_counter:04d}\"\n            doc_counter += 1\n\n            file_info = {\n                \"org_id\": org_id,\n                \"name\": filename,\n                \"path\": rel_path,\n                \"size\": size_bytes,\n                \"lines\": lines_count,\n                \"ext\": ext,\n                \"hash\": file_hash,\n                \"content\": content,\n                \"frontmatter\": frontmatter,\n                \"layer\": layer,\n                \"doc_name\": doc_name\n            }\n\n            files_map[rel_path] = file_info\n            path_parts = rel_path.split(\"/\")\n            add_tree_node(repo_tree, path_parts, file_info)\n\n    # Track consumers & node graph connections\n    consumers_map = {}\n    node_degree = {}\n\n    # 1. Create Nodes\n    for rel_path, file_info in files_map.items():\n        doc_name = file_info.get(\"doc_name\", file_info[\"name\"])\n        fm = file_info.get(\"frontmatter\", {})\n        layer = fm.get(\"layer\", \"\")\n        file_hash = file_info[\"hash\"]\n        org_id = file_info[\"org_id\"]\n\n        if file_info[\"ext\"] == \"md\" and fm:\n            group_name = layer if layer else \"Documentação\"\n            group_id = f\"GROUP_{group_name.upper()}\"\n            \n            if group_name not in created_groups:\n                created_groups.add(group_name)\n                mindmap_nodes.append({\n                    \"id\": group_id,\n                    \"org_id\": f\"GRP-{group_name[:3].upper()}\",\n                    \"label\": f\"Camada: {group_name}\",\n                    \"type\": \"group\",\n                    \"group\": group_name,\n                    \"color\": layer_colors.get(group_name, \"#94a3b8\"),\n                    \"size\": 22,\n                    \"status\": \"VALID\",\n                    \"hash\": compute_hash(group_name),\n                    \"description\": f\"Camada ontológica {group_name}\"\n                })\n                # Green link for boot sequence / hierarchy\n                mindmap_links.append({\n                    \"source\": \"ROOT\",\n                    \"target\": group_id,\n                    \"label\": \"boot_sequence\",\n                    \"type\": \"boot_sequence\",\n                    \"color\": \"#10b981\"\n                })\n\n            node_id = f\"DOC_{doc_name}\"\n            # Check validation status\n            has_deps = bool(fm.get(\"depends_on\"))\n            status = \"VALID\" if (fm.get(\"document\") and fm.get(\"layer\")) else \"INVALID\"\n\n            mindmap_nodes.append({\n                \"id\": node_id,\n                \"org_id\": org_id,\n                \"label\": doc_name,\n                \"path\": rel_path,\n                \"type\": \"ontology\",\n                \"group\": group_name,\n                \"color\": layer_colors.get(group_name, \"#38bdf8\"),\n                \"size\": 16,\n                \"version\": fm.get(\"version\", \"0.1\"),\n                \"defines\": fm.get(\"defines\", []),\n                \"depends_on\": fm.get(\"depends_on\", []),\n                \"consumed_by\": fm.get(\"consumed_by\", []),\n                \"status\": status,\n                \"hash\": file_hash,\n                \"description\": f\"Ontologia ({layer} v{fm.get('version', '0.1')})\"\n            })\n\n            mindmap_links.append({\n                \"source\": group_id,\n                \"target\": node_id,\n                \"label\": \"defines\",\n                \"type\": \"boot_sequence\",\n                \"color\": \"#10b981\"\n            })\n\n            # Record dependencies (Blue Link)\n            for dep in fm.get(\"depends_on\", []):\n                dep_node_id = f\"DOC_{dep}\"\n                mindmap_links.append({\n                    \"source\": node_id,\n                    \"target\": dep_node_id,\n                    \"label\": \"depends_on\",\n                    \"type\": \"depends_on\",\n                    \"color\": \"#3b82f6\"\n                })\n\n                # Register inverse consumer link (Orange Link)\n                consumers_map.setdefault(dep, []).append(doc_name)\n\n        elif rel_path.startswith(\"schemas/\"):\n            if \"Schemas\" not in created_groups:\n                created_groups.add(\"Schemas\")\n                mindmap_nodes.append({\n                    \"id\": \"GROUP_SCHEMAS\",\n                    \"org_id\": \"GRP-SCH\",\n                    \"label\": \"Camada: Schemas\",\n                    \"type\": \"group\",\n                    \"group\": \"Schemas\",\n                    \"color\": layer_colors[\"Schemas\"],\n                    \"size\": 22,\n                    \"status\": \"VALID\",\n                    \"hash\": \"SCH-00\",\n                    \"description\": \"Esquemas JSON do Sistema\"\n                })\n                mindmap_links.append({\n                    \"source\": \"ROOT\",\n                    \"target\": \"GROUP_SCHEMAS\",\n                    \"label\": \"generated_from\",\n                    \"type\": \"generated_from\",\n                    \"color\": \"#a855f7\"\n                })\n\n            schema_id = f\"SCHEMA_{file_info['name']}\"\n            mindmap_nodes.append({\n                \"id\": schema_id,\n                \"org_id\": org_id,\n                \"label\": file_info['name'],\n                \"path\": rel_path,\n                \"type\": \"schema\",\n                \"group\": \"Schemas\",\n                \"color\": \"#f0abfc\",\n                \"size\": 14,\n                \"status\": \"VALID\",\n                \"hash\": file_hash,\n                \"description\": f\"Esquema JSON: {file_info['name']}\"\n            })\n            mindmap_links.append({\n                \"source\": \"GROUP_SCHEMAS\",\n                \"target\": schema_id,\n                \"label\": \"references\",\n                \"type\": \"references\",\n                \"color\": \"#f97316\"\n            })\n\n        elif rel_path.startswith(\"organismo_cognitivo/\"):\n            if \"Core Code\" not in created_groups:\n                created_groups.add(\"Core Code\")\n                mindmap_nodes.append({\n                    \"id\": \"GROUP_CORE\",\n                    \"org_id\": \"GRP-COR\",\n                    \"label\": \"Camada: Código Core\",\n                    \"type\": \"group\",\n                    \"group\": \"Core Code\",\n                    \"color\": layer_colors[\"Core Code\"],\n                    \"size\": 22,\n                    \"status\": \"VALID\",\n                    \"hash\": \"COR-00\",\n                    \"description\": \"Módulos Python do Organismo Cognitivo\"\n                })\n                mindmap_links.append({\n                    \"source\": \"ROOT\",\n                    \"target\": \"GROUP_CORE\",\n                    \"label\": \"boot_sequence\",\n                    \"type\": \"boot_sequence\",\n                    \"color\": \"#10b981\"\n                })\n\n            code_id = f\"CODE_{rel_path.replace('/', '_')}\"\n            mindmap_nodes.append({\n                \"id\": code_id,\n                \"org_id\": org_id,\n                \"label\": file_info['name'],\n                \"path\": rel_path,\n                \"type\": \"code\",\n                \"group\": \"Core Code\",\n                \"color\": \"#34d399\",\n                \"size\": 13,\n                \"status\": \"VALID\",\n                \"hash\": file_hash,\n                \"description\": f\"Módulo Python: {rel_path}\"\n            })\n            mindmap_links.append({\n                \"source\": \"GROUP_CORE\",\n                \"target\": code_id,\n                \"label\": \"references\",\n                \"type\": \"references\",\n                \"color\": \"#f97316\"\n            })\n\n    # Update consumers and check orphans\n    for node in mindmap_nodes:\n        if node[\"type\"] == \"ontology\":\n            doc_name = node[\"label\"]\n            consumers = consumers_map.get(doc_name, [])\n            node[\"consumers\"] = consumers\n            \n            # Count connections\n            conn_count = len(node.get(\"depends_on\", [])) + len(consumers)\n            if conn_count == 0:\n                node[\"status\"] = \"ORPHAN\"\n\n    # Build Neocortex Architectural Explanation for each node\n    for node in mindmap_nodes:\n        node_id = node[\"id\"]\n        label = node[\"label\"]\n        group = node[\"group\"]\n        deps = node.get(\"depends_on\", [])\n        consumers = node.get(\"consumers\", [])\n\n        explanation = {\n            \"why_exists\": f\"O nó '{label}' integra a camada '{group}' do Organismo Cognitivo, definindo ontologias e contratos formais de estado.\",\n            \"impact_of_removal\": f\"Remover '{label}' causará a quebra de {len(consumers)} consumidor(es) direto(s) ({', '.join(consumers) if consumers else 'Nenhum'}) e desestabilizará as regras de {group}.\",\n            \"dependencies_chain\": deps if deps else [\"Nenhuma (Nó Raiz ou Primário)\"],\n            \"consumers_chain\": consumers if consumers else [\"Nenhum consumidor registrado\"],\n            \"validation_diagnosis\": f\"Estado do Nó: {node['status']}. Hash SHA-256 de Integridade: [{node['hash']}].\"\n        }\n        node[\"explanation\"] = explanation\n\n    # Check Storage Stats for Runtime tab\n    storage_stats = {\n        \"events\": 0,\n        \"memory_candidates\": 0,\n        \"decisions\": 0,\n        \"stimuli\": 0\n    }\n\n    for dir_name, key in [(\"storage/event\", \"events\"), (\"storage/memory_candidate\", \"memory_candidates\"), (\"storage/decision\", \"decisions\"), (\"storage/stimulus\", \"stimuli\")]:\n        if os.path.exists(dir_name):\n            storage_stats[key] = len([f for f in os.listdir(dir_name) if f.endswith('.json')])\n\n    total_files = len(files_map)\n    total_lines = sum(f[\"lines\"] for f in files_map.values())\n    total_bytes = sum(f[\"size\"] for f in files_map.values())\n    \n    ext_counts = {}\n    for f in files_map.values():\n        e = f[\"ext\"] or \"outros\"\n        ext_counts[e] = ext_counts.get(e, 0) + 1\n\n    # Load MCOS Capabilities\n    capabilities = []\n    yaml_path = os.path.join(root_dir, \"capabilities.yaml\")\n    if os.path.exists(yaml_path):\n        try:\n            import yaml\n            with open(yaml_path, 'r', encoding='utf-8') as cap_f:\n                cap_data = yaml.safe_load(cap_f)\n                if cap_data and \"capabilities\" in cap_data:\n                    capabilities = cap_data[\"capabilities\"]\n        except Exception as e:\n            print(f\"Erro ao carregar capabilities.yaml no repo_data: {str(e)}\")\n\n    result = {\n        \"capabilities\": capabilities,\n        \"tree\": repo_tree,\n        \"files\": files_map,\n        \"mindmap\": {\n            \"nodes\": mindmap_nodes,\n            \"links\": mindmap_links\n        },\n        \"runtime\": {\n            \"status\": \"Healthy 🟢\",\n            \"boot_sequence\": [\"SOUL\", \"LEIS\", \"ENVIRONMENT\", \"DNA\", \"organismo_cognitivo_mestre\", \"CONSCIOUSNESS\"],\n            \"storage_stats\": storage_stats,\n            \"last_validation\": \"OK (Tudo validado)\",\n            \"active_llm\": \"Gemini 3.5 / Ollama Linguistic Lobe\"\n        },\n        \"stats\": {\n            \"total_files\": total_files,\n            \"total_lines\": total_lines,\n            \"total_bytes\": total_bytes,\n            \"ext_counts\": ext_counts,\n            \"total_ontologies\": len([f for f in files_map.values() if f.get(\"frontmatter\", {}).get(\"layer\")]),\n            \"total_schemas\": len([f for f in files_map.keys() if f.startswith(\"schemas/\")])\n        }\n    }\n\n    os.makedirs(\"dashboard\", exist_ok=True)\n    out_path = os.path.join(\"dashboard\", \"repo_data.json\")\n    with open(out_path, \"w\", encoding=\"utf-8\") as out_f:\n        json.dump(result, out_f, indent=2, ensure_ascii=False)\n\n    print(f\"Dados atualizados com sucesso em {out_path}\")\n    print(f\"Total de nós: {len(mindmap_nodes)} | Arestas Semânticas: {len(mindmap_links)}\")\n\nif __name__ == \"__main__\":\n    scan_repository()\n",
       "frontmatter": {},
       "layer": "",
       "doc_name": "generate_repo_data"
     },
     "ontology.yaml": {
-      "org_id": "ORG-0017",
+      "org_id": "ORG-0019",
       "name": "ontology.yaml",
       "path": "ontology.yaml",
-      "size": 2663,
-      "lines": 173,
+      "size": 3119,
+      "lines": 198,
       "ext": "yaml",
-      "hash": "979F37A2",
-      "content": "LEIS:\n  layer: Cosmos\n  precedes:\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nENVIRONMENT:\n  layer: Ambiente\n  depends_on:\n    - LEIS\n  precedes:\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nPROJECT_SEED:\n  layer: Inicializacao\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n  precedes:\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nSOUL:\n  layer: Identidade\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n  precedes:\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nDNA:\n  layer: Ontologia\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n  precedes:\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\norganismo_cognitivo_mestre:\n  layer: Constituicao\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n  precedes:\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nMETABOLISM:\n  layer: Dinamica\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n  precedes:\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nCONSCIOUSNESS:\n  layer: Consciencia\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n  precedes:\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nEPISTEMOLOGY:\n  layer: Epistemologia\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n  precedes:\n    - MEMORY\n    - GENESIS\n\nMEMORY:\n  layer: Persistencia\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n  precedes:\n    - GENESIS\n\nGENESIS:\n  layer: Implementacao\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n  boot_sequence:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n",
+      "hash": "C3654450",
+      "content": "CONSTITUTION:\n  layer: Constituicao\n  authority_level: sovereign\n  mutable: false\n  change_policy: constitutional_amendment\n  requires:\n    - human_approval\n    - impact_simulation\n    - full_validation\n    - signed_decision\n  precedes:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nLEIS:\n  layer: Cosmos\n  depends_on:\n    - CONSTITUTION\n  precedes:\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nENVIRONMENT:\n  layer: Ambiente\n  depends_on:\n    - LEIS\n  precedes:\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nPROJECT_SEED:\n  layer: Inicializacao\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n  precedes:\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nSOUL:\n  layer: Identidade\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n  precedes:\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nDNA:\n  layer: Ontologia\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n  precedes:\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\norganismo_cognitivo_mestre:\n  layer: Constituicao\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n  precedes:\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nMETABOLISM:\n  layer: Dinamica\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n  precedes:\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nCONSCIOUSNESS:\n  layer: Consciencia\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n  precedes:\n    - EPISTEMOLOGY\n    - MEMORY\n    - GENESIS\n\nEPISTEMOLOGY:\n  layer: Epistemologia\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n  precedes:\n    - MEMORY\n    - GENESIS\n\nMEMORY:\n  layer: Persistencia\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n  precedes:\n    - GENESIS\n\nGENESIS:\n  layer: Implementacao\n  depends_on:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n  boot_sequence:\n    - LEIS\n    - ENVIRONMENT\n    - PROJECT_SEED\n    - SOUL\n    - DNA\n    - organismo_cognitivo_mestre\n    - METABOLISM\n    - CONSCIOUSNESS\n    - EPISTEMOLOGY\n    - MEMORY\n",
       "frontmatter": {},
       "layer": "",
       "doc_name": "ontology"
     },
     "organismo_cognitivo_mestre.md": {
-      "org_id": "ORG-0018",
+      "org_id": "ORG-0020",
       "name": "organismo_cognitivo_mestre.md",
       "path": "organismo_cognitivo_mestre.md",
       "size": 29419,
@@ -1144,7 +1318,7 @@
       "doc_name": "organismo_cognitivo_mestre"
     },
     "requirements.txt": {
-      "org_id": "ORG-0019",
+      "org_id": "ORG-0021",
       "name": "requirements.txt",
       "path": "requirements.txt",
       "size": 56,
@@ -1157,7 +1331,7 @@
       "doc_name": "requirements"
     },
     "schema_knowledge.json": {
-      "org_id": "ORG-0020",
+      "org_id": "ORG-0022",
       "name": "schema_knowledge.json",
       "path": "schema_knowledge.json",
       "size": 1649,
@@ -1170,7 +1344,7 @@
       "doc_name": "schema_knowledge"
     },
     "server.py": {
-      "org_id": "ORG-0021",
+      "org_id": "ORG-0023",
       "name": "server.py",
       "path": "server.py",
       "size": 3898,
@@ -1183,7 +1357,7 @@
       "doc_name": "server"
     },
     "styles.css": {
-      "org_id": "ORG-0022",
+      "org_id": "ORG-0024",
       "name": "styles.css",
       "path": "styles.css",
       "size": 25231,
@@ -1196,7 +1370,7 @@
       "doc_name": "styles"
     },
     "validate_ontology.py": {
-      "org_id": "ORG-0023",
+      "org_id": "ORG-0025",
       "name": "validate_ontology.py",
       "path": "validate_ontology.py",
       "size": 22318,
@@ -1209,7 +1383,7 @@
       "doc_name": "validate_ontology"
     },
     "config/env.example.json": {
-      "org_id": "ORG-0024",
+      "org_id": "ORG-0026",
       "name": "env.example.json",
       "path": "config/env.example.json",
       "size": 989,
@@ -1222,7 +1396,7 @@
       "doc_name": "env.example"
     },
     "config/env.json": {
-      "org_id": "ORG-0025",
+      "org_id": "ORG-0027",
       "name": "env.json",
       "path": "config/env.json",
       "size": 886,
@@ -1235,7 +1409,7 @@
       "doc_name": "env"
     },
     "knowledge/knw_0001.json": {
-      "org_id": "ORG-0026",
+      "org_id": "ORG-0028",
       "name": "knw_0001.json",
       "path": "knowledge/knw_0001.json",
       "size": 376,
@@ -1248,7 +1422,7 @@
       "doc_name": "knw_0001"
     },
     "knowledge/knw_0002.json": {
-      "org_id": "ORG-0027",
+      "org_id": "ORG-0029",
       "name": "knw_0002.json",
       "path": "knowledge/knw_0002.json",
       "size": 389,
@@ -1261,7 +1435,7 @@
       "doc_name": "knw_0002"
     },
     "organismo_cognitivo/__init__.py": {
-      "org_id": "ORG-0028",
+      "org_id": "ORG-0030",
       "name": "__init__.py",
       "path": "organismo_cognitivo/__init__.py",
       "size": 60,
@@ -1274,7 +1448,7 @@
       "doc_name": "__init__"
     },
     "organismo_cognitivo/__main__.py": {
-      "org_id": "ORG-0029",
+      "org_id": "ORG-0031",
       "name": "__main__.py",
       "path": "organismo_cognitivo/__main__.py",
       "size": 82,
@@ -1287,7 +1461,7 @@
       "doc_name": "__main__"
     },
     "organismo_cognitivo/main.py": {
-      "org_id": "ORG-0030",
+      "org_id": "ORG-0032",
       "name": "main.py",
       "path": "organismo_cognitivo/main.py",
       "size": 2110,
@@ -1300,7 +1474,7 @@
       "doc_name": "main"
     },
     "organismo_cognitivo/core/__init__.py": {
-      "org_id": "ORG-0031",
+      "org_id": "ORG-0033",
       "name": "__init__.py",
       "path": "organismo_cognitivo/core/__init__.py",
       "size": 41,
@@ -1313,7 +1487,7 @@
       "doc_name": "__init__"
     },
     "organismo_cognitivo/core/compactor.py": {
-      "org_id": "ORG-0032",
+      "org_id": "ORG-0034",
       "name": "compactor.py",
       "path": "organismo_cognitivo/core/compactor.py",
       "size": 1833,
@@ -1326,7 +1500,7 @@
       "doc_name": "compactor"
     },
     "organismo_cognitivo/core/contracts.py": {
-      "org_id": "ORG-0033",
+      "org_id": "ORG-0035",
       "name": "contracts.py",
       "path": "organismo_cognitivo/core/contracts.py",
       "size": 1753,
@@ -1339,7 +1513,7 @@
       "doc_name": "contracts"
     },
     "organismo_cognitivo/core/identity.py": {
-      "org_id": "ORG-0034",
+      "org_id": "ORG-0036",
       "name": "identity.py",
       "path": "organismo_cognitivo/core/identity.py",
       "size": 888,
@@ -1352,7 +1526,7 @@
       "doc_name": "identity"
     },
     "organismo_cognitivo/core/memory_manager.py": {
-      "org_id": "ORG-0035",
+      "org_id": "ORG-0037",
       "name": "memory_manager.py",
       "path": "organismo_cognitivo/core/memory_manager.py",
       "size": 613,
@@ -1365,7 +1539,7 @@
       "doc_name": "memory_manager"
     },
     "organismo_cognitivo/core/nervous_system.py": {
-      "org_id": "ORG-0036",
+      "org_id": "ORG-0038",
       "name": "nervous_system.py",
       "path": "organismo_cognitivo/core/nervous_system.py",
       "size": 719,
@@ -1378,7 +1552,7 @@
       "doc_name": "nervous_system"
     },
     "organismo_cognitivo/core/storage.py": {
-      "org_id": "ORG-0037",
+      "org_id": "ORG-0039",
       "name": "storage.py",
       "path": "organismo_cognitivo/core/storage.py",
       "size": 4660,
@@ -1391,7 +1565,7 @@
       "doc_name": "storage"
     },
     "organismo_cognitivo/core/vital_pulse.py": {
-      "org_id": "ORG-0038",
+      "org_id": "ORG-0040",
       "name": "vital_pulse.py",
       "path": "organismo_cognitivo/core/vital_pulse.py",
       "size": 6711,
@@ -1404,7 +1578,7 @@
       "doc_name": "vital_pulse"
     },
     "organismo_cognitivo/lobes/__init__.py": {
-      "org_id": "ORG-0039",
+      "org_id": "ORG-0041",
       "name": "__init__.py",
       "path": "organismo_cognitivo/lobes/__init__.py",
       "size": 37,
@@ -1417,7 +1591,7 @@
       "doc_name": "__init__"
     },
     "organismo_cognitivo/lobes/base_lobe.py": {
-      "org_id": "ORG-0040",
+      "org_id": "ORG-0042",
       "name": "base_lobe.py",
       "path": "organismo_cognitivo/lobes/base_lobe.py",
       "size": 360,
@@ -1430,7 +1604,7 @@
       "doc_name": "base_lobe"
     },
     "organismo_cognitivo/lobes/factory.py": {
-      "org_id": "ORG-0041",
+      "org_id": "ORG-0043",
       "name": "factory.py",
       "path": "organismo_cognitivo/lobes/factory.py",
       "size": 2304,
@@ -1443,7 +1617,7 @@
       "doc_name": "factory"
     },
     "organismo_cognitivo/lobes/mock_linguistic_lobe.py": {
-      "org_id": "ORG-0042",
+      "org_id": "ORG-0044",
       "name": "mock_linguistic_lobe.py",
       "path": "organismo_cognitivo/lobes/mock_linguistic_lobe.py",
       "size": 521,
@@ -1456,7 +1630,7 @@
       "doc_name": "mock_linguistic_lobe"
     },
     "organismo_cognitivo/lobes/ollama_linguistic_lobe.py": {
-      "org_id": "ORG-0043",
+      "org_id": "ORG-0045",
       "name": "ollama_linguistic_lobe.py",
       "path": "organismo_cognitivo/lobes/ollama_linguistic_lobe.py",
       "size": 2772,
@@ -1469,7 +1643,7 @@
       "doc_name": "ollama_linguistic_lobe"
     },
     "organismo_cognitivo/storage/checkpoint.json": {
-      "org_id": "ORG-0044",
+      "org_id": "ORG-0046",
       "name": "checkpoint.json",
       "path": "organismo_cognitivo/storage/checkpoint.json",
       "size": 1320,
@@ -1482,7 +1656,7 @@
       "doc_name": "checkpoint"
     },
     "organismo_cognitivo/storage/memory_compacted.json": {
-      "org_id": "ORG-0045",
+      "org_id": "ORG-0047",
       "name": "memory_compacted.json",
       "path": "organismo_cognitivo/storage/memory_compacted.json",
       "size": 5687,
@@ -1495,7 +1669,7 @@
       "doc_name": "memory_compacted"
     },
     "organismo_cognitivo/storage/memory_episodic.json": {
-      "org_id": "ORG-0046",
+      "org_id": "ORG-0048",
       "name": "memory_episodic.json",
       "path": "organismo_cognitivo/storage/memory_episodic.json",
       "size": 2067,
@@ -1507,8 +1681,21 @@
       "layer": "",
       "doc_name": "memory_episodic"
     },
+    "schemas/capability.json": {
+      "org_id": "ORG-0049",
+      "name": "capability.json",
+      "path": "schemas/capability.json",
+      "size": 1175,
+      "lines": 48,
+      "ext": "json",
+      "hash": "F5058FB3",
+      "content": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"Capability\",\n  \"description\": \"Contrato formal de capacidade funcional do MCOS\",\n  \"type\": \"object\",\n  \"required\": [\"id\", \"name\", \"category\", \"status\", \"defined_by\", \"implemented_by\"],\n  \"properties\": {\n    \"id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^CAP-\\\\d{4}$\"\n    },\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"category\": {\n      \"type\": \"string\",\n      \"enum\": [\"kernel\", \"plugin\", \"lobes\", \"infrastructure\"]\n    },\n    \"status\": {\n      \"type\": \"string\",\n      \"enum\": [\"proposed\", \"specified\", \"mocked\", \"implemented\", \"validated\", \"operational\", \"deprecated\"]\n    },\n    \"defined_by\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    },\n    \"implemented_by\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    },\n    \"validated_by\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    },\n    \"emits\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    },\n    \"consumes\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    },\n    \"requires\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    }\n  }\n}\n",
+      "frontmatter": {},
+      "layer": "",
+      "doc_name": "capability"
+    },
     "schemas/decision.json": {
-      "org_id": "ORG-0047",
+      "org_id": "ORG-0050",
       "name": "decision.json",
       "path": "schemas/decision.json",
       "size": 1303,
@@ -1521,7 +1708,7 @@
       "doc_name": "decision"
     },
     "schemas/event.json": {
-      "org_id": "ORG-0048",
+      "org_id": "ORG-0051",
       "name": "event.json",
       "path": "schemas/event.json",
       "size": 603,
@@ -1534,7 +1721,7 @@
       "doc_name": "event"
     },
     "schemas/memory_candidate.json": {
-      "org_id": "ORG-0049",
+      "org_id": "ORG-0052",
       "name": "memory_candidate.json",
       "path": "schemas/memory_candidate.json",
       "size": 1351,
@@ -1547,7 +1734,7 @@
       "doc_name": "memory_candidate"
     },
     "schemas/simulation_event.json": {
-      "org_id": "ORG-0050",
+      "org_id": "ORG-0053",
       "name": "simulation_event.json",
       "path": "schemas/simulation_event.json",
       "size": 1276,
@@ -1560,7 +1747,7 @@
       "doc_name": "simulation_event"
     },
     "schemas/stimulus.json": {
-      "org_id": "ORG-0051",
+      "org_id": "ORG-0054",
       "name": "stimulus.json",
       "path": "schemas/stimulus.json",
       "size": 653,
@@ -1573,7 +1760,7 @@
       "doc_name": "stimulus"
     },
     "storage/decision/dec_0001.json": {
-      "org_id": "ORG-0052",
+      "org_id": "ORG-0055",
       "name": "dec_0001.json",
       "path": "storage/decision/dec_0001.json",
       "size": 429,
@@ -1586,7 +1773,7 @@
       "doc_name": "dec_0001"
     },
     "storage/event/evt_0001.json": {
-      "org_id": "ORG-0053",
+      "org_id": "ORG-0056",
       "name": "evt_0001.json",
       "path": "storage/event/evt_0001.json",
       "size": 214,
@@ -1599,7 +1786,7 @@
       "doc_name": "evt_0001"
     },
     "storage/memory_candidate/mca_0001.json": {
-      "org_id": "ORG-0054",
+      "org_id": "ORG-0057",
       "name": "mca_0001.json",
       "path": "storage/memory_candidate/mca_0001.json",
       "size": 587,
@@ -1612,7 +1799,7 @@
       "doc_name": "mca_0001"
     },
     "storage/stimulus/sti_0001.json": {
-      "org_id": "ORG-0055",
+      "org_id": "ORG-0058",
       "name": "sti_0001.json",
       "path": "storage/stimulus/sti_0001.json",
       "size": 174,
@@ -1625,7 +1812,7 @@
       "doc_name": "sti_0001"
     },
     "tests/__init__.py": {
-      "org_id": "ORG-0056",
+      "org_id": "ORG-0059",
       "name": "__init__.py",
       "path": "tests/__init__.py",
       "size": 30,
@@ -1638,7 +1825,7 @@
       "doc_name": "__init__"
     },
     "tests/test_linguistic_lobes.py": {
-      "org_id": "ORG-0057",
+      "org_id": "ORG-0060",
       "name": "test_linguistic_lobes.py",
       "path": "tests/test_linguistic_lobes.py",
       "size": 3191,
@@ -1651,7 +1838,7 @@
       "doc_name": "test_linguistic_lobes"
     },
     "tests/test_vital_pulse.py": {
-      "org_id": "ORG-0058",
+      "org_id": "ORG-0061",
       "name": "test_vital_pulse.py",
       "path": "tests/test_vital_pulse.py",
       "size": 3306,
@@ -1662,6 +1849,19 @@
       "frontmatter": {},
       "layer": "",
       "doc_name": "test_vital_pulse"
+    },
+    "validators/validate_capabilities.py": {
+      "org_id": "ORG-0062",
+      "name": "validate_capabilities.py",
+      "path": "validators/validate_capabilities.py",
+      "size": 4077,
+      "lines": 109,
+      "ext": "py",
+      "hash": "AF95A740",
+      "content": "import os\nimport yaml\nimport json\nimport re\n\ndef validate_capabilities():\n    yaml_path = \"capabilities.yaml\"\n    schema_path = \"schemas/capability.json\"\n\n    if not os.path.exists(yaml_path):\n        print(\"[ERRO] capabilities.yaml nao existe.\")\n        return False\n\n    if not os.path.exists(schema_path):\n        print(\"[ERRO] schemas/capability.json nao existe.\")\n        return False\n\n    # Load yaml data\n    try:\n        with open(yaml_path, 'r', encoding='utf-8') as f:\n            data = yaml.safe_load(f)\n    except Exception as e:\n        print(f\"[ERRO] Erro ao ler capabilities.yaml: {str(e)}\")\n        return False\n\n    if not data or \"capabilities\" not in data:\n        print(\"[ERRO] capabilities.yaml deve conter uma lista na raiz sob a chave 'capabilities'.\")\n        return False\n\n    capabilities = data[\"capabilities\"]\n    ids = set()\n\n    status_enum = [\"proposed\", \"specified\", \"mocked\", \"implemented\", \"validated\", \"operational\", \"deprecated\"]\n    category_enum = [\"kernel\", \"plugin\", \"lobes\", \"infrastructure\"]\n\n    errors = []\n\n    for idx, cap in enumerate(capabilities):\n        cap_id = cap.get(\"id\")\n        name = cap.get(\"name\")\n        category = cap.get(\"category\")\n        status = cap.get(\"status\")\n        defined_by = cap.get(\"defined_by\")\n        implemented_by = cap.get(\"implemented_by\")\n        validated_by = cap.get(\"validated_by\", [])\n        requires = cap.get(\"requires\", [])\n\n        # Validate required fields\n        if not cap_id:\n            errors.append(f\"Capacidade no índice {idx} não possui 'id'.\")\n            continue\n        if not name:\n            errors.append(f\"Capacidade {cap_id} não possui 'name'.\")\n        if not category:\n            errors.append(f\"Capacidade {cap_id} não possui 'category'.\")\n        elif category not in category_enum:\n            errors.append(f\"Capacidade {cap_id} possui categoria inválida '{category}'. Válidas: {category_enum}\")\n\n        if not status:\n            errors.append(f\"Capacidade {cap_id} não possui 'status'.\")\n        elif status not in status_enum:\n            errors.append(f\"Capacidade {cap_id} possui status inválido '{status}'. Válidos: {status_enum}\")\n\n        # ID Pattern validation\n        if not re.match(r\"^CAP-\\d{4}$\", cap_id):\n            errors.append(f\"ID da capacidade '{cap_id}' está fora do padrão CAP-XXXX.\")\n        \n        if cap_id in ids:\n            errors.append(f\"ID duplicado detectado: '{cap_id}'.\")\n        ids.add(cap_id)\n\n        # defined_by validation\n        if not isinstance(defined_by, list) or len(defined_by) == 0:\n            errors.append(f\"Capacidade {cap_id} precisa de pelo menos uma ontologia em 'defined_by'.\")\n\n        # File path existence validation\n        if not isinstance(implemented_by, list):\n            errors.append(f\"Capacidade {cap_id}: 'implemented_by' deve ser uma lista de caminhos de arquivos.\")\n        else:\n            for path in implemented_by:\n                if not os.path.exists(path):\n                    errors.append(f\"Capacidade {cap_id}: Arquivo de implementação '{path}' não existe no repositório.\")\n\n        if not isinstance(validated_by, list):\n            errors.append(f\"Capacidade {cap_id}: 'validated_by' deve ser uma lista.\")\n        else:\n            for path in validated_by:\n                if not os.path.exists(path):\n                    errors.append(f\"Capacidade {cap_id}: Arquivo de teste/validação '{path}' não existe no repositório.\")\n\n    # Validate requires references\n    for cap in capabilities:\n        cap_id = cap.get(\"id\")\n        requires = cap.get(\"requires\", [])\n        for req_id in requires:\n            if req_id not in ids:\n                errors.append(f\"Capacidade {cap_id} depende da capacidade inexistente '{req_id}'.\")\n\n    if errors:\n        print(f\"[ERRO] Validacao falhou com {len(errors)} erro(s):\")\n        for err in errors:\n            print(f\"  - {err}\")\n        return False\n\n    print(\"[OK] Validacao de capacidades concluida com 100% de sucesso!\")\n    return True\n\nif __name__ == \"__main__\":\n    validate_capabilities()\n",
+      "frontmatter": {},
+      "layer": "",
+      "doc_name": "validate_capabilities"
     }
   },
   "mindmap": {
@@ -1828,6 +2028,60 @@
         }
       },
       {
+        "id": "GROUP_CONSTITUICAO",
+        "org_id": "GRP-CON",
+        "label": "Camada: Constituicao",
+        "type": "group",
+        "group": "Constituicao",
+        "color": "#f87171",
+        "size": 22,
+        "status": "VALID",
+        "hash": "CB7F58C7",
+        "description": "Camada ontológica Constituicao",
+        "explanation": {
+          "why_exists": "O nó 'Camada: Constituicao' integra a camada 'Constituicao' do Organismo Cognitivo, definindo ontologias e contratos formais de estado.",
+          "impact_of_removal": "Remover 'Camada: Constituicao' causará a quebra de 0 consumidor(es) direto(s) (Nenhum) e desestabilizará as regras de Constituicao.",
+          "dependencies_chain": [
+            "Nenhuma (Nó Raiz ou Primário)"
+          ],
+          "consumers_chain": [
+            "Nenhum consumidor registrado"
+          ],
+          "validation_diagnosis": "Estado do Nó: VALID. Hash SHA-256 de Integridade: [CB7F58C7]."
+        }
+      },
+      {
+        "id": "DOC_CONSTITUTION",
+        "org_id": "ORG-0003",
+        "label": "CONSTITUTION",
+        "path": "CONSTITUTION.md",
+        "type": "ontology",
+        "group": "Constituicao",
+        "color": "#f87171",
+        "size": 16,
+        "version": "0.1",
+        "defines": [
+          "Princípios constitucionais inalteráveis e soberanos de governança e comportamento do MCOS"
+        ],
+        "depends_on": [],
+        "consumed_by": [],
+        "status": "ORPHAN",
+        "hash": "88573BD5",
+        "description": "Ontologia (Constituicao v0.1)",
+        "consumers": [],
+        "explanation": {
+          "why_exists": "O nó 'CONSTITUTION' integra a camada 'Constituicao' do Organismo Cognitivo, definindo ontologias e contratos formais de estado.",
+          "impact_of_removal": "Remover 'CONSTITUTION' causará a quebra de 0 consumidor(es) direto(s) (Nenhum) e desestabilizará as regras de Constituicao.",
+          "dependencies_chain": [
+            "Nenhuma (Nó Raiz ou Primário)"
+          ],
+          "consumers_chain": [
+            "Nenhum consumidor registrado"
+          ],
+          "validation_diagnosis": "Estado do Nó: ORPHAN. Hash SHA-256 de Integridade: [88573BD5]."
+        }
+      },
+      {
         "id": "GROUP_ONTOLOGIA",
         "org_id": "GRP-ONT",
         "label": "Camada: Ontologia",
@@ -1852,7 +2106,7 @@
       },
       {
         "id": "DOC_DNA",
-        "org_id": "ORG-0003",
+        "org_id": "ORG-0004",
         "label": "DNA",
         "path": "DNA.md",
         "type": "ontology",
@@ -1936,7 +2190,7 @@
       },
       {
         "id": "DOC_ENVIRONMENT",
-        "org_id": "ORG-0004",
+        "org_id": "ORG-0005",
         "label": "ENVIRONMENT",
         "path": "ENVIRONMENT.md",
         "type": "ontology",
@@ -2023,7 +2277,7 @@
       },
       {
         "id": "DOC_EPISTEMOLOGY",
-        "org_id": "ORG-0005",
+        "org_id": "ORG-0006",
         "label": "EPISTEMOLOGY",
         "path": "EPISTEMOLOGY.md",
         "type": "ontology",
@@ -2105,7 +2359,7 @@
       },
       {
         "id": "DOC_GENESIS",
-        "org_id": "ORG-0006",
+        "org_id": "ORG-0007",
         "label": "GENESIS",
         "path": "GENESIS.md",
         "type": "ontology",
@@ -2183,7 +2437,7 @@
       },
       {
         "id": "DOC_LEIS",
-        "org_id": "ORG-0007",
+        "org_id": "ORG-0008",
         "label": "LEIS",
         "path": "LEIS.md",
         "type": "ontology",
@@ -2270,7 +2524,7 @@
       },
       {
         "id": "DOC_MEMORY",
-        "org_id": "ORG-0008",
+        "org_id": "ORG-0009",
         "label": "MEMORY",
         "path": "MEMORY.md",
         "type": "ontology",
@@ -2349,7 +2603,7 @@
       },
       {
         "id": "DOC_METABOLISM",
-        "org_id": "ORG-0009",
+        "org_id": "ORG-0010",
         "label": "METABOLISM",
         "path": "METABOLISM.md",
         "type": "ontology",
@@ -2430,7 +2684,7 @@
       },
       {
         "id": "DOC_PROJECT_SEED",
-        "org_id": "ORG-0010",
+        "org_id": "ORG-0011",
         "label": "PROJECT_SEED",
         "path": "PROJECT_SEED.md",
         "type": "ontology",
@@ -2516,7 +2770,7 @@
       },
       {
         "id": "DOC_SOUL",
-        "org_id": "ORG-0012",
+        "org_id": "ORG-0013",
         "label": "SOUL",
         "path": "SOUL.md",
         "type": "ontology",
@@ -2577,31 +2831,8 @@
         }
       },
       {
-        "id": "GROUP_CONSTITUICAO",
-        "org_id": "GRP-CON",
-        "label": "Camada: Constituicao",
-        "type": "group",
-        "group": "Constituicao",
-        "color": "#f87171",
-        "size": 22,
-        "status": "VALID",
-        "hash": "CB7F58C7",
-        "description": "Camada ontológica Constituicao",
-        "explanation": {
-          "why_exists": "O nó 'Camada: Constituicao' integra a camada 'Constituicao' do Organismo Cognitivo, definindo ontologias e contratos formais de estado.",
-          "impact_of_removal": "Remover 'Camada: Constituicao' causará a quebra de 0 consumidor(es) direto(s) (Nenhum) e desestabilizará as regras de Constituicao.",
-          "dependencies_chain": [
-            "Nenhuma (Nó Raiz ou Primário)"
-          ],
-          "consumers_chain": [
-            "Nenhum consumidor registrado"
-          ],
-          "validation_diagnosis": "Estado do Nó: VALID. Hash SHA-256 de Integridade: [CB7F58C7]."
-        }
-      },
-      {
         "id": "DOC_organismo_cognitivo_mestre",
-        "org_id": "ORG-0018",
+        "org_id": "ORG-0020",
         "label": "organismo_cognitivo_mestre",
         "path": "organismo_cognitivo_mestre.md",
         "type": "ontology",
@@ -2684,7 +2915,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo___init__.py",
-        "org_id": "ORG-0028",
+        "org_id": "ORG-0030",
         "label": "__init__.py",
         "path": "organismo_cognitivo/__init__.py",
         "type": "code",
@@ -2708,7 +2939,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo___main__.py",
-        "org_id": "ORG-0029",
+        "org_id": "ORG-0031",
         "label": "__main__.py",
         "path": "organismo_cognitivo/__main__.py",
         "type": "code",
@@ -2732,7 +2963,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_main.py",
-        "org_id": "ORG-0030",
+        "org_id": "ORG-0032",
         "label": "main.py",
         "path": "organismo_cognitivo/main.py",
         "type": "code",
@@ -2756,7 +2987,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_core___init__.py",
-        "org_id": "ORG-0031",
+        "org_id": "ORG-0033",
         "label": "__init__.py",
         "path": "organismo_cognitivo/core/__init__.py",
         "type": "code",
@@ -2780,7 +3011,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_core_compactor.py",
-        "org_id": "ORG-0032",
+        "org_id": "ORG-0034",
         "label": "compactor.py",
         "path": "organismo_cognitivo/core/compactor.py",
         "type": "code",
@@ -2804,7 +3035,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_core_contracts.py",
-        "org_id": "ORG-0033",
+        "org_id": "ORG-0035",
         "label": "contracts.py",
         "path": "organismo_cognitivo/core/contracts.py",
         "type": "code",
@@ -2828,7 +3059,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_core_identity.py",
-        "org_id": "ORG-0034",
+        "org_id": "ORG-0036",
         "label": "identity.py",
         "path": "organismo_cognitivo/core/identity.py",
         "type": "code",
@@ -2852,7 +3083,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_core_memory_manager.py",
-        "org_id": "ORG-0035",
+        "org_id": "ORG-0037",
         "label": "memory_manager.py",
         "path": "organismo_cognitivo/core/memory_manager.py",
         "type": "code",
@@ -2876,7 +3107,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_core_nervous_system.py",
-        "org_id": "ORG-0036",
+        "org_id": "ORG-0038",
         "label": "nervous_system.py",
         "path": "organismo_cognitivo/core/nervous_system.py",
         "type": "code",
@@ -2900,7 +3131,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_core_storage.py",
-        "org_id": "ORG-0037",
+        "org_id": "ORG-0039",
         "label": "storage.py",
         "path": "organismo_cognitivo/core/storage.py",
         "type": "code",
@@ -2924,7 +3155,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_core_vital_pulse.py",
-        "org_id": "ORG-0038",
+        "org_id": "ORG-0040",
         "label": "vital_pulse.py",
         "path": "organismo_cognitivo/core/vital_pulse.py",
         "type": "code",
@@ -2948,7 +3179,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_lobes___init__.py",
-        "org_id": "ORG-0039",
+        "org_id": "ORG-0041",
         "label": "__init__.py",
         "path": "organismo_cognitivo/lobes/__init__.py",
         "type": "code",
@@ -2972,7 +3203,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_lobes_base_lobe.py",
-        "org_id": "ORG-0040",
+        "org_id": "ORG-0042",
         "label": "base_lobe.py",
         "path": "organismo_cognitivo/lobes/base_lobe.py",
         "type": "code",
@@ -2996,7 +3227,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_lobes_factory.py",
-        "org_id": "ORG-0041",
+        "org_id": "ORG-0043",
         "label": "factory.py",
         "path": "organismo_cognitivo/lobes/factory.py",
         "type": "code",
@@ -3020,7 +3251,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_lobes_mock_linguistic_lobe.py",
-        "org_id": "ORG-0042",
+        "org_id": "ORG-0044",
         "label": "mock_linguistic_lobe.py",
         "path": "organismo_cognitivo/lobes/mock_linguistic_lobe.py",
         "type": "code",
@@ -3044,7 +3275,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_lobes_ollama_linguistic_lobe.py",
-        "org_id": "ORG-0043",
+        "org_id": "ORG-0045",
         "label": "ollama_linguistic_lobe.py",
         "path": "organismo_cognitivo/lobes/ollama_linguistic_lobe.py",
         "type": "code",
@@ -3068,7 +3299,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_storage_checkpoint.json",
-        "org_id": "ORG-0044",
+        "org_id": "ORG-0046",
         "label": "checkpoint.json",
         "path": "organismo_cognitivo/storage/checkpoint.json",
         "type": "code",
@@ -3092,7 +3323,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_storage_memory_compacted.json",
-        "org_id": "ORG-0045",
+        "org_id": "ORG-0047",
         "label": "memory_compacted.json",
         "path": "organismo_cognitivo/storage/memory_compacted.json",
         "type": "code",
@@ -3116,7 +3347,7 @@
       },
       {
         "id": "CODE_organismo_cognitivo_storage_memory_episodic.json",
-        "org_id": "ORG-0046",
+        "org_id": "ORG-0048",
         "label": "memory_episodic.json",
         "path": "organismo_cognitivo/storage/memory_episodic.json",
         "type": "code",
@@ -3162,8 +3393,32 @@
         }
       },
       {
+        "id": "SCHEMA_capability.json",
+        "org_id": "ORG-0049",
+        "label": "capability.json",
+        "path": "schemas/capability.json",
+        "type": "schema",
+        "group": "Schemas",
+        "color": "#f0abfc",
+        "size": 14,
+        "status": "VALID",
+        "hash": "F5058FB3",
+        "description": "Esquema JSON: capability.json",
+        "explanation": {
+          "why_exists": "O nó 'capability.json' integra a camada 'Schemas' do Organismo Cognitivo, definindo ontologias e contratos formais de estado.",
+          "impact_of_removal": "Remover 'capability.json' causará a quebra de 0 consumidor(es) direto(s) (Nenhum) e desestabilizará as regras de Schemas.",
+          "dependencies_chain": [
+            "Nenhuma (Nó Raiz ou Primário)"
+          ],
+          "consumers_chain": [
+            "Nenhum consumidor registrado"
+          ],
+          "validation_diagnosis": "Estado do Nó: VALID. Hash SHA-256 de Integridade: [F5058FB3]."
+        }
+      },
+      {
         "id": "SCHEMA_decision.json",
-        "org_id": "ORG-0047",
+        "org_id": "ORG-0050",
         "label": "decision.json",
         "path": "schemas/decision.json",
         "type": "schema",
@@ -3187,7 +3442,7 @@
       },
       {
         "id": "SCHEMA_event.json",
-        "org_id": "ORG-0048",
+        "org_id": "ORG-0051",
         "label": "event.json",
         "path": "schemas/event.json",
         "type": "schema",
@@ -3211,7 +3466,7 @@
       },
       {
         "id": "SCHEMA_memory_candidate.json",
-        "org_id": "ORG-0049",
+        "org_id": "ORG-0052",
         "label": "memory_candidate.json",
         "path": "schemas/memory_candidate.json",
         "type": "schema",
@@ -3235,7 +3490,7 @@
       },
       {
         "id": "SCHEMA_simulation_event.json",
-        "org_id": "ORG-0050",
+        "org_id": "ORG-0053",
         "label": "simulation_event.json",
         "path": "schemas/simulation_event.json",
         "type": "schema",
@@ -3259,7 +3514,7 @@
       },
       {
         "id": "SCHEMA_stimulus.json",
-        "org_id": "ORG-0051",
+        "org_id": "ORG-0054",
         "label": "stimulus.json",
         "path": "schemas/stimulus.json",
         "type": "schema",
@@ -3359,6 +3614,20 @@
         "label": "depends_on",
         "type": "depends_on",
         "color": "#3b82f6"
+      },
+      {
+        "source": "ROOT",
+        "target": "GROUP_CONSTITUICAO",
+        "label": "boot_sequence",
+        "type": "boot_sequence",
+        "color": "#10b981"
+      },
+      {
+        "source": "GROUP_CONSTITUICAO",
+        "target": "DOC_CONSTITUTION",
+        "label": "defines",
+        "type": "boot_sequence",
+        "color": "#10b981"
       },
       {
         "source": "ROOT",
@@ -3788,13 +4057,6 @@
         "color": "#3b82f6"
       },
       {
-        "source": "ROOT",
-        "target": "GROUP_CONSTITUICAO",
-        "label": "boot_sequence",
-        "type": "boot_sequence",
-        "color": "#10b981"
-      },
-      {
         "source": "GROUP_CONSTITUICAO",
         "target": "DOC_organismo_cognitivo_mestre",
         "label": "defines",
@@ -3985,6 +4247,13 @@
       },
       {
         "source": "GROUP_SCHEMAS",
+        "target": "SCHEMA_capability.json",
+        "label": "references",
+        "type": "references",
+        "color": "#f97316"
+      },
+      {
+        "source": "GROUP_SCHEMAS",
         "target": "SCHEMA_decision.json",
         "label": "references",
         "type": "references",
@@ -4040,19 +4309,19 @@
     "active_llm": "Gemini 3.5 / Ollama Linguistic Lobe"
   },
   "stats": {
-    "total_files": 58,
-    "total_lines": 8247,
-    "total_bytes": 291865,
+    "total_files": 62,
+    "total_lines": 8570,
+    "total_bytes": 302370,
     "ext_counts": {
-      "md": 14,
+      "md": 15,
       "js": 1,
-      "py": 23,
-      "yaml": 1,
+      "yaml": 2,
+      "py": 24,
       "txt": 1,
-      "json": 17,
+      "json": 18,
       "css": 1
     },
-    "total_ontologies": 12,
-    "total_schemas": 5
+    "total_ontologies": 13,
+    "total_schemas": 6
   }
 }

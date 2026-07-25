@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupEditorControls();
   setupExplainModal();
   setupTrustBreakdownModal();
+  setupArchitectureModal();
   setupSimulatorControls();
   setupEventBusListeners();
   setupTOCScrollListener();
@@ -79,6 +80,8 @@ async function loadRepoData() {
     renderMetrics(repoData.stats);
     renderRuntimeView(repoData.runtime);
     initMindmapData(repoData.mindmap);
+    renderCapabilities(repoData.capabilities);
+    renderArchitectureModal(repoData.mindmap.nodes, repoData.mindmap.links);
 
     const defaultFile = Object.keys(repoData.files).find(p => p.endsWith('organismo_cognitivo_mestre.md')) || Object.keys(repoData.files)[0];
     if (defaultFile) {
@@ -238,6 +241,14 @@ function renderFileTree(tree, container = document.getElementById('tree-root'), 
         document.querySelectorAll('.tree-item.file').forEach(f => f.classList.remove('active'));
         el.classList.add('active');
         selectFile(item.path);
+      });
+
+      el.addEventListener('mouseenter', () => {
+        triggerRippleEngine(item.path);
+      });
+
+      el.addEventListener('mouseleave', () => {
+        clearRippleEngine();
       });
     }
 
@@ -772,6 +783,34 @@ function setupSearch() {
 }
 
 function renderMetrics(stats) {
+  const nodes = (repoData && repoData.mindmap && repoData.mindmap.nodes) ? repoData.mindmap.nodes : [];
+  const links = (repoData && repoData.mindmap && repoData.mindmap.links) ? repoData.mindmap.links : [];
+
+  const linkCount = links.length || 104;
+  const nodeCount = nodes.length || 52;
+  const deprecatedCount = nodes.filter(n => n.status === 'DEPRECATED').length;
+  const orphanCount = nodes.filter(n => n.status === 'ORPHAN').length;
+
+  // 1. Complexidade Estrutural (Graph Density)
+  const structComplexity = Math.round(Math.min(95, (linkCount / (nodeCount * 1.85)) * 100) * 10) / 10;
+
+  // 2. Entropia Ontológica (Real disorder: orphans, deprecated, and active simulation errors)
+  const isCircularActive = window.simulator && window.simulator.scenario === 'circular' && window.simulator.running;
+  const isContradictionActive = window.simulator && window.simulator.scenario === 'contradiction' && window.simulator.running;
+
+  const orphanRate = nodeCount > 0 ? (orphanCount / nodeCount) : 0;
+  const deprecatedRate = nodeCount > 0 ? (deprecatedCount / nodeCount) : 0;
+
+  let entropyFactor = (orphanRate * 35) + (deprecatedRate * 25);
+  if (isCircularActive) entropyFactor += 30;
+  if (isContradictionActive) entropyFactor += 25;
+  if (entropyFactor === 0) {
+    entropyFactor = 8.5; // Low baseline disorder
+  }
+
+  const entropy = Math.round(Math.min(95, entropyFactor) * 10) / 10;
+  const stability = Math.round((100 - entropy) * 10) / 10;
+
   const container = document.getElementById('metrics-grid');
   container.innerHTML = `
     <div class="metric-card">
@@ -789,6 +828,18 @@ function renderMetrics(stats) {
     <div class="metric-card">
       <span class="metric-val">${stats.total_schemas}</span>
       <span class="metric-lbl">Esquemas JSON Validados</span>
+    </div>
+    <div class="metric-card" style="border-color: rgba(6,182,212,0.3);">
+      <span class="metric-val" style="color: var(--cyan);">${structComplexity}%</span>
+      <span class="metric-lbl">Complexidade Estrutural (Densidade)</span>
+    </div>
+    <div class="metric-card" style="border-color: rgba(251,146,60,0.3);">
+      <span class="metric-val" style="color: #fb923c;">${entropy}%</span>
+      <span class="metric-lbl">Entropia Ontológica (Desordem)</span>
+    </div>
+    <div class="metric-card" style="border-color: rgba(194,245,0,0.3);">
+      <span class="metric-val" style="color: var(--lime);">${stability}%</span>
+      <span class="metric-lbl">Estabilidade do Organismo</span>
     </div>
   `;
 }
@@ -920,6 +971,14 @@ function renderMindmap() {
     ctx.strokeStyle = statusColor;
     ctx.lineWidth = 2;
     ctx.stroke();
+
+    if (node.isRippleAffected) {
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, node.size + 9, 0, Math.PI * 2);
+      ctx.strokeStyle = '#fb923c';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
 
     ctx.beginPath();
     ctx.arc(node.x, node.y, node.size, 0, Math.PI * 2);
@@ -1797,4 +1856,307 @@ function setupEventBusListeners() {
       showToast(`⚠️ ${evt.type}: ${evt.payload.message || evt.payload.reason}`, 'error');
     }
   });
+}
+
+function setupArchitectureModal() {
+  const btn = document.getElementById('btn-explain-architecture');
+  const closeBtn = document.getElementById('close-architecture-modal');
+  const modal = document.getElementById('architecture-explanation-modal');
+
+  btn?.addEventListener('click', () => {
+    if (modal) modal.style.display = 'flex';
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    if (modal) modal.style.display = 'none';
+  });
+}
+
+let originalMaterialColors = new Map();
+
+function triggerRippleEngine(filePath) {
+  const startNodeId = findNodeIdByPath(filePath);
+  if (!startNodeId) return;
+
+  const affected = new Set();
+  const queue = [startNodeId];
+
+  while (queue.length > 0) {
+    const curr = queue.shift();
+    if (affected.has(curr)) continue;
+    affected.add(curr);
+
+    mindmapState.links.forEach(link => {
+      if (link.source === curr) {
+        queue.push(link.target);
+      }
+    });
+  }
+
+  // 1. Highlight in 2D View
+  mindmapState.nodes.forEach(node => {
+    node.isRippleAffected = affected.has(node.id);
+  });
+
+  // 2. Highlight in 3D WebGL View
+  if (threeState.initialized && threeState.nodeMeshes) {
+    threeState.nodeMeshes.forEach(mesh => {
+      if (mesh.userData && affected.has(mesh.userData.id)) {
+        if (!originalMaterialColors.has(mesh.userData.id)) {
+          originalMaterialColors.set(mesh.userData.id, {
+            color: mesh.material.color.getHex(),
+            emissive: mesh.material.emissive.getHex(),
+            emissiveIntensity: mesh.material.emissiveIntensity
+          });
+        }
+        mesh.material.color.setHex(0xFFB000);
+        mesh.material.emissive.setHex(0xFFB000);
+        mesh.material.emissiveIntensity = 0.85;
+      }
+    });
+  }
+
+  // 3. Update Sidebar Ripple HUD
+  const hud = document.getElementById('ripple-hud');
+  const structCountEl = document.getElementById('ripple-structural-count');
+  const epistCountEl = document.getElementById('ripple-epist-count');
+  const operCountEl = document.getElementById('ripple-oper-count');
+  const contractsCountEl = document.getElementById('ripple-contracts-count');
+  const listEl = document.getElementById('ripple-ontologies-list');
+  const riskEl = document.getElementById('ripple-risk-badge');
+
+  if (hud) {
+    let epistCount = 0;
+    let operCount = 0;
+    let contractsCount = 0;
+    const affectedLabels = [];
+
+    affected.forEach(id => {
+      const node = mindmapState.nodes.find(n => n.id === id);
+      if (!node) return;
+
+      if (id !== startNodeId) {
+        affectedLabels.push(node.label);
+      }
+
+      if (node.path) {
+        if (node.path.endsWith('.md')) {
+          epistCount++;
+        } else if (node.path.endsWith('.json') || node.path.endsWith('.py')) {
+          operCount++;
+        }
+        if (node.path.endsWith('.json') || node.path.includes('contract') || node.path.endsWith('.yaml')) {
+          contractsCount++;
+        }
+      }
+    });
+
+    if (structCountEl) structCountEl.innerText = affected.size;
+    if (epistCountEl) epistCountEl.innerText = epistCount;
+    if (operCountEl) operCountEl.innerText = operCount;
+    if (contractsCountEl) contractsCountEl.innerText = contractsCount;
+
+    if (listEl) {
+      listEl.innerText = affectedLabels.length > 0 ? affectedLabels.join(' → ') : 'Apenas o próprio arquivo';
+    }
+
+    // Risk Assessment
+    const risk = affected.size > 4 ? 'CRÍTICO ⚠️' : (affected.size > 1 ? 'MÉDIO ⚡' : 'BAIXO 🟢');
+    const riskColor = affected.size > 4 ? LIMA_PALETTE.red : (affected.size > 1 ? LIMA_PALETTE.amber : LIMA_PALETTE.lime);
+
+    if (riskEl) {
+      riskEl.innerText = `RISCO: ${risk}`;
+      riskEl.style.borderColor = riskColor;
+      riskEl.style.color = riskColor;
+      riskEl.style.background = 'rgba(30, 30, 30, 0.8)';
+    }
+
+    hud.style.display = 'block';
+  }
+}
+
+function clearRippleEngine() {
+  // 1. Clear 2D View
+  mindmapState.nodes.forEach(node => {
+    node.isRippleAffected = false;
+  });
+
+  // 2. Clear 3D WebGL View
+  if (threeState.initialized && threeState.nodeMeshes) {
+    threeState.nodeMeshes.forEach(mesh => {
+      if (mesh.userData && originalMaterialColors.has(mesh.userData.id)) {
+        const orig = originalMaterialColors.get(mesh.userData.id);
+        mesh.material.color.setHex(orig.color);
+        mesh.material.emissive.setHex(orig.emissive);
+        mesh.material.emissiveIntensity = orig.emissiveIntensity;
+      }
+    });
+    originalMaterialColors.clear();
+  }
+
+  // 3. Hide Sidebar Ripple HUD
+  const hud = document.getElementById('ripple-hud');
+  if (hud) {
+    hud.style.display = 'none';
+  }
+}
+
+function findNodeIdByPath(filePath) {
+  if (!mindmapState.nodes) return null;
+  const node = mindmapState.nodes.find(n => n.path === filePath);
+  return node ? node.id : null;
+}
+
+function renderCapabilities(capabilities) {
+  const container = document.getElementById('capabilities-grid');
+  if (!container) return;
+
+  if (!capabilities || capabilities.length === 0) {
+    container.innerHTML = `<div class="runtime-card full-width" style="grid-column: 1 / -1; text-align: center; color: var(--subtle);">Nenhuma capacidade registrada no Kernel.</div>`;
+    return;
+  }
+
+  container.innerHTML = capabilities.map(cap => {
+    const statusClass = `status-${cap.status}`;
+    const definedByLinks = cap.defined_by.map(d => `<a href="#" onclick="selectFileById('${d}'); return false;" style="color: var(--cyan); text-decoration: underline;">${d}</a>`).join(', ');
+    const implementedByList = cap.implemented_by.map(i => `<span style="color: var(--purple);">${i}</span>`).join('<br>');
+    const validatedByList = (cap.validated_by && cap.validated_by.length > 0) 
+      ? cap.validated_by.map(v => `<span style="color: var(--lime);">${v}</span>`).join('<br>') 
+      : '<span style="color: var(--subtle); font-style: italic;">Nenhum teste associado</span>';
+
+    const emitsList = (cap.emits && cap.emits.length > 0)
+      ? cap.emits.map(e => `<span class="cap-event-badge" style="color: var(--amber); border: 1px solid rgba(245,158,11,0.25);">${e}</span>`).join('')
+      : '<span style="color: var(--subtle);">Nenhum</span>';
+
+    const consumesList = (cap.consumes && cap.consumes.length > 0)
+      ? cap.consumes.map(c => `<span class="cap-event-badge" style="color: var(--lime); border: 1px solid rgba(194,245,0,0.25);">${c}</span>`).join('')
+      : '<span style="color: var(--subtle);">Nenhum</span>';
+
+    const requiresList = (cap.requires && cap.requires.length > 0)
+      ? cap.requires.map(r => `<span class="cap-id" style="font-size: 0.65rem; padding: 1px 4px; margin-right: 4px;">${r}</span>`).join('')
+      : '<span style="color: var(--subtle);">Nenhuma</span>';
+
+    return `
+      <div class="capability-card">
+        <div class="cap-header">
+          <span class="cap-id">${cap.id}</span>
+          <span class="cap-status ${statusClass}">${cap.status}</span>
+        </div>
+        <h4 class="cap-title">${cap.name}</h4>
+        
+        <div class="cap-details-section">
+          <div class="cap-row">
+            <span class="cap-row-lbl">📖 Definição (Ontologia):</span>
+            <span class="cap-row-val">${definedByLinks}</span>
+          </div>
+          <div class="cap-row">
+            <span class="cap-row-lbl">🐍 Implementação (Código):</span>
+            <span class="cap-row-val">${implementedByList}</span>
+          </div>
+          <div class="cap-row">
+            <span class="cap-row-lbl">🧪 Validação (Teste):</span>
+            <span class="cap-row-val">${validatedByList}</span>
+          </div>
+          <div class="cap-row" style="margin-top: 4px;">
+            <span class="cap-row-lbl">📥 Consome:</span>
+            <div>${consumesList}</div>
+          </div>
+          <div class="cap-row" style="margin-top: 4px;">
+            <span class="cap-row-lbl">📤 Emite:</span>
+            <div>${emitsList}</div>
+          </div>
+          <div class="cap-row" style="margin-top: 4px; border-top: 1px dashed var(--border); padding-top: 6px;">
+            <span class="cap-row-lbl">🔗 Requer Capacidades:</span>
+            <div style="margin-top: 2px;">${requiresList}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectFileById(nodeId) {
+  if (!mindmapState.nodes) return;
+  const node = mindmapState.nodes.find(n => n.id === nodeId);
+  if (node && node.path) {
+    const explorerTabBtn = document.querySelector('.tab-btn[data-tab="explorer"]');
+    if (explorerTabBtn) {
+      explorerTabBtn.click();
+    }
+    selectFile(node.path);
+    document.querySelectorAll('.tree-item.file').forEach(f => {
+      if (f.dataset.path === node.path) {
+        document.querySelectorAll('.tree-item.file').forEach(t => t.classList.remove('active'));
+        f.classList.add('active');
+        f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  }
+}
+
+function selectFileByLabel(label) {
+  if (label === 'Runtime') {
+    const rtBtn = document.querySelector('.tab-btn[data-tab="runtime"]');
+    if (rtBtn) rtBtn.click();
+    return;
+  }
+  if (!mindmapState.nodes) return;
+  const cleanLabel = label.replace('.md', '').toLowerCase();
+  const match = mindmapState.nodes.find(n => n.label.toLowerCase() === cleanLabel);
+  if (match) {
+    selectFileById(match.id);
+  }
+}
+
+function renderArchitectureModal(nodes, links) {
+  const flowContainer = document.getElementById('mcos-arch-flow');
+  const layersContainer = document.getElementById('mcos-arch-layers');
+  if (!flowContainer || !layersContainer) return;
+
+  const docNodes = nodes.filter(n => n.id.startsWith('DOC_'));
+  
+  const layers = {
+    "Constituicao": { emoji: "🏛️", title: "Constituição", files: ["CONSTITUTION.md"] },
+    "Cosmos": { emoji: "🌌", title: "Cosmos & Leis", files: ["LEIS.md"] },
+    "Ambiente": { emoji: "🌍", title: "Ambiente do Organismo", files: ["ENVIRONMENT.md"] },
+    "Inicializacao": { emoji: "🌱", title: "Inicialização do Seed", files: ["PROJECT_SEED.md"] },
+    "Identidade": { emoji: "🧠", title: "Identidade & Soul", files: ["SOUL.md"] },
+    "Ontologia": { emoji: "🧬", title: "Contratos e DNA", files: ["DNA.md"] },
+    "Epistemologia": { emoji: "📐", title: "Epistemologia & Validação", files: ["EPISTEMOLOGY.md"] },
+    "Persistencia": { emoji: "💾", title: "Memory Manager", files: ["MEMORY.md"] },
+    "Implementacao": { emoji: "🚀", title: "Genesis & Metabolism", files: ["GENESIS.md", "METABOLISM.md", "CONSCIOUSNESS.md"] }
+  };
+
+  const flowSteps = [
+    { from: "SOUL.md", to: "DNA.md", label: "define", fromColor: "var(--lime)", toColor: "var(--cyan)" },
+    { from: "DNA.md", to: "GENESIS.md", label: "restringe", fromColor: "var(--cyan)", toColor: "var(--purple)" },
+    { from: "GENESIS.md", to: "MEMORY.md", label: "persiste", fromColor: "var(--purple)", toColor: "var(--amber)" },
+    { from: "MEMORY.md", to: "METABOLISM.md", label: "preserva", fromColor: "var(--amber)", toColor: "var(--red)" },
+    { from: "METABOLISM.md", to: "Runtime", label: "executa", fromColor: "var(--red)", toColor: "var(--lime)" }
+  ];
+
+  flowContainer.innerHTML = flowSteps.map(step => `
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span style="color: ${step.fromColor}; font-weight: bold; cursor: pointer; text-decoration: underline;" onclick="selectFileByLabel('${step.from}');">${step.from}</span>
+      <span style="color: var(--subtle); font-size: 0.75rem;">&rarr; ${step.label} &rarr;</span>
+      <span style="color: ${step.toColor}; font-weight: bold; cursor: pointer; text-decoration: underline;" onclick="selectFileByLabel('${step.to}');">${step.to}</span>
+    </div>
+  `).join('');
+
+  layersContainer.innerHTML = Object.entries(layers).map(([layerKey, config]) => {
+    const fileLabels = config.files.map(f => {
+      const match = docNodes.find(n => n.label.toLowerCase() === f.replace('.md', '').toLowerCase());
+      if (match) {
+        return `<a href="#" onclick="selectFileById('${match.id}'); return false;" style="color: var(--fg); font-weight: 600; text-decoration: underline;">${f}</a>`;
+      }
+      return `<span style="color: var(--muted);">${f}</span>`;
+    }).join(' & ');
+
+    return `
+      <div class="storage-item">
+        <span>${config.emoji} ${config.title}:</span>
+        <strong>${fileLabels}</strong>
+      </div>
+    `;
+  }).join('');
 }

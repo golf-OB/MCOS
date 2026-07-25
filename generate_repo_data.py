@@ -414,7 +414,21 @@ def scan_repository(root_dir="."):
         e = f["ext"] or "outros"
         ext_counts[e] = ext_counts.get(e, 0) + 1
 
+    # Load MCOS Capabilities
+    capabilities = []
+    yaml_path = os.path.join(root_dir, "capabilities.yaml")
+    if os.path.exists(yaml_path):
+        try:
+            import yaml
+            with open(yaml_path, 'r', encoding='utf-8') as cap_f:
+                cap_data = yaml.safe_load(cap_f)
+                if cap_data and "capabilities" in cap_data:
+                    capabilities = cap_data["capabilities"]
+        except Exception as e:
+            print(f"Erro ao carregar capabilities.yaml no repo_data: {str(e)}")
+
     result = {
+        "capabilities": capabilities,
         "tree": repo_tree,
         "files": files_map,
         "mindmap": {
