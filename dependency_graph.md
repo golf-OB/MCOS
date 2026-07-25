@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
     %% Node styles and definitions
-    CHANGELOG ss["CHANGELOG ss<br/>(Governanca v0.1)"]
+    CHANGELOG["CHANGELOG<br/>(Governanca v0.1)"]
     COLLECTIVE_INTELLIGENCE["COLLECTIVE_INTELLIGENCE<br/>(Aprendizagem v0.1)"]
     CONSCIOUSNESS["CONSCIOUSNESS<br/>(Consciencia v0.1)"]
     CONSTITUTION["CONSTITUTION<br/>(Constituicao v0.1)"]
@@ -103,7 +103,7 @@ flowchart TD
     organismo_cognitivo_mestre --> METABOLISM
 
     %% Color classes and styles
-    style CHANGELOG ss fill:#696969,stroke:#fff,stroke-width:2px,color:#fff
+    style CHANGELOG fill:#696969,stroke:#fff,stroke-width:2px,color:#fff
     style COLLECTIVE_INTELLIGENCE fill:#008B8B,stroke:#fff,stroke-width:2px,color:#fff
     style CONSCIOUSNESS fill:#FFD700,stroke:#fff,stroke-width:2px,color:#fff
     style CONSTITUTION fill:#CD5C5C,stroke:#fff,stroke-width:2px,color:#fff
